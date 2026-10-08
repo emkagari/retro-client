@@ -3,6 +3,7 @@ class dofus.graphics.battlefield.AbstractTextOverHead extends ank.gapi.core.UIBa
    var _mcGfx;
    var _mcTxtBackground;
    var _nGfxHeight;
+   var _oOrnament;
    static var BACKGROUND_ALPHA = 70;
    static var BACKGROUND_COLOR = 0;
    static var TEXT_SMALL_FORMAT = new TextFormat("Verdana",10,16777215,false,false,false,null,null,"left");
@@ -33,6 +34,18 @@ class dofus.graphics.battlefield.AbstractTextOverHead extends ank.gapi.core.UIBa
    function drawBackground(nWidth, nHeight, nColor)
    {
       this.drawRoundRect(this._mcTxtBackground,(- nWidth) / 2,0,nWidth,nHeight,3,nColor,dofus.graphics.battlefield.AbstractTextOverHead.BACKGROUND_ALPHA);
+   }
+   function drawOrnament(nOrnament, nWidth, nHeight)
+   {
+      if(this._oOrnament == undefined)
+      {
+         if(!(nOrnament > 0))
+         {
+            return undefined;
+         }
+         this._oOrnament = new dofus.graphics.battlefield.Ornament(this,25,nOrnament,this._mcTxtBackground,this,dofus.graphics.battlefield.AbstractTextOverHead.BACKGROUND_COLOR,dofus.graphics.battlefield.AbstractTextOverHead.BACKGROUND_ALPHA);
+      }
+      this._oOrnament.setPlate(nWidth,nHeight);
    }
    function drawGfx(sFile_, nFrame, nHeight)
    {

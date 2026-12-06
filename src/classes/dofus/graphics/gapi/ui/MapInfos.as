@@ -6,6 +6,7 @@ class dofus.graphics.gapi.ui.MapInfos extends dofus.graphics.gapi.core.DofusAdva
    var _lblCoordinatesShadow;
    var _visible;
    var addToQueue;
+   var api;
    static var CLASS_NAME = "MapInfos";
    function MapInfos()
    {

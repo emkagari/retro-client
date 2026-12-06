@@ -202,6 +202,7 @@ class dofus.datacenter.Game extends Object
    function set isRunning(oResults)
    {
       this._sCurrentPlayerID = oResults;
+      this.api.gfx.refreshTargetCellOnly();
    }
    function get isRunning()
    {

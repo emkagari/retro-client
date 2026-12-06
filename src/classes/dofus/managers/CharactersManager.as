@@ -416,6 +416,7 @@ class dofus.managers.CharactersManager extends dofus.utils.ApiElement
       _loc5_.name = sName;
       _loc5_.scaleX = oData.scaleX;
       _loc5_.scaleY = oData.scaleY;
+      _loc5_.isMine = oData.isMine;
       _loc5_.ownerName = oData.ownerName;
       _loc5_.level = oData.level;
       return _loc5_;

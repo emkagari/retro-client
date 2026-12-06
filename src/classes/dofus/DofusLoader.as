@@ -29,6 +29,7 @@ class dofus.DofusLoader extends ank.utils.QueueEmbedMovieClip
    var _eaLangUrl;
    var _eaLauncherConf;
    var _eaPorts;
+   var _ex;
    var _lblClientData;
    var _lblDebugRequests;
    var _lblLauncher;
@@ -90,6 +91,7 @@ class dofus.DofusLoader extends ank.utils.QueueEmbedMovieClip
    {
       super();
       ank.utils.Extensions.addExtensions();
+      this._ex = new dofus.extend.DofusLoaderEx(this);
       this.initLoader(_root);
    }
    static function main(mcRoot)
@@ -878,8 +880,17 @@ class dofus.DofusLoader extends ank.utils.QueueEmbedMovieClip
       this._currentLogger = this._cLogger;
       if(bContinue)
       {
-         this.addToQueue({object:this,method:this.loadConfig});
+         this.waitForElectronSplashscreenEnd();
       }
+   }
+   function waitForElectronSplashscreenEnd()
+   {
+      if(dofus.Electron.isEnabled() && !dofus.Electron.canContinueInit())
+      {
+         this.addToQueue({object:this,method:this.waitForElectronSplashscreenEnd});
+         return undefined;
+      }
+      this.addToQueue({object:this,method:this.loadConfig});
    }
    function loadConfig()
    {
@@ -898,6 +909,24 @@ class dofus.DofusLoader extends ank.utils.QueueEmbedMovieClip
       {
          _loc2_.load(dofus.Constants.CONFIG_XML_FILE);
       }
+   }
+   function applyDebugConfig(oAttributes)
+   {
+      this._btnShowId.selected = oAttributes.showId == "true";
+      this._btnDebugRequests.selected = oAttributes.debugRequests == "true" || oAttributes.logRequests == "true";
+      this._btnLogRequests.selected = oAttributes.logRequests == "true";
+      this._btnOpenRetroChat.selected = oAttributes.openRetroChat == "true";
+      this._btnOpenRetroConsole.selected = oAttributes.openRetroConsole == "true";
+      this._btnSkipFightAnim.selected = oAttributes.skipFightAnim == "true";
+      this._btnShowCellIds.selected = oAttributes.showCellIds == "true";
+   }
+   function attachStreamingMisc()
+   {
+      _root._misc.attachMovie("UI_Misc","miniClip",_root._misc.getNextHighestDepth());
+   }
+   function logUnknownNode(sNodeName)
+   {
+      this.nonCriticalError(this.getText("UNKNOWN_TYPE_NODE") + " (" + sNodeName + ")",this.TABULATION);
    }
    function onConfigLoaded(bSuccess, xDoc)
    {
@@ -923,246 +952,7 @@ class dofus.DofusLoader extends ank.utils.QueueEmbedMovieClip
       this._eaConnServer = new ank.utils.ExtendedArray();
       this._eaPorts = new ank.utils.ExtendedArray();
       this._eaLangUrl = new ank.utils.ExtendedArray();
-      var _loc5_ = false;
-      var _loc6_;
-      var _loc7_;
-      var _loc8_;
-      var _loc9_;
-      var _loc10_;
-      var _loc11_;
-      var _loc12_;
-      var _loc13_;
-      var _loc14_;
-      var _loc15_;
-      var _loc16_;
-      var _loc17_;
-      var _loc18_;
-      var _loc19_;
-      var _loc20_;
-      var _loc21_;
-      var _loc0_;
-      var _loc22_;
-      var _loc23_;
-      var _loc24_;
-      var _loc25_;
-      var _loc26_;
-      var _loc27_;
-      var _loc28_;
-      var _loc29_;
-      var _loc30_;
-      var _loc31_;
-      var _loc32_;
-      var _loc33_;
-      var _loc34_;
-      var _loc35_;
-      var _loc36_;
-      var _loc37_;
-      var _loc38_;
-      while(_loc4_ != null)
-      {
-         switch(_loc4_.nodeName)
-         {
-            case "debug":
-               this._btnShowId.selected = _loc4_.attributes.showId == "true";
-               this._btnDebugRequests.selected = _loc4_.attributes.debugRequests == "true" || _loc4_.attributes.logRequests == "true";
-               this._btnLogRequests.selected = _loc4_.attributes.logRequests == "true";
-               this._btnOpenRetroChat.selected = _loc4_.attributes.openRetroChat == "true";
-               this._btnOpenRetroConsole.selected = _loc4_.attributes.openRetroConsole == "true";
-               this._btnSkipFightAnim.selected = _loc4_.attributes.skipFightAnim == "true";
-               this._btnShowCellIds.selected = _loc4_.attributes.showCellIds == "true";
-               break;
-            case "delay":
-               _global.CONFIG.delay = Number(_loc4_.attributes.value);
-               break;
-            case "rdelay":
-               _global.CONFIG.rdelay = Number(_loc4_.attributes.value);
-               break;
-            case "rcount":
-               _global.CONFIG.rcount = Number(_loc4_.attributes.value);
-               break;
-            case "hardcore":
-               _global.CONFIG.onlyHardcore = _loc4_.attributes.value == "true";
-               break;
-            case "streaming":
-               _global.CONFIG.isStreaming = true;
-               if(_loc4_.attributes.method)
-               {
-                  _global.CONFIG.streamingMethod = _loc4_.attributes.method;
-               }
-               else
-               {
-                  _global.CONFIG.streamingMethod = "compact";
-               }
-               _root._misc.attachMovie("UI_Misc","miniClip",_root._misc.getNextHighestDepth());
-               break;
-            case "expo":
-               _global.CONFIG.isExpo = _loc4_.attributes.value == "true";
-               break;
-            case "languages":
-               _global.CONFIG.xmlLanguages = _loc4_.attributes.value.split(",");
-               _global.CONFIG.skipLanguageCheck = _loc4_.attributes.skipcheck == "true" || _loc4_.attributes.skipcheck == "1";
-               break;
-            case "launchers":
-               _loc6_ = _loc4_.firstChild;
-               while(_loc6_ != null)
-               {
-                  if(_loc6_.nodeName != "launcher")
-                  {
-                     break;
-                  }
-                  _loc7_ = _loc6_.attributes.name;
-                  _loc8_ = Number(_loc6_.attributes.port);
-                  if(_loc7_ != undefined && _loc8_ != undefined)
-                  {
-                     this._eaLauncherConf.push({label:_loc7_,data:{name:_loc7_,zaapConnectPort:_loc8_}});
-                  }
-                  _loc6_ = _loc6_.nextSibling;
-               }
-               break;
-            case "connservers":
-               _loc9_ = _loc4_.firstChild;
-               while(_loc9_ != null)
-               {
-                  if(_loc9_.nodeName != "connserver")
-                  {
-                     break;
-                  }
-                  _loc10_ = _loc9_.attributes.name;
-                  _loc11_ = _loc9_.attributes.url;
-                  if(_loc10_ != undefined && _loc11_ != undefined)
-                  {
-                     this._eaConnServer.push({label:_loc10_,data:{name:_loc10_,url:_loc11_}});
-                  }
-                  _loc9_ = _loc9_.nextSibling;
-               }
-               break;
-            case "ports":
-               _loc12_ = _loc4_.firstChild;
-               while(_loc12_ != null)
-               {
-                  if(_loc12_.nodeName != "port")
-                  {
-                     break;
-                  }
-                  _loc13_ = _loc12_.attributes.value;
-                  if(_loc13_ != undefined)
-                  {
-                     this._eaPorts.push({label:_loc13_,data:_loc13_});
-                  }
-                  _loc12_ = _loc12_.nextSibling;
-               }
-               break;
-            case "clientdata":
-               _loc14_ = _loc4_.firstChild;
-               while(_loc14_ != null)
-               {
-                  _loc15_ = _loc14_.attributes.name;
-                  if(_loc15_ != undefined)
-                  {
-                     _loc16_ = {};
-                     _loc16_.name = _loc15_;
-                     _loc17_ = [];
-                     _loc18_ = _loc14_.firstChild;
-                     while(_loc18_ != null)
-                     {
-                        switch(_loc18_.nodeName)
-                        {
-                           case "databank":
-                              _loc19_ = Number(_loc18_.attributes.id);
-                              if(_global.isNaN(_loc19_))
-                              {
-                                 break;
-                              }
-                              _loc20_ = _loc17_[_loc19_];
-                              if(_loc20_ == undefined)
-                              {
-                                 _loc20_ = [];
-                                 _loc17_[_loc19_] = _loc20_;
-                              }
-                              _loc21_ = _loc18_.firstChild;
-                              while(_loc21_ != null)
-                              {
-                                 if((_loc0_ = _loc21_.nodeName) === "dataserver")
-                                 {
-                                    _loc22_ = _loc21_.attributes.url;
-                                    _loc23_ = _loc21_.attributes.type;
-                                    _loc24_ = Number(_loc21_.attributes.priority);
-                                    if(_loc22_ != undefined && _loc22_ != "")
-                                    {
-                                       _loc20_.push({url:_loc22_,type:_loc23_,priority:_loc24_,dataBankId:_loc19_});
-                                       System.security.allowDomain(_loc22_);
-                                    }
-                                 }
-                                 _loc21_ = _loc21_.nextSibling;
-                              }
-                              _loc25_ = this.getOptionsSharedObject();
-                              _loc25_.data.dataBanksCount = _loc20_.length;
-                              _loc25_.flush();
-                              break;
-                           case "dataserver":
-                              _loc26_ = dofus.utils.DofusTranslator.STANDARD_DATA_BANK;
-                              _loc27_ = _loc17_[_loc26_];
-                              if(_loc27_ == undefined)
-                              {
-                                 _loc27_ = [];
-                                 _loc17_[_loc26_] = _loc27_;
-                              }
-                              _loc28_ = _loc18_.attributes.url;
-                              _loc29_ = _loc18_.attributes.type;
-                              _loc30_ = Number(_loc18_.attributes.priority);
-                              if(_loc28_ != undefined && _loc28_ != "")
-                              {
-                                 _loc27_.push({url:_loc28_,type:_loc29_,priority:_loc30_,dataBankId:_loc26_});
-                                 System.security.allowDomain(_loc28_);
-                              }
-                              _loc31_ = this.getOptionsSharedObject();
-                              _loc31_.data.dataBanksCount = _loc27_.length;
-                              _loc31_.flush();
-                              break;
-                           default:
-                              this.nonCriticalError(this.getText("UNKNOWN_TYPE_NODE") + " (" + _loc4_.nodeName + ")",this.TABULATION);
-                        }
-                        _loc18_ = _loc18_.nextSibling;
-                     }
-                     _loc16_.dataBanks = _loc17_;
-                     if(_loc17_[dofus.utils.DofusTranslator.STANDARD_DATA_BANK].length > 0)
-                     {
-                        this._eaLangUrl.push({label:_loc16_.name,data:_loc16_});
-                     }
-                     _loc14_ = _loc14_.nextSibling;
-                  }
-               }
-               break;
-            case "cacheasbitmap":
-               _loc32_ = _loc4_.firstChild;
-               while(_loc32_ != null)
-               {
-                  _loc33_ = _loc32_.attributes.element;
-                  _loc34_ = _loc32_.attributes.value == "true";
-                  _global.CONFIG.cacheAsBitmap[_loc33_] = _loc34_;
-                  _loc32_ = _loc32_.nextSibling;
-               }
-               break;
-            case "servers":
-               _loc35_ = _loc4_.firstChild;
-               _global.CONFIG.customServersIP = [];
-               while(_loc35_ != null)
-               {
-                  _loc36_ = _loc35_.attributes.id;
-                  _loc37_ = _loc35_.attributes.ip;
-                  _loc38_ = _loc35_.attributes.port;
-                  _global.CONFIG.customServersIP[_loc36_] = {ip:_loc37_,port:_loc38_};
-                  _loc35_ = _loc35_.nextSibling;
-               }
-               break;
-            case "login":
-               _global.CONFIG.autoLogin = {account:_loc4_.attributes.account,password:_loc4_.attributes.password};
-               break;
-            default:
-               this.nonCriticalError(this.getText("UNKNOWN_TYPE_NODE") + " (" + _loc4_.nodeName + ")",this.TABULATION);
-         }
-         _loc4_ = _loc4_.nextSibling;
-      }
+      this._ex.parseConfigNodes(_loc4_,this._eaLauncherConf,this._eaConnServer,this._eaPorts,this._eaLangUrl);
       if(this._eaLangUrl.length == 0 || this._eaLauncherConf.length == 0)
       {
          this.criticalError("CORRUPT_CONFIG_FILE",this.TABULATION,false);

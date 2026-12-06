@@ -12,6 +12,7 @@ class dofus.graphics.gapi.ui.CardsUpgrader extends dofus.graphics.gapi.core.Dofu
    var _winCrafter;
    var _winInventory;
    var addToQueue;
+   var api;
    var gapi;
    var unloadThis;
    static var CLASS_NAME = "CardsUpgrader";

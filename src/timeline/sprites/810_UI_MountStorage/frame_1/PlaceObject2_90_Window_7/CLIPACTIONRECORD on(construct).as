@@ -3,6 +3,6 @@ on(construct){
    contentPath = "none";
    enabled = true;
    centerScreen = false;
-   styleName = "LightBrownWindow";
+   styleName = "DarkBrownWindow";
    title = "";
 }

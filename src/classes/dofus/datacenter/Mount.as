@@ -1,6 +1,7 @@
 class dofus.datacenter.Mount extends Object
 {
    var _aEffects;
+   var _bOwnedByPlayerAccount;
    var _lang;
    var _nChevauchorGfxID;
    var _nPods;
@@ -12,22 +13,25 @@ class dofus.datacenter.Mount extends Object
    var customColor2;
    var customColor3;
    var dispatchEvent;
-   var fecondable;
-   var fecondation;
+   var energy;
+   var energyMax;
    var gfxFile;
    var level;
    var maturity;
    var maturityMax;
    var modelID;
-   var mountable;
    var newBorn;
-   var ownerName;
-   var sex;
-   var wild;
+   var xp;
+   var xpMax;
+   static var api;
+   static var STAT_READY_THRESHOLD = 7500;
+   static var SERENITY_NEUTRAL_RANGE = 2000;
+   var _sOwnerName = "-1";
    var _bNewBorn = false;
    function Mount(nModelID, nChevauchorGfxID, bNewBorn)
    {
       super();
+      dofus.datacenter.Mount.api = _global.API;
       mx.events.EventDispatcher.initialize(this);
       this.newBorn = bNewBorn;
       this.modelID = nModelID;
@@ -59,7 +63,15 @@ class dofus.datacenter.Mount extends Object
    }
    function get modelName()
    {
-      return this._lang.n;
+      var _loc2_ = this._lang.n;
+      var _loc3_;
+      if(dofus.Constants.DEBUG)
+      {
+         _loc3_ = " (" + this.modelID;
+         _loc3_ += ")";
+         _loc2_ += _loc3_;
+      }
+      return _loc2_;
    }
    function get iconFile()
    {
@@ -74,6 +86,10 @@ class dofus.datacenter.Mount extends Object
    {
       return this._nPods;
    }
+   function get gfxID()
+   {
+      return this._lang.g;
+   }
    function get isChameleon()
    {
       var _loc2_;
@@ -86,6 +102,14 @@ class dofus.datacenter.Mount extends Object
          }
       }
       return false;
+   }
+   function get hasHarness()
+   {
+      return dofus.datacenter.Mount.api.datacenter.Player.InventoryByItemPositions.getItemAt(16) != undefined;
+   }
+   function get harnessItem()
+   {
+      return dofus.datacenter.Item(dofus.datacenter.Mount.api.datacenter.Player.InventoryByItemPositions.getItemAt(16));
    }
    function get color1()
    {
@@ -111,9 +135,25 @@ class dofus.datacenter.Mount extends Object
       }
       return this._lang.c3;
    }
-   function isMine(oApi)
+   function get ownerName()
    {
-      return this.ownerName == oApi.datacenter.Player.Name;
+      if(this._sOwnerName == "-1" || this._sOwnerName == -1)
+      {
+         return dofus.datacenter.Mount.api.lang.getText("UNKNOWN_OWNER");
+      }
+      return this._sOwnerName;
+   }
+   function set ownerName(sOwnerName)
+   {
+      this._sOwnerName = sOwnerName;
+   }
+   function get isMine()
+   {
+      return this._bOwnedByPlayerAccount;
+   }
+   function set isMine(bOwnedByPlayerAccount)
+   {
+      this._bOwnedByPlayerAccount = bOwnedByPlayerAccount;
    }
    function get mature()
    {
@@ -122,6 +162,14 @@ class dofus.datacenter.Mount extends Object
    function get effects()
    {
       return dofus.datacenter.Item.getItemDescriptionEffects(this._aEffects,undefined,true,false);
+   }
+   function get cornerIconFile()
+   {
+      if(this.hasHarness)
+      {
+         return "Ceremonial";
+      }
+      return "";
    }
    function setEffects(compressedData)
    {
@@ -142,26 +190,35 @@ class dofus.datacenter.Mount extends Object
          _loc4_ = _loc4_ + 1;
       }
    }
-   function getToolTip()
-   {
-      var _loc2_ = this.modelName;
-      _loc2_ += "\n" + _global.API.lang.getText("NAME_BIG") + " : " + this.name;
-      _loc2_ += "\n" + _global.API.lang.getText("LEVEL") + " : " + this.level;
-      _loc2_ += "\n" + _global.API.lang.getText("CREATE_SEX") + " : " + (!this.sex ? _global.API.lang.getText("ANIMAL_MEN") : _global.API.lang.getText("ANIMAL_WOMEN"));
-      _loc2_ += "\n" + _global.API.lang.getText("MOUNTABLE") + " : " + (!this.mountable ? _global.API.lang.getText("NO") : _global.API.lang.getText("YES"));
-      _loc2_ += "\n" + _global.API.lang.getText("WILD") + " : " + (!this.wild ? _global.API.lang.getText("NO") : _global.API.lang.getText("YES"));
-      if(this.fecondation > 0)
-      {
-         _loc2_ += "\n" + _global.API.lang.getText("PREGNANT_SINCE",[this.fecondation]);
-      }
-      else if(this.fecondable)
-      {
-         _loc2_ += "\n" + _global.API.lang.getText("FECONDABLE");
-      }
-      return _loc2_;
-   }
    function get forceReloadOnContainer()
    {
       return true;
+   }
+   function get style()
+   {
+      return "";
+   }
+   function showStatsTooltip(sStyle, sBottomContent)
+   {
+      var _loc4_ = "<b>" + this.name + "</b>" + " (" + this.modelName + ")" + " - " + dofus.datacenter.Mount.api.lang.getText("LEVEL_SMALL") + " " + this.level + "\n";
+      var _loc5_ = "";
+      if(this.level < 100)
+      {
+         _loc5_ += dofus.datacenter.Mount.api.lang.getText("EXPERIMENT") + " : " + new ank.utils.ExtendedString(this.xp).addMiddleChar(dofus.datacenter.Mount.api.lang.getConfigText("THOUSAND_SEPARATOR"),3) + " / " + new ank.utils.ExtendedString(this.xpMax).addMiddleChar(dofus.datacenter.Mount.api.lang.getConfigText("THOUSAND_SEPARATOR"),3) + "\n";
+      }
+      _loc5_ += dofus.datacenter.Mount.api.lang.getText("ENERGY") + " : " + new ank.utils.ExtendedString(this.energy).addMiddleChar(dofus.datacenter.Mount.api.lang.getConfigText("THOUSAND_SEPARATOR"),3) + " / " + new ank.utils.ExtendedString(this.energyMax).addMiddleChar(dofus.datacenter.Mount.api.lang.getConfigText("THOUSAND_SEPARATOR"),3) + "\n";
+      var _loc6_ = this.effects;
+      var _loc7_ = "";
+      var _loc8_ = 0;
+      while(_loc8_ < _loc6_.length)
+      {
+         _loc7_ += "\n" + _loc6_[_loc8_].description;
+         _loc8_ = _loc8_ + 1;
+      }
+      if(sBottomContent != undefined)
+      {
+         _loc7_ += (_loc7_ == "" ? "\n" : "\n\n") + sBottomContent;
+      }
+      dofus.datacenter.Mount.api.ui.showTooltip(_loc4_ + "\n" + _loc5_ + _loc7_,sStyle + "ToolTip");
    }
 }

@@ -5,6 +5,7 @@ class dofus.managers.GameActionsManager extends dofus.utils.ApiElement
    var _data;
    var _nGenericID;
    var _state;
+   var api;
    static var STATE_TRANSMITTING = 2;
    static var STATE_IN_PROGRESS = 1;
    static var STATE_READY = 0;

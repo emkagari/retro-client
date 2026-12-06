@@ -1,7 +1,7 @@
 on(construct){
    disableBackground = false;
    enabled = true;
-   maximum = 100;
+   maximum = 10000;
    minimum = 0;
    renderer = "ProgressBarDefaultRenderer";
    showAnimOnLoad = false;

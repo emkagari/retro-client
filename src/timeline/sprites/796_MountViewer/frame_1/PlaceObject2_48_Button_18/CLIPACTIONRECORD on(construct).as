@@ -3,7 +3,7 @@ on(construct){
    backgroundUp = "ButtonTabUp";
    enabled = true;
    icon = "";
-   label = "Infos";
+   label = "";
    selected = true;
    styleName = "BrownTabButton";
    toggle = true;

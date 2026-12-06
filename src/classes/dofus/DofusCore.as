@@ -227,6 +227,10 @@ class dofus.DofusCore extends ank.utils.QueueEmbedMovieClip
       Object.registerClass("UI_ItemViewer",dofus.graphics.gapi.ui.ItemViewer);
       Object.registerClass("UI_ChooseItemSkin",dofus.graphics.gapi.ui.ChooseItemSkin);
       Object.registerClass("MountViewer",dofus.graphics.gapi.controls.MountViewer);
+      Object.registerClass("MountViewerGeneral",dofus.graphics.gapi.controls.mountviewer.MountViewerGeneral);
+      Object.registerClass("MountViewerStats",dofus.graphics.gapi.controls.mountviewer.MountViewerStats);
+      Object.registerClass("MountViewerCapacities",dofus.graphics.gapi.controls.mountviewer.MountViewerCapacities);
+      Object.registerClass("MountViewerEffects",dofus.graphics.gapi.controls.mountviewer.MountViewerEffects);
       Object.registerClass("UI_MountViewer",dofus.graphics.gapi.ui.MountViewer);
       Object.registerClass("UI_Mount",dofus.graphics.gapi.ui.Mount);
       Object.registerClass("CircleBar",ank.gapi.controls.CircleBar);
@@ -284,6 +288,7 @@ class dofus.DofusCore extends ank.utils.QueueEmbedMovieClip
       Object.registerClass("UI_MountAncestorsViewer",dofus.graphics.gapi.ui.MountAncestorsViewer);
       Object.registerClass("ItemSetViewer",dofus.graphics.gapi.controls.ItemSetViewer);
       Object.registerClass("LivingItemsViewer",dofus.graphics.gapi.controls.LivingItemsViewer);
+      Object.registerClass("EquippedMountViewer",dofus.graphics.gapi.controls.EquippedMountViewer);
       Object.registerClass("EvolvingItemsViewer",dofus.graphics.gapi.controls.EvolvingItemsViewer);
       Object.registerClass("SpellFullInfosViewerItem",dofus.graphics.gapi.controls.spellfullinfosvieweritem.SpellFullInfosViewerItem);
       Object.registerClass("ItemViewerItem",dofus.graphics.gapi.controls.itemviewer.ItemViewerItem);
@@ -300,6 +305,7 @@ class dofus.DofusCore extends ank.utils.QueueEmbedMovieClip
       Object.registerClass("ActionPointsViewer",dofus.graphics.gapi.controls.PointsViewer);
       Object.registerClass("Heart",dofus.graphics.gapi.controls.Heart);
       Object.registerClass("UI_Banner",dofus.graphics.gapi.ui.Banner);
+      Object.registerClass("BannerButtons",dofus.graphics.gapi.ui.banner.BannerButtons);
       Object.registerClass("ButtonBannerRoundDown",ank.gapi.controls.button.ButtonBackground);
       Object.registerClass("ButtonBannerRoundUp",ank.gapi.controls.button.ButtonBackground);
       Object.registerClass("ButtonBannerRoundInSearchDown",ank.gapi.controls.button.ButtonBackground);

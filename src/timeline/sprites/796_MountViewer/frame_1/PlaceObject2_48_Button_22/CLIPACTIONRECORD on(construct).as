@@ -1,8 +1,8 @@
 on(construct){
-   backgroundDown = "ButtonTransparentUp";
-   backgroundUp = "ButtonTransparentUp";
+   backgroundDown = "ButtonToggleDown";
+   backgroundUp = "ButtonToggleUp";
    enabled = true;
-   icon = "";
+   icon = "Ghost";
    label = "";
    selected = false;
    styleName = "FilterButton";

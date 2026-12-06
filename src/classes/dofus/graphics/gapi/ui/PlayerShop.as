@@ -163,21 +163,6 @@ class dofus.graphics.gapi.ui.PlayerShop extends dofus.graphics.gapi.core.DofusAd
          this.api.network.Exchange.buy(oEvent.target.params.id,oEvent.target.params.quantity);
       }
    }
-   function applyColor(mc, zone)
-   {
-      var _loc4_ = this._colors[zone];
-      if(_loc4_ == -1 || _loc4_ == undefined)
-      {
-         return undefined;
-      }
-      var _loc5_ = (_loc4_ & 0xFF0000) >> 16;
-      var _loc6_ = (_loc4_ & 0xFF00) >> 8;
-      var _loc7_ = _loc4_ & 0xFF;
-      var _loc8_ = new Color(mc);
-      var _loc9_ = {};
-      _loc9_ = {ra:0,ga:0,ba:0,rb:_loc5_,gb:_loc6_,bb:_loc7_};
-      _loc8_.setTransform(_loc9_);
-   }
    function switchMerchant(bPrevious)
    {
       var _loc3_ = this.api.datacenter.Temporary.Shop.id;
@@ -317,7 +302,7 @@ class dofus.graphics.gapi.ui.PlayerShop extends dofus.graphics.gapi.core.DofusAd
       var ref = this;
       this._ldrArtwork.content.stringCourseColor = function(mc_, nStringCourseColor)
       {
-         ref.applyColor(mc_,nStringCourseColor);
+         dofus.managers.ColorsManager.getInstance().applyColor(mc_,ref._colors[nStringCourseColor]);
       };
    }
 }

@@ -805,10 +805,24 @@ class dofus.aks.Game extends dofus.aks.Handler
       switch(oEvent.target._name)
       {
          case "AskYesNoEnabledPVP":
-            this.api.network.Game.enabledPVPMode(true);
+            if(this.api.datacenter.Game.isFight)
+            {
+               this.api.kernel.showMessage(undefined,this.api.lang.getText("ERROR_91"),"ERROR_CHAT");
+            }
+            else
+            {
+               this.api.network.Game.enabledPVPMode(true);
+            }
             break;
          case "AskYesNoDisabledPVP":
-            this.api.network.Game.enabledPVPMode(false);
+            if(this.api.datacenter.Game.isFight)
+            {
+               this.api.kernel.showMessage(undefined,this.api.lang.getText("ERROR_91"),"ERROR_CHAT");
+            }
+            else
+            {
+               this.api.network.Game.enabledPVPMode(false);
+            }
          default:
             return;
       }

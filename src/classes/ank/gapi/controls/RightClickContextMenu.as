@@ -21,16 +21,6 @@ class ank.gapi.controls.RightClickContextMenu extends ContextMenu
          _loc3_.onMouseUp();
       }
       api.mouseClicksMemorizer.storeCurrentMouseClick(true);
-      if(api.gfx.rollOverMcSprite != undefined && !(api.gfx.rollOverMcSprite.data instanceof dofus.datacenter.Character))
-      {
-         api.gfx.onSpriteRelease(api.gfx.rollOverMcSprite,true);
-         return undefined;
-      }
-      if(api.gfx.rollOverMcObject != undefined)
-      {
-         api.gfx.onObjectRelease(api.gfx.rollOverMcObject,true);
-         return undefined;
-      }
       var _loc4_ = api.ui.uiComponents;
       var _loc5_ = 0;
       var _loc6_;
@@ -98,8 +88,30 @@ class ank.gapi.controls.RightClickContextMenu extends ContextMenu
                _loc6_.createMapPopupMenu(_loc7_);
                return undefined;
             }
+            if(_loc7_ instanceof dofus.datacenter.Mount)
+            {
+               if(_loc6_.createMountPopupMenu != undefined)
+               {
+                  _loc6_.createMountPopupMenu(_loc7_);
+               }
+               else
+               {
+                  _loc6_.itemViewer.createMountPopupMenu(_loc7_);
+               }
+               return undefined;
+            }
          }
          _loc5_ = _loc5_ + 1;
+      }
+      if(api.gfx.rollOverMcSprite != undefined && !(api.gfx.rollOverMcSprite.data instanceof dofus.datacenter.Character))
+      {
+         api.gfx.onSpriteRelease(api.gfx.rollOverMcSprite,true);
+         return undefined;
+      }
+      if(api.gfx.rollOverMcObject != undefined)
+      {
+         api.gfx.onObjectRelease(api.gfx.rollOverMcObject,true);
+         return undefined;
       }
       var _loc11_;
       if(api.datacenter.Basics.inGame && api.datacenter.Player.isAuthorized)

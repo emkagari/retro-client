@@ -122,7 +122,7 @@ class dofus.graphics.gapi.ui.PopupQuantity extends dofus.graphics.gapi.core.Dofu
    function change(oEvent)
    {
       var _loc3_ = this._winBackground.content;
-      var _loc4_ = Number(_loc3_._tiInput.text);
+      var _loc4_ = _global.parseInt(_loc3_._tiInput.text,10);
       if(_global.isNaN(_loc4_))
       {
          this.value = this._nMin;

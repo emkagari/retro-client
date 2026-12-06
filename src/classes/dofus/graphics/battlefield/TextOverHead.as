@@ -54,7 +54,7 @@ class dofus.graphics.battlefield.TextOverHead extends dofus.graphics.battlefield
       this.drawBackground(_loc10_,_loc9_,dofus.graphics.battlefield.AbstractTextOverHead.BACKGROUND_COLOR);
       if(_loc8_)
       {
-         this.drawGfx(sFile,nFrame);
+         this.drawGfx(sFile,nFrame,_loc9_);
          this.addPvpGfxEffect(nPvpGain,nFrame);
       }
    }

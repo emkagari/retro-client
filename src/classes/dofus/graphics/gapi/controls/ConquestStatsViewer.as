@@ -207,7 +207,11 @@ class dofus.graphics.gapi.controls.ConquestStatsViewer extends dofus.graphics.ga
             this.api.kernel.GameManager.showDisgraceSanction();
             break;
          case this._btnTogglePvP:
-            if(this.api.datacenter.Player.rank.enable)
+            if(this.api.datacenter.Game.isFight)
+            {
+               this.api.kernel.showMessage(undefined,this.api.lang.getText("ERROR_91"),"ERROR_CHAT");
+            }
+            else if(this.api.datacenter.Player.rank.enable)
             {
                this.api.network.Game.askDisablePVPMode();
             }
@@ -224,11 +228,18 @@ class dofus.graphics.gapi.controls.ConquestStatsViewer extends dofus.graphics.ga
       var _loc0_;
       if((_loc0_ = oEvent.target._name) === "AskYesNoToggleHuntFinder")
       {
-         if(!this.api.datacenter.Player.rank.enable)
+         if(this.api.datacenter.Game.isFight)
          {
-            this.api.network.Game.enabledPVPMode(true);
+            this.api.kernel.showMessage(undefined,this.api.lang.getText("ERROR_91"),"ERROR_CHAT");
          }
-         this.api.network.Game.toggleHunterMatchmakingRegister();
+         else
+         {
+            if(!this.api.datacenter.Player.rank.enable)
+            {
+               this.api.network.Game.enabledPVPMode(true);
+            }
+            this.api.network.Game.toggleHunterMatchmakingRegister();
+         }
       }
    }
    function over(oEvent)

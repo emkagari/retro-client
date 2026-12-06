@@ -14,15 +14,20 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
    var _lblPercentXPValue;
    var _mcTextInputBackground;
    var _mvMountViewer;
+   var _sCurrentTab;
    var _tiName;
    var _win;
    var addToQueue;
-   var gapi;
+   var api;
    var unloadThis;
    static var CLASS_NAME = "Mount";
    function Mount()
    {
       super();
+   }
+   function set currentTab(sTab)
+   {
+      this._sCurrentTab = sTab;
    }
    function init()
    {
@@ -30,7 +35,7 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
    }
    function destroy()
    {
-      this.gapi.hideTooltip();
+      this.api.ui.hideTooltip();
    }
    function callClose()
    {
@@ -106,7 +111,7 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
             this.editName(true);
             break;
          case this._btnXP:
-            _loc3_ = this.gapi.loadUIComponent("PopupQuantity","PopupQuantity",{value:this.api.datacenter.Player.mountXPPercent,min:0,max:90});
+            _loc3_ = this.api.ui.loadUIComponent("PopupQuantity","PopupQuantity",{value:this.api.datacenter.Player.mountXPPercent,min:0,max:90});
             _loc3_.addEventListener("validate",this);
             break;
          case this._btnClose:
@@ -122,6 +127,7 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
             _loc4_ = this.api.ui.createPopupMenu();
             _loc5_ = this.api.datacenter.Player.mount;
             _loc4_.addStaticItem(_loc5_.name);
+            _loc4_.addItem(this.api.lang.getText("MOUNT_FEED_TOOLTIP"),this,this.feedMount,undefined,_loc5_.energy < _loc5_.energyMax);
             _loc4_.addItem(this.api.lang.getText("MOUNT_CASTRATE_TOOLTIP"),this,this.castrateMount);
             _loc4_.addItem(this.api.lang.getText("MOUNT_KILL_TOOLTIP"),this,this.killMount);
             _loc4_.show(_root._xmouse,_root._ymouse);
@@ -137,11 +143,15 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
    {
       this.api.kernel.showMessage(undefined,this.api.lang.getText("DO_U_KILL_YOUR_MOUNT"),"CAUTION_YESNO",{name:"KillMount",listener:this});
    }
+   function feedMount()
+   {
+      this.api.ui.loadUIComponent("ChooseFeed","ChooseFeed",{itemsType:["isFoodForMount"],item:this._mvMountViewer.mount});
+   }
    function nameChanged(oEvent)
    {
-      var _loc3_ = this.api.datacenter.Player.mount;
-      this._lblNameValue.text = _loc3_.name;
-      this._tiName.text = _loc3_.name;
+      var _loc3_ = !(oEvent.name == undefined || oEvent.name == "") ? oEvent.name : this.api.datacenter.Player.mount.name;
+      this._lblNameValue.text = _loc3_;
+      this._tiName.text = _loc3_;
       this.editName(false);
    }
    function mountChanged(oEvent)
@@ -150,6 +160,10 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
       if(_loc3_ != undefined)
       {
          _loc3_.addEventListener("nameChanged",this);
+         if(this._sCurrentTab != undefined)
+         {
+            this._mvMountViewer.currentTab = this._sCurrentTab;
+         }
          this._mvMountViewer.mount = _loc3_;
          this.mountXPPercentChanged();
          this.nameChanged();
@@ -181,26 +195,26 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
       switch(oEvent.target)
       {
          case this._btnName:
-            this.gapi.showTooltip(this.api.lang.getText("MOUNT_RENAME_TOOLTIP"));
+            this.api.ui.showTooltip(this.api.lang.getText("MOUNT_RENAME_TOOLTIP"));
             break;
          case this._btnInventory:
-            this.gapi.showTooltip(this.api.lang.getText("MOUNT_INVENTORY_ACCES"));
+            this.api.ui.showTooltip(this.api.lang.getText("MOUNT_INVENTORY_ACCES"));
             break;
          case this._btnRide:
-            this.gapi.showTooltip(this.api.lang.getText("MOUNT_RIDE_TOOLTIP"));
+            this.api.ui.showTooltip(this.api.lang.getText("MOUNT_RIDE_TOOLTIP"));
             break;
          case this._btnAction:
-            this.gapi.showTooltip(this.api.lang.getText("MOUNT_ACTION_TOOLTIP"));
+            this.api.ui.showTooltip(this.api.lang.getText("MOUNT_ACTION_TOOLTIP"));
             break;
          case this._btnXP:
-            this.gapi.showTooltip(this.api.lang.getText("MOUNT_XP_PERCENT_TOOLTIP"));
+            this.api.ui.showTooltip(this.api.lang.getText("MOUNT_XP_PERCENT_TOOLTIP"));
          default:
             return;
       }
    }
    function out(oEvent)
    {
-      this.gapi.hideTooltip();
+      this.api.ui.hideTooltip();
    }
    function yes(oEvent)
    {

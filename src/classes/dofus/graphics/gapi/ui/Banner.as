@@ -1,41 +1,24 @@
 class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var _aBannerLayout;
    var _bIsMutant;
    var _bIsOnFocus;
-   var _bMoreButton;
-   var _btnAchievement;
-   var _btnEncyclopedia;
-   var _btnEvenementialServer;
    var _btnFights;
-   var _btnFriends;
    var _btnGiveUp;
-   var _btnGuild;
    var _btnHelp;
    var _btnHelpForPanel;
-   var _btnInventory;
-   var _btnJob;
-   var _btnMap;
-   var _btnMore;
-   var _btnMount;
    var _btnNextTurn;
-   var _btnPvP;
-   var _btnQuests;
-   var _btnSpells;
-   var _btnStatsJob;
    var _btnTemporis;
-   var _btnTitle;
    var _cChat;
    var _ccChrono;
    var _circleXtra;
    var _hHeart;
    var _lastKeyIsShortcut;
    var _lblFinalCountDown;
+   var _mcBannerButtons;
    var _mcBgTxtConsole;
    var _mcCircleXtraMask;
    var _mcCircleXtraMaskBig;
    var _mcCircleXtraPlacer;
-   var _mcMoreButtonBg;
    var _mcRightPanel;
    var _mcRightPanelPlacer;
    var _mcXtra;
@@ -53,14 +36,9 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    var gapi;
    var getNextHighestDepth;
    var parentNode_;
-   var setMovieClipTransform;
    static var CHECK_MOUSE_POSITION_REFRESH_RATE = 250;
    static var CLASS_NAME = "Banner";
-   static var DRAGGABLE_BUTTON_EVENTS = ["click","over","out","drag","drop"];
    static var BUTTONS_EVENTS = ["click","over","out"];
-   static var BUTTONS_IN_BANNER = 9;
-   static var BANNER_LAYOUT_VERSION = 2;
-   static var BANNER_DEFAULT_LAYOUT = ["_btnStatsJob","_btnSpells","_btnInventory","_btnQuests","_btnMap","_btnFriends","_btnGuild","_btnPvP","_btnMore","_btnEncyclopedia","_btnTitle","_btnEvenementialServer","_btnAchievement","_btnJob","_btnMount"];
    var _nFightsCount = 0;
    var _bChatAutoFocus = true;
    var _sChatPrefix = "";
@@ -89,6 +67,10 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    function set data(oData)
    {
       this._oData = oData;
+   }
+   function get data()
+   {
+      return this._oData;
    }
    function get fightsCount()
    {
@@ -130,6 +112,14 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    function get illustrationType()
    {
       return this._sCurrentCircleXtra;
+   }
+   function get bannerButtons()
+   {
+      return this._mcBannerButtons;
+   }
+   function get isMutant()
+   {
+      return this._bIsMutant;
    }
    function updateEye()
    {
@@ -316,26 +306,11 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    function updateLocalPlayer()
    {
       this._circleXtra.updateArtwork(false);
-      this._bIsMutant = this._oData.isMutant && !this.api.datacenter.Player.isAuthorized;
       this._msShortcuts.meleeVisible = !this._oData.isMutant && this._msShortcuts.currentTab == dofus.graphics.gapi.controls.MouseShortcuts.TAB_SPELLS;
    }
    function setCurrentTab(oEvent)
    {
       this._msShortcuts.setCurrentTab(oEvent);
-   }
-   function isButtonInMorePanel(sButtonName)
-   {
-      var _loc3_ = this.api.kernel.OptionsManager.getOption("BannerLayout");
-      var _loc4_ = dofus.graphics.gapi.ui.Banner.BUTTONS_IN_BANNER;
-      while(_loc4_ < _loc3_.length)
-      {
-         if(sButtonName == _loc3_[_loc4_])
-         {
-            return true;
-         }
-         _loc4_ = _loc4_ + 1;
-      }
-      return false;
    }
    function init()
    {
@@ -345,13 +320,11 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    function createChildren()
    {
       this._btnFights._visible = false;
-      this.addToQueue({object:this,method:this.initBannerLayout});
       this.addToQueue({object:this,method:this.addListeners});
       this.addToQueue({object:this,method:this.initData});
       this.showPoints(false);
       this.showNextTurnButton(false);
       this.showGiveUpButton(false);
-      this.hideMoreButtons();
       this._mcRightPanelPlacer._visible = false;
       this._mcCircleXtraPlacer._visible = false;
       this.api.ui.unloadUIComponent("FightOptionButtons");
@@ -412,7 +385,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    }
    function addListeners()
    {
-      this.registerButtonEvents(this._aBannerLayout,dofus.graphics.gapi.ui.Banner.DRAGGABLE_BUTTON_EVENTS);
       this.registerButtonEvents(["_btnFights","_btnHelp","_btnNextTurn","_btnGiveUp"],dofus.graphics.gapi.ui.Banner.BUTTONS_EVENTS);
       var _loc2_ = this._ccChrono;
       _loc2_.addEventListener("finalCountDown",this);
@@ -431,7 +403,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
       this._pvMP.addEventListener("out",this);
       this._oData.Spells.addEventListener("modelChanged",this);
       this._oData.Inventory.addEventListener("modelChanged",this);
-      this.api.datacenter.Player.addEventListener("huntMatchmakingStatusChanged",this);
       this._hHeart.onRollOver = function()
       {
          this._parent.over({target:this});
@@ -478,8 +449,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
       this._txtConsole.restrict = dofus.Constants.CHAT_ALLOWED_CHARACTERS;
       this.api.kernel.ChatManager.refresh();
       dofus.graphics.gapi.ui.banner.BannerGauge.setGaugeMode(this,this.api.kernel.OptionsManager.getOption("BannerGaugeMode"));
-      this.updatePvPButtonState();
-      this.updateButtonState(this._btnEvenementialServer,this.api.datacenter.ServerEvenemential.isActif);
       if(this.api.kernel.OptionsManager.getOption("MovableBar"))
       {
          this.displayMovableBar(this.api.kernel.OptionsManager.getOption("MovableBar") && (!this.api.kernel.OptionsManager.getOption("HideSpellBar") || this.api.datacenter.Game.isFight));
@@ -563,153 +532,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
       }
       return _loc2_;
    }
-   function updateBannerButtons()
-   {
-      var _loc2_ = this._aBannerLayout;
-      var _loc3_ = _loc2_.length;
-      var _loc4_ = 476;
-      var _loc5_ = 440;
-      var _loc6_ = 29.25;
-      var _loc7_ = 710;
-      var _loc8_ = 404;
-      var _loc9_ = 28;
-      var _loc10_ = 0;
-      var _loc11_ = 0;
-      var _loc12_;
-      var _loc13_;
-      while(_loc11_ < _loc3_)
-      {
-         _loc12_ = _loc2_[_loc11_];
-         _loc13_ = this[_loc12_];
-         if(_loc13_ != undefined)
-         {
-            if(_loc11_ < dofus.graphics.gapi.ui.Banner.BUTTONS_IN_BANNER)
-            {
-               _loc13_._x = _loc4_ + _loc11_ * _loc6_;
-               _loc13_._y = _loc5_;
-               _loc13_._visible = true;
-            }
-            else
-            {
-               _loc13_._visible = this._bMoreButton;
-               _loc13_._x = _loc7_;
-               _loc13_._y = _loc8_ - _loc10_ * _loc9_;
-               _loc10_ = _loc10_ + 1;
-            }
-         }
-         _loc11_ = _loc11_ + 1;
-      }
-   }
-   function initBannerLayout()
-   {
-      var _loc2_ = this.api.kernel.OptionsManager.getOption("BannerLayout");
-      var _loc3_ = this.api.kernel.OptionsManager.getOption("BannerLayoutVersion");
-      var _loc4_ = dofus.graphics.gapi.ui.Banner.BANNER_DEFAULT_LAYOUT.concat();
-      if(_loc2_.length > 0)
-      {
-         if(_loc3_ != dofus.graphics.gapi.ui.Banner.BANNER_LAYOUT_VERSION)
-         {
-            this._aBannerLayout = this.addNewButtonToBannerLayout(_loc4_,_loc2_);
-            this.api.kernel.OptionsManager.setOption("BannerLayoutVersion",dofus.graphics.gapi.ui.Banner.BANNER_LAYOUT_VERSION);
-            this.saveBannerLayout();
-         }
-         else
-         {
-            this._aBannerLayout = _loc2_.concat();
-         }
-      }
-      else
-      {
-         this._aBannerLayout = _loc4_.concat();
-      }
-      this.updateBannerButtons();
-      this.lockBannerButtons(this.api.kernel.OptionsManager.getOption("BannerLayoutLocked"));
-   }
-   function swapBannerButton(btnToSwap, btnSwapped)
-   {
-      if(!btnToSwap || !btnSwapped)
-      {
-         return undefined;
-      }
-      if(btnToSwap == btnSwapped)
-      {
-         return undefined;
-      }
-      var _loc4_ = btnToSwap._name;
-      var _loc5_ = btnSwapped._name;
-      var _loc8_ = 0;
-      var _loc9_;
-      var _loc6_;
-      var _loc7_;
-      while(_loc8_ < this._aBannerLayout.length)
-      {
-         _loc9_ = this._aBannerLayout[_loc8_];
-         if(_loc6_ == undefined && _loc9_ == _loc4_)
-         {
-            _loc6_ = _loc8_;
-         }
-         if(_loc7_ == undefined && _loc9_ == _loc5_)
-         {
-            _loc7_ = _loc8_;
-         }
-         _loc8_ = _loc8_ + 1;
-      }
-      if(_loc6_ == undefined || _loc7_ == undefined)
-      {
-         return undefined;
-      }
-      var _loc10_ = this._aBannerLayout[_loc6_];
-      this._aBannerLayout[_loc6_] = this._aBannerLayout[_loc7_];
-      this._aBannerLayout[_loc7_] = _loc10_;
-      this.updateBannerButtons();
-      this.saveBannerLayout();
-   }
-   function saveBannerLayout()
-   {
-      if(ank.utils.ExtendedArray.equals(dofus.graphics.gapi.ui.Banner.BANNER_DEFAULT_LAYOUT,this._aBannerLayout))
-      {
-         this.api.kernel.OptionsManager.resetBannerLayout();
-         return undefined;
-      }
-      this.api.kernel.OptionsManager.setOption("BannerLayout",this._aBannerLayout);
-   }
-   function addNewButtonToBannerLayout(aNewButtons, aOldButtons)
-   {
-      var _loc4_ = [];
-      var _loc5_ = {};
-      var _loc6_ = {};
-      var _loc7_ = 0;
-      while(_loc7_ < aNewButtons.length)
-      {
-         _loc5_[aNewButtons[_loc7_]] = true;
-         _loc7_ = _loc7_ + 1;
-      }
-      var _loc8_ = 0;
-      var _loc9_;
-      while(_loc8_ < aOldButtons.length)
-      {
-         _loc9_ = aOldButtons[_loc8_];
-         if(_loc5_[_loc9_] && !_loc6_[_loc9_])
-         {
-            _loc4_.push(_loc9_);
-            _loc6_[_loc9_] = true;
-         }
-         _loc8_ = _loc8_ + 1;
-      }
-      var _loc10_ = 0;
-      var _loc11_;
-      while(_loc10_ < aNewButtons.length)
-      {
-         _loc11_ = aNewButtons[_loc10_];
-         if(!_loc6_[_loc11_])
-         {
-            _loc4_.push(_loc11_);
-            _loc6_[_loc11_] = true;
-         }
-         _loc10_ = _loc10_ + 1;
-      }
-      return _loc4_;
-   }
    function xpChanged()
    {
       dofus.graphics.gapi.ui.banner.BannerGauge.showGaugeMode(this);
@@ -772,42 +594,9 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    {
       return this._txtConsole.text != undefined && this._txtConsole.text != "";
    }
-   function hideMoreButtons()
+   function clickOnBannerButton(sBtn)
    {
-      this._bMoreButton = false;
-      this.updateMoreButtonsWindow();
-      this.addToQueue({object:this,method:this.updateBtnMoreIcon,params:["UI_BannerMoreIcon"]});
-   }
-   function showMoreButtons()
-   {
-      this._bMoreButton = true;
-      this.updateMoreButtonsWindow();
-      this.addToQueue({object:this,method:this.updateBtnMoreIcon,params:["UI_BannerLessIcon"]});
-   }
-   function updateBtnMoreIcon(sIcon)
-   {
-      this._btnMore.icon = sIcon;
-   }
-   function updateMoreButtonsWindow()
-   {
-      var _loc2_ = this._aBannerLayout;
-      var _loc3_ = dofus.graphics.gapi.ui.Banner.BUTTONS_IN_BANNER;
-      while(_loc3_ < _loc2_.length)
-      {
-         this[_loc2_[_loc3_]]._visible = this._bMoreButton;
-         _loc3_ = _loc3_ + 1;
-      }
-      this._mcMoreButtonBg._visible = this._bMoreButton;
-   }
-   function lockBannerButtons(bLocked)
-   {
-      var _loc3_ = this._aBannerLayout;
-      var _loc4_ = 0;
-      while(_loc4_ < _loc3_.length)
-      {
-         ank.gapi.controls.DraggableButton(this[_loc3_[_loc4_]]).dragAndDrop = !bLocked && !this.api.datacenter.Basics.inDemoMode;
-         _loc4_ = _loc4_ + 1;
-      }
+      this.bannerButtons.click({target:this.bannerButtons[sBtn]});
    }
    function onKeys(sKey)
    {
@@ -1000,56 +789,56 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
          case "CHARAC":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.onStatsAskOpen();
+               this.clickOnBannerButton("_btnStatsJob");
                _loc3_ = false;
             }
             break;
          case "SPELLS":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.onSpellAskOpen();
+               this.clickOnBannerButton("_btnSpells");
                _loc3_ = false;
             }
             break;
          case "INVENTORY":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnInventory});
+               this.clickOnBannerButton("_btnInventory");
                _loc3_ = false;
             }
             break;
          case "QUESTS":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnQuests});
+               this.clickOnBannerButton("_btnQuests");
                _loc3_ = false;
             }
             break;
          case "MAP":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnMap});
+               this.clickOnBannerButton("_btnMap");
                _loc3_ = false;
             }
             break;
          case "FRIENDS":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnFriends});
+               this.clickOnBannerButton("_btnFriends");
                _loc3_ = false;
             }
             break;
          case "GUILD":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.onGuildAskOpen();
+               this.clickOnBannerButton("_btnGuild");
                _loc3_ = false;
             }
             break;
          case "GUILD_TAX_COLLECTOR":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts") && this.api.datacenter.Player.guildInfos.isValid)
             {
-               this.onGuildAskOpen("TaxCollectors");
+               this.bannerButtons.onGuildAskOpen("TaxCollectors");
                _loc3_ = false;
             }
             else
@@ -1060,14 +849,14 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
          case "CONQUEST_AND_HUNT":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnPvP});
+               this.clickOnBannerButton("_btnPvP");
                _loc3_ = false;
             }
             break;
          case "MOUNT":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts") && !this.api.datacenter.Basics.aks_current_server.isTemporis())
             {
-               this.click({target:this._btnMount});
+               this.clickOnBannerButton("_btnMount");
                _loc3_ = false;
             }
             break;
@@ -1081,35 +870,35 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
          case "EVENEMENTIAL_SERVER":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts") && this.api.datacenter.ServerEvenemential.isActif)
             {
-               this.click({target:this._btnEvenementialServer});
+               this.clickOnBannerButton("_btnEvenementialServer");
                _loc3_ = false;
             }
             break;
          case "ACHIEVEMENTS":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnAchievement});
+               this.clickOnBannerButton("_btnAchievement");
                _loc3_ = false;
             }
             break;
          case "JOBS":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnJob});
+               this.clickOnBannerButton("_btnJob");
                _loc3_ = false;
             }
             break;
          case "TITLES":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnTitle});
+               this.clickOnBannerButton("_btnTitle");
                _loc3_ = false;
             }
             break;
          case "ENCYCLOPEDIA":
             if(this.api.kernel.OptionsManager.getOption("BannerShortcuts"))
             {
-               this.click({target:this._btnEncyclopedia});
+               this.clickOnBannerButton("_btnEncyclopedia");
                _loc3_ = false;
             }
       }
@@ -1195,138 +984,8 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    {
       this.api.kernel.GameManager.signalFightActivity();
       var _loc3_;
-      var _loc4_;
       switch(oEvent.target)
       {
-         case this._btnPvP:
-            this.api.sounds.events.onBannerRoundButtonClick();
-            if(this.api.datacenter.Player.alignment.index == 0)
-            {
-               this.api.kernel.showMessage(undefined,this.api.lang.getText("NEED_ALIGNMENT"),"ERROR_CHAT");
-            }
-            else
-            {
-               this.showSmileysEmotesPanel(false);
-               this.hideMoreButtons();
-               this.gapi.loadUIAutoHideComponent("Conquest","Conquest",{currentTab:(!Key.isDown(Key.SHIFT) ? "Stats" : "Zones")});
-            }
-            break;
-         case this._btnMount:
-            this.api.sounds.events.onBannerRoundButtonClick();
-            if(this._bIsMutant)
-            {
-               this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_U_ARE_MUTANT"),"ERROR_CHAT");
-               return undefined;
-            }
-            if(this._oData.mount != undefined)
-            {
-               this.showSmileysEmotesPanel(false);
-               this.hideMoreButtons();
-               if(Key.isDown(Key.SHIFT))
-               {
-                  this.api.network.Exchange.request(15);
-               }
-               else if(this.gapi.getUIComponent("MountAncestorsViewer") != undefined)
-               {
-                  this.gapi.unloadUIComponent("MountAncestorsViewer");
-                  this.gapi.unloadUIComponent("Mount");
-               }
-               else
-               {
-                  this.gapi.loadUIAutoHideComponent("Mount","Mount");
-               }
-            }
-            else
-            {
-               this.api.kernel.showMessage(undefined,this.api.lang.getText("UI_ONLY_FOR_MOUNT"),"ERROR_CHAT");
-            }
-            break;
-         case this._btnGuild:
-            this.onGuildAskOpen();
-            break;
-         case this._btnStatsJob:
-            this.onStatsAskOpen();
-            if(this.api.electron.enabled)
-            {
-               this.api.electron.eventClient("eventUIOpened",["stats_click"]);
-            }
-            break;
-         case this._btnSpells:
-            this.onSpellAskOpen();
-            if(this.api.electron.enabled)
-            {
-               this.api.electron.eventClient("eventUIOpened",["spell_click"]);
-            }
-            break;
-         case this._btnEvenementialServer:
-            this.api.sounds.events.onBannerRoundButtonClick();
-            if(!this.api.datacenter.ServerEvenemential.isActif)
-            {
-               this.api.kernel.showMessage(undefined,this.api.lang.getText("ERROR_226"),"ERROR_CHAT");
-               return undefined;
-            }
-            this.showSmileysEmotesPanel(false);
-            this.hideMoreButtons();
-            this.gapi.loadUIAutoHideComponent("ServerEvenemential","ServerEvenemential");
-            break;
-         case this._btnInventory:
-            this.onAskOpen("Inventory");
-            if(this.api.electron.enabled)
-            {
-               this.api.electron.eventClient("eventUIOpened",["inventory_click"]);
-            }
-            break;
-         case this._btnQuests:
-            this.onAskOpen("Quests");
-            if(this.api.electron.enabled)
-            {
-               this.api.electron.eventClient("eventUIOpened",["quest_click"]);
-            }
-            break;
-         case this._btnMap:
-            this.onAskOpen("MapExplorer",undefined,{nHideSprites:1});
-            if(this.api.electron.enabled)
-            {
-               this.api.electron.eventClient("eventUIOpened",["map_click"]);
-            }
-            break;
-         case this._btnFriends:
-            this.onAskOpen("Friends");
-            if(this.api.electron.enabled)
-            {
-               this.api.electron.eventClient("eventUIOpened",["friend_click"]);
-            }
-            break;
-         case this._btnAchievement:
-            _loc3_ = this.api.lang.getDungeonTextFromSubarea(this.api.datacenter.Map.subarea);
-            if(_loc3_ != undefined && (_loc3_.a != undefined && _loc3_.a.length > 0))
-            {
-               this.onAskOpen("Achievements",{displayAchievementWithoutToggle:_loc3_.a[0]});
-            }
-            else
-            {
-               this.onAskOpen("Achievements",{selectedCategory:dofus.graphics.gapi.ui.Achievements.SYNTHESIS_CATEGORY});
-            }
-            break;
-         case this._btnJob:
-            this.onAskOpen("JobViewer");
-            break;
-         case this._btnTitle:
-            this.onAskOpen("TitleAndOrnament");
-            break;
-         case this._btnEncyclopedia:
-            if(Key.isDown(Key.SHIFT))
-            {
-               this.onAskOpen("Encyclopedia",{_sCurrentTab:"Equipments"});
-            }
-            else
-            {
-               this.onAskOpen("Encyclopedia");
-            }
-            break;
-         case this._btnMore:
-            this.onMoreAskOpen();
-            break;
          case this._btnFights:
             if(!this.api.datacenter.Game.isFight)
             {
@@ -1365,20 +1024,20 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
                   dofus.managers.TipsManager.getInstance().displayNextTips();
                   return;
                }
-               _loc4_ = this.api.ui.createPopupMenu();
-               _loc4_.addItem(this.api.lang.getText("SHOW") + " >>",dofus.graphics.gapi.ui.banner.BannerGauge,dofus.graphics.gapi.ui.banner.BannerGauge.showGaugeModeSelectMenu,[this]);
+               _loc3_ = this.api.ui.createPopupMenu();
+               _loc3_.addItem(this.api.lang.getText("SHOW") + " >>",dofus.graphics.gapi.ui.banner.BannerGauge,dofus.graphics.gapi.ui.banner.BannerGauge.showGaugeModeSelectMenu,[this]);
                if(this._sCurrentCircleXtra == "helper")
                {
-                  _loc4_.addStaticItem(this.api.lang.getText("HELP_ME"));
-                  _loc4_.addItem(this.api.lang.getText("KB_TITLE"),this.api.ui,this.api.ui.loadUIComponent,["KnownledgeBase","KnownledgeBase"],true);
-                  _loc4_.addStaticItem(this.api.lang.getText("OTHER_DISPLAY_OPTIONS"));
+                  _loc3_.addStaticItem(this.api.lang.getText("HELP_ME"));
+                  _loc3_.addItem(this.api.lang.getText("KB_TITLE"),this.api.ui,this.api.ui.loadUIComponent,["KnownledgeBase","KnownledgeBase"],true);
+                  _loc3_.addStaticItem(this.api.lang.getText("OTHER_DISPLAY_OPTIONS"));
                }
-               _loc4_.addItem(this.api.lang.getText("BANNER_ARTWORK"),this._circleXtra,this._circleXtra.showCircleXtra,["artwork",true,{bMask:true,bUpdateGauge:true}],this._sCurrentCircleXtra != "artwork");
-               _loc4_.addItem(this.api.lang.getText("BANNER_CLOCK"),this._circleXtra,this._circleXtra.showCircleXtra,["clock",true,{bMask:true,bUpdateGauge:true}],this._sCurrentCircleXtra != "clock");
-               _loc4_.addItem(this.api.lang.getText("BANNER_COMPASS"),this._circleXtra,this._circleXtra.showCircleXtra,["compass",true,{bUpdateGauge:true}],this._sCurrentCircleXtra != "compass");
-               _loc4_.addItem(this.api.lang.getText("BANNER_HELPER"),this._circleXtra,this._circleXtra.showCircleXtra,["helper",true,{bUpdateGauge:true}],this._sCurrentCircleXtra != "helper");
-               _loc4_.addItem(this.api.lang.getText("BANNER_MAP"),this._circleXtra,this._circleXtra.showCircleXtra,["map",true,{bMask:true,bUpdateGauge:true}],this._sCurrentCircleXtra != "map");
-               _loc4_.show(_root._xmouse,_root._ymouse,true);
+               _loc3_.addItem(this.api.lang.getText("BANNER_ARTWORK"),this._circleXtra,this._circleXtra.showCircleXtra,["artwork",true,{bMask:true,bUpdateGauge:true}],this._sCurrentCircleXtra != "artwork");
+               _loc3_.addItem(this.api.lang.getText("BANNER_CLOCK"),this._circleXtra,this._circleXtra.showCircleXtra,["clock",true,{bMask:true,bUpdateGauge:true}],this._sCurrentCircleXtra != "clock");
+               _loc3_.addItem(this.api.lang.getText("BANNER_COMPASS"),this._circleXtra,this._circleXtra.showCircleXtra,["compass",true,{bUpdateGauge:true}],this._sCurrentCircleXtra != "compass");
+               _loc3_.addItem(this.api.lang.getText("BANNER_HELPER"),this._circleXtra,this._circleXtra.showCircleXtra,["helper",true,{bUpdateGauge:true}],this._sCurrentCircleXtra != "helper");
+               _loc3_.addItem(this.api.lang.getText("BANNER_MAP"),this._circleXtra,this._circleXtra.showCircleXtra,["map",true,{bMask:true,bUpdateGauge:true}],this._sCurrentCircleXtra != "map");
+               _loc3_.show(_root._xmouse,_root._ymouse,true);
             }
             else
             {
@@ -1492,8 +1151,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
       }
       var _loc3_;
       var _loc4_;
-      var _loc5_;
-      var _loc6_;
       switch(oEvent.target._name)
       {
          case "_btnHelp":
@@ -1515,45 +1172,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
             }
             this.gapi.showTooltip(_loc3_);
             break;
-         case "_btnPvP":
-            _loc4_ = this.api.lang.getText("CONQUEST_WORD") + " " + this.api.lang.getText("AND") + " " + this.api.lang.getText("HUNT");
-            _loc5_ = this.api.datacenter.Player.huntMatchmakingStatus;
-            if(_loc5_ != undefined && _loc5_.currentStatus == "WAITING_FOR_START_CONFIRMATION")
-            {
-               _loc4_ += "\n\n" + this.api.lang.getText("HUNT_LOOKING_FOR_TARGET_HURRY_UP_ALIGN_" + this.api.datacenter.Player.alignment.index);
-            }
-            this.gapi.showTooltip(_loc4_);
-            break;
-         case "_btnMount":
-            this.gapi.showTooltip(this.api.lang.getText("MY_MOUNT"));
-            break;
-         case "_btnEvenementialServer":
-            if(this.api.datacenter.ServerEvenemential.isActif)
-            {
-               this.gapi.showTooltip(this.api.lang.getText("EVENEMENTIAL_SERVER"));
-            }
-            break;
-         case "_btnGuild":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_GUILD"));
-            break;
-         case "_btnStatsJob":
-            this.api.datacenter.Player.Level != 200 ? this.gapi.showTooltip(this.api.lang.getText("YOUR_STATS_JOB") + "\n\n" + this.api.lang.getText("NEXT_LEVEL") + " " + this.api.kernel.Console.getcurrentXPPercentText() + "\n" + this.api.lang.getText("REQUIRED") + " " + new ank.utils.ExtendedString(this.api.datacenter.Player.XPhigh - this.api.datacenter.Player.XP).addMiddleChar(" ",3) + " " + this.api.lang.getText("WORD_XP")) : this.gapi.showTooltip(this.api.lang.getText("YOUR_STATS_JOB"));
-            break;
-         case "_btnSpells":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_SPELLS"));
-            break;
-         case "_btnQuests":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_QUESTS"));
-            break;
-         case "_btnInventory":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_INVENTORY") + "\n\n" + this.api.datacenter.Player.getWeightText());
-            break;
-         case "_btnMap":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_BOOK"));
-            break;
-         case "_btnFriends":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_FRIENDS"));
-            break;
          case "_btnFights":
             if(this._nFightsCount != 0)
             {
@@ -1573,14 +1191,14 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
             switch(this._sCurrentCircleXtra)
             {
                case "compass":
-                  _loc6_ = oEvent.target.targetCoords;
-                  if(_loc6_ == undefined)
+                  _loc4_ = oEvent.target.targetCoords;
+                  if(_loc4_ == undefined)
                   {
                      this.gapi.showTooltip(this.api.lang.getText("BANNER_SET_FLAG"));
                   }
                   else
                   {
-                     this.gapi.showTooltip(_loc6_[0] + ", " + _loc6_[1]);
+                     this.gapi.showTooltip(_loc4_[0] + ", " + _loc4_[1]);
                   }
                   break;
                case "clock":
@@ -1595,18 +1213,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
             break;
          case "_hHeart":
             this.gapi.showTooltip(this.api.lang.getText("HELP_LIFE"));
-            break;
-         case "_btnAchievement":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_ACHIEVEMENTS"));
-            break;
-         case "_btnJob":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_JOBS"));
-            break;
-         case "_btnTitle":
-            this.gapi.showTooltip(this.api.lang.getText("YOUR_TITLES"));
-            break;
-         case "_btnEncyclopedia":
-            this.gapi.showTooltip(this.api.lang.getText("ENCYCLOPEDIA"));
          default:
             return;
       }
@@ -1645,15 +1251,7 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    function drop(oEvent)
    {
       var _loc0_;
-      var _loc3_;
-      var _loc4_;
-      if((_loc0_ = oEvent.target) !== this._mcbMovableBar)
-      {
-         _loc3_ = oEvent.data.source;
-         _loc4_ = oEvent.target;
-         this.swapBannerButton(_loc3_,_loc4_);
-      }
-      else
+      if((_loc0_ = oEvent.target) === this._mcbMovableBar)
       {
          this.api.kernel.OptionsManager.setOption("MovableBarCoord",{x:this._mcbMovableBar._x,y:this._mcbMovableBar._y,v:this._mcbMovableBar._bVertical});
       }
@@ -1689,42 +1287,6 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    function selectEmote(oEvent)
    {
       this.api.network.Emotes.useEmote(oEvent.index);
-   }
-   function updatePvPButtonState()
-   {
-      var _loc2_ = this.api.datacenter.Player.huntMatchmakingStatus;
-      if(_loc2_ == undefined)
-      {
-         return undefined;
-      }
-      var _loc3_ = _loc2_.currentStatus;
-      switch(_loc3_)
-      {
-         case "PLAYER_LEFT_MATCHMAKING":
-         case "HUNT_STARTED":
-         case "WAITING_FOR_START_CONFIRMATION_TIMEOUT":
-            this._btnPvP.backgroundDown = "ButtonBannerRoundDown";
-            this._btnPvP.backgroundUp = "ButtonBannerRoundUp";
-            break;
-         case "WAITING_FOR_TARGET":
-            this._btnPvP.backgroundDown = "ButtonBannerRoundInSearchDown";
-            this._btnPvP.backgroundUp = "ButtonBannerRoundInSearchUp";
-            break;
-         case "WAITING_FOR_START_CONFIRMATION":
-            this._btnPvP.backgroundDown = "ButtonBannerRoundWaitResponseDown";
-            this._btnPvP.backgroundUp = !dofus.Constants.TRIPLEFRAMERATE ? "ButtonBannerRoundWaitResponseUp" : "ButtonBannerRoundWaitResponseUp_TripleFramerate";
-         default:
-            return;
-      }
-   }
-   function updateButtonState(btn, bEnabled_)
-   {
-      btn.enabled = bEnabled_;
-      this.setMovieClipTransform(btn,!bEnabled_ ? {ra:70,rb:0,ga:70,gb:0,ba:70,bb:0} : {ra:100,rb:0,ga:100,gb:0,ba:100,bb:0});
-   }
-   function huntMatchmakingStatusChanged(oEvent)
-   {
-      this.updatePvPButtonState();
    }
    function configureUseFlashChat(bUse)
    {
@@ -1772,78 +1334,5 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    function statesChanged()
    {
       this._msShortcuts.setSpellStateOnAllContainers();
-   }
-   function onAskOpen(sComponentName, oComponentParams, oUIParams)
-   {
-      this.api.sounds.events.onBannerRoundButtonClick();
-      this.showSmileysEmotesPanel(false);
-      this.hideMoreButtons();
-      this.gapi.loadUIAutoHideComponent(sComponentName,sComponentName,oComponentParams,oUIParams);
-   }
-   function onStatsAskOpen()
-   {
-      this.api.sounds.events.onBannerRoundButtonClick();
-      if(this._bIsMutant)
-      {
-         this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_U_ARE_MUTANT"),"ERROR_CHAT");
-         return undefined;
-      }
-      this.showSmileysEmotesPanel(false);
-      this.hideMoreButtons();
-      this.gapi.loadUIAutoHideComponent("StatsJob","StatsJob");
-   }
-   function onSpellAskOpen()
-   {
-      this.api.sounds.events.onBannerRoundButtonClick();
-      if(this._bIsMutant)
-      {
-         this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_U_ARE_MUTANT"),"ERROR_CHAT");
-         return undefined;
-      }
-      this.showSmileysEmotesPanel(false);
-      this.hideMoreButtons();
-      this.gapi.loadUIAutoHideComponent("Spells","Spells");
-   }
-   function onGuildAskOpen(sCurrentTab)
-   {
-      this.api.sounds.events.onBannerRoundButtonClick();
-      if(this._bIsMutant)
-      {
-         this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_U_ARE_MUTANT"),"ERROR_CHAT");
-         return undefined;
-      }
-      var _loc3_;
-      if(this._oData.guildInfos != undefined)
-      {
-         _loc3_ = sCurrentTab == undefined ? "Members" : sCurrentTab;
-         if(Key.isDown(Key.SHIFT))
-         {
-            if(!this.api.datacenter.Player.guildInfos.isValid)
-            {
-               this.api.kernel.showMessage(undefined,this.api.lang.getText("NOT_ENOUGHT_MEMBERS_IN_GUILD"),"ERROR_CHAT");
-               return undefined;
-            }
-            _loc3_ = "TaxCollectors";
-         }
-         this.showSmileysEmotesPanel(false);
-         this.hideMoreButtons();
-         this.gapi.loadUIAutoHideComponent("Guild","Guild",{currentTab:_loc3_});
-      }
-      else
-      {
-         this.api.kernel.showMessage(undefined,this.api.lang.getText("UI_ONLY_FOR_GUILD"),"ERROR_CHAT");
-      }
-   }
-   function onMoreAskOpen()
-   {
-      this.api.sounds.events.onBannerRoundButtonClick();
-      if(this._bMoreButton)
-      {
-         this.hideMoreButtons();
-      }
-      else
-      {
-         this.showMoreButtons();
-      }
    }
 }

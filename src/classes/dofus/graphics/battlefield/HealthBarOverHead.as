@@ -34,7 +34,7 @@ class dofus.graphics.battlefield.HealthBarOverHead extends dofus.graphics.battle
       this.attachMovie("SpriteHealthBar","_mcSpriteHealthBar",100,{realWidth:nBarWidth,_x:(- nBarWidth) / 2,_y:16 + dofus.graphics.battlefield.AbstractTextOverHead.HEIGHT_SPACER,lifeCurrentValue:nCurrentValue,lifeMinValue:nMinValue,lifeMaxValue:nMaxValue});
       if(_loc10_)
       {
-         this.drawGfx(sFile,nFrame);
+         this.drawGfx(sFile,nFrame,_loc11_);
          this.addPvpGfxEffect(nPvpGain,nFrame);
       }
    }

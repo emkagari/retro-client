@@ -68,9 +68,9 @@ class dofus.aks.extend.GameIn extends dofus.aks.Handler
       var _loc59_;
       var _loc60_;
       var _loc61_;
+      var _loc29_;
       var _loc62_;
       var _loc63_;
-      var _loc29_;
       var _loc64_;
       var _loc65_;
       var _loc66_;
@@ -90,8 +90,6 @@ class dofus.aks.extend.GameIn extends dofus.aks.Handler
       var _loc80_;
       var _loc81_;
       var _loc82_;
-      var _loc83_;
-      var _loc84_;
       for(; _loc4_ >= 0; _loc4_ = _loc4_ - 1)
       {
          _loc5_ = _loc3_[_loc4_];
@@ -382,9 +380,10 @@ class dofus.aks.extend.GameIn extends dofus.aks.Handler
                      _loc46_.scaleY = _loc25_;
                      _loc46_.cell = _loc10_;
                      _loc46_.dir = _loc11_;
-                     _loc46_.ownerName = _loc9_[7];
-                     _loc46_.level = _loc9_[8];
-                     _loc46_.modelID = _loc9_[9];
+                     _loc46_.isMine = _loc9_[7] == "1";
+                     _loc46_.ownerName = _loc9_[8];
+                     _loc46_.level = _loc9_[9];
+                     _loc46_.modelID = _loc9_[10];
                      _loc28_ = this.api.kernel.CharactersManager.createParkMount(_loc13_,_loc14_ == "" ? this.api.lang.getText("NO_NAME") : _loc14_,_loc46_);
                      break;
                   case "-10":
@@ -420,34 +419,29 @@ class dofus.aks.extend.GameIn extends dofus.aks.Handler
                         _loc49_.MP = _loc9_[16];
                         _loc49_.resistances = [Number(_loc9_[17]),Number(_loc9_[18]),Number(_loc9_[19]),Number(_loc9_[20]),Number(_loc9_[21]),Number(_loc9_[22]),Number(_loc9_[23]),Number(_loc9_[24]),Number(_loc9_[25]),Number(_loc9_[26]),Number(_loc9_[27]),Number(_loc9_[28])];
                         _loc49_.team = _loc9_[29];
-                        if(_loc9_[30].indexOf(",") != -1)
+                        if(_loc9_[30] != "")
                         {
-                           _loc50_ = _loc9_[30].split(",");
+                           _loc50_ = String(_loc9_[30]).split(",");
                            _loc51_ = Number(_loc50_[0]);
-                           _loc52_ = _global.parseInt(_loc50_[1],16);
-                           _loc53_ = _global.parseInt(_loc50_[2],16);
-                           _loc54_ = _global.parseInt(_loc50_[3],16);
                            if(!_global.isNaN(_loc51_))
                            {
-                              _loc55_ = new dofus.datacenter.Mount(_loc51_,Number(_loc20_));
-                              _loc55_.customColor1 = _loc52_;
-                              _loc55_.customColor2 = _loc53_;
-                              _loc55_.customColor3 = _loc54_;
-                              _loc49_.mount = _loc55_;
-                           }
-                        }
-                        else
-                        {
-                           _loc56_ = Number(_loc9_[30]);
-                           if(!_global.isNaN(_loc56_))
-                           {
-                              _loc49_.mount = new dofus.datacenter.Mount(_loc56_,Number(_loc20_));
+                              _loc52_ = new dofus.datacenter.Mount(_loc51_,Number(_loc20_));
+                              if(_loc50_.length > 1)
+                              {
+                                 _loc53_ = _global.parseInt(_loc50_[1],16);
+                                 _loc54_ = _global.parseInt(_loc50_[2],16);
+                                 _loc55_ = _global.parseInt(_loc50_[3],16);
+                                 _loc52_.customColor1 = _loc53_;
+                                 _loc52_.customColor2 = _loc54_;
+                                 _loc52_.customColor3 = _loc55_;
+                              }
+                              _loc49_.mount = _loc52_;
                            }
                         }
                         _loc49_.hasCandy = _loc9_[31];
                         _loc49_.hasBuff = _loc9_[32];
-                        _loc49_.LPmax = _loc9_[33];
-                        _loc49_.glowFilter = _loc9_[34];
+                        _loc49_.LPmax = _loc9_[34];
+                        _loc49_.glowFilter = _loc9_[35];
                         if(this.api.datacenter.Player.ID == _loc13_)
                         {
                            this.api.datacenter.Player.LPmax = _loc49_.LPmax;
@@ -467,68 +461,63 @@ class dofus.aks.extend.GameIn extends dofus.aks.Handler
                         _loc49_.guildName = _loc9_[16];
                         _loc49_.emblem = _loc9_[17];
                         _loc49_.restrictions = _loc9_[18];
-                        _loc49_.hasTtgCollection = _loc9_[21] == "1";
-                        _loc49_.glowFilter = _loc9_[22];
-                        if(_loc9_[19].indexOf(",") != -1)
+                        if(_loc9_[19] != "")
                         {
-                           _loc57_ = _loc9_[19].split(",");
-                           _loc58_ = Number(_loc57_[0]);
-                           _loc59_ = _global.parseInt(_loc57_[1],16);
-                           _loc60_ = _global.parseInt(_loc57_[2],16);
-                           _loc61_ = _global.parseInt(_loc57_[3],16);
-                           if(!_global.isNaN(_loc58_))
+                           _loc56_ = String(_loc9_[19]).split(",");
+                           _loc57_ = Number(_loc56_[0]);
+                           if(!_global.isNaN(_loc57_))
                            {
-                              _loc62_ = new dofus.datacenter.Mount(_loc58_,Number(_loc20_));
-                              _loc62_.customColor1 = _loc59_;
-                              _loc62_.customColor2 = _loc60_;
-                              _loc62_.customColor3 = _loc61_;
-                              _loc49_.mount = _loc62_;
+                              _loc58_ = new dofus.datacenter.Mount(_loc57_,Number(_loc20_));
+                              if(_loc56_.length > 1)
+                              {
+                                 _loc59_ = _global.parseInt(_loc56_[1],16);
+                                 _loc60_ = _global.parseInt(_loc56_[2],16);
+                                 _loc61_ = _global.parseInt(_loc56_[3],16);
+                                 _loc58_.customColor1 = _loc59_;
+                                 _loc58_.customColor2 = _loc60_;
+                                 _loc58_.customColor3 = _loc61_;
+                              }
+                              _loc49_.mount = _loc58_;
                            }
                         }
-                        else
-                        {
-                           _loc63_ = Number(_loc9_[19]);
-                           if(!_global.isNaN(_loc63_))
-                           {
-                              _loc49_.mount = new dofus.datacenter.Mount(_loc63_,Number(_loc20_));
-                           }
-                        }
+                        _loc49_.hasTtgCollection = _loc9_[20] == "1";
+                        _loc49_.glowFilter = _loc9_[21];
                      }
                      if(_loc6_)
                      {
                         _loc29_ = [_loc13_,this.createTransitionEffect(),_loc10_,10];
                      }
-                     _loc64_ = _loc48_.split(",");
-                     _loc49_.alignment = new dofus.datacenter.Alignment(Number(_loc64_[0]),Number(_loc64_[1]));
-                     _loc49_.rank = new dofus.datacenter.Rank(Number(_loc64_[2]));
-                     _loc49_.alignment.fallenAngelDemon = _loc64_[4] == 1;
-                     if(_loc64_.length > 3 && _loc13_ != this.api.datacenter.Player.ID)
+                     _loc62_ = _loc48_.split(",");
+                     _loc49_.alignment = new dofus.datacenter.Alignment(Number(_loc62_[0]),Number(_loc62_[1]));
+                     _loc49_.rank = new dofus.datacenter.Rank(Number(_loc62_[2]));
+                     _loc49_.alignment.fallenAngelDemon = _loc62_[4] == 1;
+                     if(_loc62_.length > 3 && _loc13_ != this.api.datacenter.Player.ID)
                      {
                         if(this.api.lang.getAlignmentCanViewPvpGain(this.api.datacenter.Player.alignment.index,Number(_loc49_.alignment.index)))
                         {
-                           _loc65_ = Number(_loc64_[3]) - Number(_loc13_);
-                           _loc66_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MINOR_LIMIT");
-                           _loc67_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MINOR_LIMIT_PRC");
-                           _loc68_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MAJOR_LIMIT");
-                           _loc69_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MAJOR_LIMIT_PRC");
-                           _loc70_ = 0;
-                           if(this.api.datacenter.Player.Level * (1 - _loc67_ / 100) > _loc65_)
+                           _loc63_ = Number(_loc62_[3]) - Number(_loc13_);
+                           _loc64_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MINOR_LIMIT");
+                           _loc65_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MINOR_LIMIT_PRC");
+                           _loc66_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MAJOR_LIMIT");
+                           _loc67_ = this.api.lang.getConfigText("PVP_VIEW_BONUS_MAJOR_LIMIT_PRC");
+                           _loc68_ = 0;
+                           if(this.api.datacenter.Player.Level * (1 - _loc65_ / 100) > _loc63_)
                            {
-                              _loc70_ = -1;
+                              _loc68_ = -1;
                            }
-                           if(this.api.datacenter.Player.Level - _loc65_ > _loc66_)
+                           if(this.api.datacenter.Player.Level - _loc63_ > _loc64_)
                            {
-                              _loc70_ = -1;
+                              _loc68_ = -1;
                            }
-                           if(this.api.datacenter.Player.Level * (1 + _loc69_ / 100) < _loc65_)
+                           if(this.api.datacenter.Player.Level * (1 + _loc67_ / 100) < _loc63_)
                            {
-                              _loc70_ = 1;
+                              _loc68_ = 1;
                            }
-                           if(this.api.datacenter.Player.Level - _loc65_ < _loc68_)
+                           if(this.api.datacenter.Player.Level - _loc63_ < _loc66_)
                            {
-                              _loc70_ = 1;
+                              _loc68_ = 1;
                            }
-                           _loc49_.pvpGain = _loc70_;
+                           _loc49_.pvpGain = _loc68_;
                         }
                      }
                      if(!this.api.datacenter.Game.isFight && (_global.parseInt(_loc13_,10) != this.api.datacenter.Player.ID && ((this.api.datacenter.Player.alignment.index == 1 || this.api.datacenter.Player.alignment.index == 2) && ((_loc49_.alignment.index == 1 || _loc49_.alignment.index == 2) && (_loc49_.alignment.index != this.api.datacenter.Player.alignment.index && (_loc49_.rank.value && this.api.datacenter.Map.bCanAttack))))))
@@ -542,65 +531,65 @@ class dofus.aks.extend.GameIn extends dofus.aks.Handler
                            this.api.kernel.SpeakingItemsManager.triggerEvent(dofus.managers.SpeakingItemsManager.SPEAK_TRIGGER_NEW_ENEMY_STRONG);
                         }
                      }
-                     _loc71_ = this.sliptGfxData(_loc16_);
-                     _loc72_ = _loc71_.gfx;
-                     this.splitGfxForScale(_loc72_[0],_loc49_);
+                     _loc69_ = this.sliptGfxData(_loc16_);
+                     _loc70_ = _loc69_.gfx;
+                     this.splitGfxForScale(_loc70_[0],_loc49_);
                      if(_loc23_.length)
                      {
-                        _loc74_ = _loc23_.split("*");
-                        _loc73_ = new dofus.datacenter.Title(Number(_loc74_[0]),_loc74_[1],undefined,_loc49_.sex);
+                        _loc72_ = _loc23_.split("*");
+                        _loc71_ = new dofus.datacenter.Title(Number(_loc72_[0]),_loc72_[1],undefined,_loc49_.sex);
                      }
-                     _loc49_.title = _loc73_;
+                     _loc49_.title = _loc71_;
                      _loc28_ = this.api.kernel.CharactersManager.createCharacter(_loc13_,_loc14_,_loc49_);
                      dofus.datacenter.Character(_loc28_).isClear = false;
                      _loc28_.allowGhostMode = _loc18_;
-                     _loc75_ = _loc13_;
-                     _loc76_ = _loc71_.shape != "circle" ? 2 : 0;
-                     _loc77_ = 1;
-                     while(_loc77_ < _loc72_.length)
+                     _loc73_ = _loc13_;
+                     _loc74_ = _loc69_.shape != "circle" ? 2 : 0;
+                     _loc75_ = 1;
+                     while(_loc75_ < _loc70_.length)
                      {
-                        if(_loc72_[_loc77_] != "")
+                        if(_loc70_[_loc75_] != "")
                         {
-                           _loc78_ = _loc13_ + "_" + _loc77_;
-                           _loc79_ = {};
-                           this.splitGfxForScale(_loc72_[_loc77_],_loc79_);
-                           _loc80_ = new ank.battlefield.datacenter.Sprite(_loc78_,ank.battlefield.mc.Sprite,dofus.Constants.CLIPS_PERSOS_PATH + _loc79_.gfxID + ".swf");
-                           _loc80_.allDirections = false;
-                           this.api.gfx.addLinkedSprite(_loc78_,_loc75_,_loc76_,_loc80_);
-                           if(!_global.isNaN(_loc79_.scaleX))
+                           _loc76_ = _loc13_ + "_" + _loc75_;
+                           _loc77_ = {};
+                           this.splitGfxForScale(_loc70_[_loc75_],_loc77_);
+                           _loc78_ = new ank.battlefield.datacenter.Sprite(_loc76_,ank.battlefield.mc.Sprite,dofus.Constants.CLIPS_PERSOS_PATH + _loc77_.gfxID + ".swf");
+                           _loc78_.allDirections = false;
+                           this.api.gfx.addLinkedSprite(_loc76_,_loc73_,_loc74_,_loc78_);
+                           if(!_global.isNaN(_loc77_.scaleX))
                            {
-                              this.api.gfx.setSpriteScale(_loc80_.id,_loc79_.scaleX,_loc79_.scaleY);
+                              this.api.gfx.setSpriteScale(_loc78_.id,_loc77_.scaleX,_loc77_.scaleY);
                            }
-                           switch(_loc71_.shape)
+                           switch(_loc69_.shape)
                            {
                               case "circle":
-                                 _loc76_ = _loc77_;
+                                 _loc74_ = _loc75_;
                                  break;
                               case "line":
-                                 _loc75_ = _loc78_;
-                                 _loc76_ = 2;
+                                 _loc73_ = _loc76_;
+                                 _loc74_ = 2;
                            }
                         }
-                        _loc77_ = _loc77_ + 1;
+                        _loc75_ = _loc75_ + 1;
                      }
                }
                this.onSpriteMovement(_loc7_,_loc28_,_loc29_);
             }
             else
             {
-               _loc81_ = _loc5_.substr(1);
-               _loc82_ = this.api.datacenter.Sprites.getItemAt(_loc81_);
+               _loc79_ = _loc5_.substr(1);
+               _loc80_ = this.api.datacenter.Sprites.getItemAt(_loc79_);
                if(!this.api.datacenter.Game.isRunning && this.api.datacenter.Game.isLoggingMapDisconnections)
                {
-                  _loc83_ = _loc82_.name;
-                  _loc84_ = this._aGameSpriteLeftHistory[_loc81_];
-                  if(!_global.isNaN(_loc84_) && getTimer() - _loc84_ < 300)
+                  _loc81_ = _loc80_.name;
+                  _loc82_ = this._aGameSpriteLeftHistory[_loc79_];
+                  if(!_global.isNaN(_loc82_) && getTimer() - _loc82_ < 300)
                   {
-                     this.api.kernel.showMessage(undefined,this.api.kernel.DebugManager.getTimestamp() + " (Map) " + this.api.kernel.ChatManager.getLinkName(_loc81_,_loc83_) + " s\'est déconnecté (" + _loc81_ + ")","ADMIN_CHAT");
+                     this.api.kernel.showMessage(undefined,this.api.kernel.DebugManager.getTimestamp() + " (Map) " + this.api.kernel.ChatManager.getLinkName(_loc79_,_loc81_) + " s\'est déconnecté (" + _loc79_ + ")","ADMIN_CHAT");
                   }
-                  this._aGameSpriteLeftHistory[_loc81_] = getTimer();
+                  this._aGameSpriteLeftHistory[_loc79_] = getTimer();
                }
-               this.onSpriteMovement(_loc7_,_loc82_);
+               this.onSpriteMovement(_loc7_,_loc80_);
             }
          }
       }
@@ -684,14 +673,16 @@ class dofus.aks.extend.GameIn extends dofus.aks.Handler
                case 1:
                   if(this.api.gfx.mapHandler.getCellData(_loc7_).layerObjectExternalData.unicID != _loc8_)
                   {
+                     _loc9_.rideItemDurability = Number(_loc6_[3]);
+                     _loc9_.rideItemDurabilityMax = Number(_loc6_[4]);
                      this.api.gfx.updateCellObjectExternalWithExternalClip(_loc7_,_loc9_.iconFile,1,true,false,_loc9_);
                   }
                   else
                   {
                      _loc9_ = this.api.gfx.mapHandler.getCellData(_loc7_).layerObjectExternalData;
+                     _loc9_.rideItemDurability = Number(_loc6_[3]);
+                     _loc9_.rideItemDurabilityMax = Number(_loc6_[4]);
                   }
-                  _loc9_.rideItemDurability = Number(_loc6_[3]);
-                  _loc9_.rideItemDurabilityMax = Number(_loc6_[4]);
             }
          }
          else

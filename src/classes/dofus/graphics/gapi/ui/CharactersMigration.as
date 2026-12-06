@@ -19,6 +19,7 @@ class dofus.graphics.gapi.ui.CharactersMigration extends dofus.graphics.gapi.cor
    var _oCurrentPlayerData;
    var _taMigrationDesc;
    var addToQueue;
+   var api;
    var gapi;
    var initialized;
    var unloadThis;

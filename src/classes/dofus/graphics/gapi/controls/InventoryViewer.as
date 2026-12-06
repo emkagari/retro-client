@@ -19,6 +19,7 @@ class dofus.graphics.gapi.controls.InventoryViewer extends dofus.graphics.gapi.c
    var _name;
    var _oDataViewer;
    var _oKamasProvider;
+   var _parent;
    var _sCurrentSort;
    var _srSearch;
    var _tiSearch;
@@ -360,6 +361,7 @@ class dofus.graphics.gapi.controls.InventoryViewer extends dofus.graphics.gapi.c
          }
          _loc4_ = _loc4_ + 1;
       }
+      this._parent.hideItemViewer(true);
       this.api.network.Exchange.transferAll((!bExisting ? "1" : "2") + "|" + _loc3_);
    }
    function enableSearch(bEnable)
@@ -394,7 +396,7 @@ class dofus.graphics.gapi.controls.InventoryViewer extends dofus.graphics.gapi.c
       for(var i in this._eaDataProvider)
       {
          _loc5_ = this._eaDataProvider[i];
-         if(_loc4_)
+         if(_loc4_ && !_loc5_.isCaptureItem)
          {
             _loc6_ = _loc5_.getMonsterList();
             if(!(!_loc6_ || _loc6_.length == 0))

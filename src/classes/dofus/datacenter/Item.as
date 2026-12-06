@@ -1,8 +1,8 @@
 class dofus.datacenter.Item extends Object
 {
+   var _aDynamicIDEffect;
    var _aEffectZones;
    var _aEffects;
-   var _aMountCertificateData;
    var _bCanBeExchange;
    var _bIsEvolving;
    var _bIsIncarnation;
@@ -67,6 +67,7 @@ class dofus.datacenter.Item extends Object
    static var OBJECT_ACTION_PET_LIFE = 800;
    static var OBJECT_ACTION_CRAFTED_BY_CHARACTER = 988;
    static var OBJECT_ACTION_FM_BY_CHARACTER = 985;
+   static var OBJECT_ACTION_RIDE_DYNAMIC_ID = 995;
    static var OBJECT_ACTION_SPELL_BOOSTS = [292,291,290,289,288,287,286,285,284,283,282,281];
    static var OBJECT_ACTION_LOCK = 2155;
    static var OBJECT_ACTION_LOCK_TEMPORARY = 2154;
@@ -86,20 +87,16 @@ class dofus.datacenter.Item extends Object
    static var SUPERTYPE_RESOURCE = 9;
    static var SUPERTYPE_CONSUMABLE = 6;
    static var SUPERTYPE_RUNE = 25;
-   var _bRemovedFromInventory = false;
    static var TYPE_FULL_SOUL_STONE_NORMAL = 85;
    static var TYPE_FULL_SOUL_STONE_BOSS = 124;
    static var TYPE_FULL_SOUL_STONE_ARCHI = 125;
    static var TYPE_PET = 18;
    static var WEAPON_CLOSE_COMBAT_TYPES = [4,5,6,7,8,19,21,22];
-   function Item(nID, nUnicID, nQuantity, nPosition, sEffects, nPrice, nSkin, nMood)
+   var _bRemovedFromInventory = false;
+   function Item(nID, nUnicID_, nQuantity, nPosition, sEffects, nPrice_, nSkin, nMood, bChatItem)
    {
       super();
-      this.initialize(nID,nUnicID,nQuantity,nPosition,sEffects,nPrice,nSkin,nMood);
-   }
-   static function isFullSoul(nType)
-   {
-      return nType == dofus.datacenter.Item.TYPE_FULL_SOUL_STONE_NORMAL || (nType == dofus.datacenter.Item.TYPE_FULL_SOUL_STONE_ARCHI || nType == dofus.datacenter.Item.TYPE_FULL_SOUL_STONE_BOSS);
+      this.initialize(nID,nUnicID_,nQuantity,nPosition,sEffects,nPrice_,nSkin,nMood,bChatItem);
    }
    function get isShortcut()
    {
@@ -295,6 +292,15 @@ class dofus.datacenter.Item extends Object
       var _loc2_ = this.type;
       return _loc2_ != 90 && _loc2_ != 77;
    }
+   function get isFoodForMount()
+   {
+      var _loc2_ = this.type;
+      if(_loc2_ == 41 || (_loc2_ == 62 || (_loc2_ == 63 || _loc2_ == 64)))
+      {
+         return true;
+      }
+      return this._nUnicID == 7903 || this._nUnicID == 7904;
+   }
    function get isCeremonial()
    {
       return !!this._oUnicInfos.ce;
@@ -376,6 +382,10 @@ class dofus.datacenter.Item extends Object
    function get hasUnknownSkinsCount()
    {
       return this._bUnknownSkinsCount;
+   }
+   function get dynamicIDEffect()
+   {
+      return this._aDynamicIDEffect;
    }
    function get isFromItemSet()
    {
@@ -589,6 +599,10 @@ class dofus.datacenter.Item extends Object
    }
    function get rangeMin()
    {
+      if(this._nUnicID == 11539 && dofus.datacenter.Item.api.datacenter.Basics.aks_current_server.id == 651)
+      {
+         return 2;
+      }
       return this.getItemFightEffectsText(2);
    }
    function get rangeMax()
@@ -828,14 +842,6 @@ class dofus.datacenter.Item extends Object
    {
       this._isEmptyKey = empty;
    }
-   function get isMountCertificate()
-   {
-      return this._aMountCertificateData != undefined;
-   }
-   function get mountCertificateDetails()
-   {
-      return this._aMountCertificateData;
-   }
    function get isSearchableInEncyclopedia()
    {
       return this._oUnicInfos.es;
@@ -852,25 +858,6 @@ class dofus.datacenter.Item extends Object
    {
       return this.isEquipable || dofus.datacenter.Item.isFullSoul(this.type);
    }
-   static function droppedFromMonstersWithEnabledCriterions(nItemID)
-   {
-      var _loc3_ = dofus.datacenter.Item.api.lang.getItemUnicText(nItemID).drop;
-      if(_loc3_ == undefined)
-      {
-         return [];
-      }
-      var _loc4_ = [];
-      var _loc5_ = 0;
-      while(_loc5_ < _loc3_.length)
-      {
-         if(dofus.datacenter.ItemDrop.isEnabled(_loc3_[_loc5_],nItemID))
-         {
-            _loc4_.push(_loc3_[_loc5_]);
-         }
-         _loc5_ = _loc5_ + 1;
-      }
-      return _loc4_;
-   }
    function get isDroppable()
    {
       var _loc2_ = dofus.datacenter.Item.droppedFromMonstersWithEnabledCriterions(this.unicID);
@@ -880,32 +867,32 @@ class dofus.datacenter.Item extends Object
    {
       return this.superType == dofus.datacenter.Item.SUPERTYPE_CONSUMABLE || (dofus.datacenter.Item.isFullSoul(this.type) || this.isCardType);
    }
-   function initialize(nID, nUnicID, nQuantity, nPosition, sEffects, nPrice, nSkin, nMood)
+   function initialize(nID, nUnicID_, nQuantity, nPosition, sEffects, nPrice_, nSkin, nMood, bChatItem)
    {
       dofus.datacenter.Item.api = _global.API;
       this._itemDateId = dofus.datacenter.Item.DATE_ID--;
       this._nID = nID;
-      this._nUnicID = nUnicID;
+      this._nUnicID = nUnicID_;
       this._nQuantity = nQuantity != undefined ? nQuantity : 1;
       this._nPosition = nPosition != undefined ? nPosition : -1;
-      if(nPrice != undefined)
+      if(nPrice_ != undefined)
       {
-         this._nPrice = nPrice;
+         this._nPrice = nPrice_;
       }
       this._bCanBeExchange = true;
-      this._oUnicInfos = dofus.datacenter.Item.api.lang.getItemUnicText(nUnicID);
-      this.setEffects(sEffects);
+      this._oUnicInfos = dofus.datacenter.Item.api.lang.getItemUnicText(nUnicID_);
+      this.setEffects(sEffects,bChatItem);
       this._bIsLiving = false;
       this._bIsEvolving = false;
       this.updateDataFromEffect();
-      var _loc10_ = dofus.datacenter.Item.api.lang.getItemTypeText(this.type).z;
-      var _loc11_ = _loc10_.split("");
+      var _loc11_ = dofus.datacenter.Item.api.lang.getItemTypeText(this.type).z;
+      var _loc12_ = _loc11_.split("");
       this._aEffectZones = [];
-      var _loc12_ = 0;
-      while(_loc12_ < _loc11_.length)
+      var _loc13_ = 0;
+      while(_loc13_ < _loc12_.length)
       {
-         this._aEffectZones.push({shape:_loc11_[_loc12_],size:ank.utils.Compressor.decode64(_loc11_[_loc12_ + 1])});
-         _loc12_ += 2;
+         this._aEffectZones.push({shape:_loc12_[_loc13_],size:ank.utils.Compressor.decode64(_loc12_[_loc13_ + 1])});
+         _loc13_ += 2;
       }
       this._itemLevel = this.level;
       this._itemType = this.type;
@@ -946,23 +933,26 @@ class dofus.datacenter.Item extends Object
    {
       return this._nSkinId;
    }
-   function setEffects(compressedData)
+   function setEffects(compressedData, bChatItem)
    {
       this._sEffects = compressedData;
       this._aEffects = [];
-      var _loc3_ = compressedData.split(",");
-      var _loc4_ = 0;
-      var _loc5_;
-      while(_loc4_ < _loc3_.length)
+      var _loc4_ = compressedData.split(",");
+      var _loc5_ = 0;
+      var _loc6_;
+      while(_loc5_ < _loc4_.length)
       {
-         _loc5_ = _loc3_[_loc4_].split("#");
-         _loc5_[0] = _global.parseInt(_loc5_[0],16);
-         _loc5_[1] = _loc5_[1] != "" ? _global.parseInt(_loc5_[1],16) : undefined;
-         _loc5_[2] = _loc5_[2] != "" ? _global.parseInt(_loc5_[2],16) : undefined;
-         _loc5_[3] = _loc5_[3] != "" ? _global.parseInt(_loc5_[3],16) : undefined;
-         _loc5_[4] = _loc5_[4];
-         this._aEffects.push(_loc5_);
-         _loc4_ = _loc4_ + 1;
+         _loc6_ = _loc4_[_loc5_].split("#");
+         _loc6_[0] = _global.parseInt(_loc6_[0],16);
+         if(!(bChatItem && _loc6_[0] == dofus.datacenter.Item.OBJECT_ACTION_RIDE_DYNAMIC_ID))
+         {
+            _loc6_[1] = _loc6_[1] != "" ? _global.parseInt(_loc6_[1],16) : undefined;
+            _loc6_[2] = _loc6_[2] != "" ? _global.parseInt(_loc6_[2],16) : undefined;
+            _loc6_[3] = _loc6_[3] != "" ? _global.parseInt(_loc6_[3],16) : undefined;
+            _loc6_[4] = _loc6_[4];
+            this._aEffects.push(_loc6_);
+         }
+         _loc5_ = _loc5_ + 1;
       }
    }
    function clone()
@@ -1100,8 +1090,8 @@ class dofus.datacenter.Item extends Object
                this._nSkin = Number(_loc2_[3]) - 1;
                this._bIsEvolving = true;
                break;
-            case 995:
-               this._aMountCertificateData = [_loc2_[1],_loc2_[2]];
+            case dofus.datacenter.Item.OBJECT_ACTION_RIDE_DYNAMIC_ID:
+               this._aDynamicIDEffect = _loc2_;
          }
       }
       this._bUnknownSkinsCount = this._nNbSkin == undefined;
@@ -1109,6 +1099,10 @@ class dofus.datacenter.Item extends Object
       {
          this._nNbSkin = dofus.datacenter.Item.LEVEL_STEP.length;
       }
+   }
+   static function isFullSoul(nType)
+   {
+      return nType == dofus.datacenter.Item.TYPE_FULL_SOUL_STONE_NORMAL || (nType == dofus.datacenter.Item.TYPE_FULL_SOUL_STONE_ARCHI || nType == dofus.datacenter.Item.TYPE_FULL_SOUL_STONE_BOSS);
    }
    static function getBaseItemEffects(nItemId)
    {
@@ -1317,5 +1311,24 @@ class dofus.datacenter.Item extends Object
    static function getItemTemplate(nUnicId)
    {
       return new dofus.datacenter.Item(-1,nUnicId);
+   }
+   static function droppedFromMonstersWithEnabledCriterions(nItemID)
+   {
+      var _loc3_ = dofus.datacenter.Item.api.lang.getItemUnicText(nItemID).drop;
+      if(_loc3_ == undefined)
+      {
+         return [];
+      }
+      var _loc4_ = [];
+      var _loc5_ = 0;
+      while(_loc5_ < _loc3_.length)
+      {
+         if(dofus.datacenter.ItemDrop.isEnabled(_loc3_[_loc5_],nItemID))
+         {
+            _loc4_.push(_loc3_[_loc5_]);
+         }
+         _loc5_ = _loc5_ + 1;
+      }
+      return _loc4_;
    }
 }

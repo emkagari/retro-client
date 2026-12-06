@@ -71,7 +71,7 @@ class dofus.datacenter.PlayableCharacter extends ank.battlefield.datacenter.Spri
       this.api.gfx.fightPointAnimManager.addLifePointAnim(this.id,dLP);
       if(dLP < 0 && (!this.api.datacenter.Player.isSkippingFightAnimations && (this.api.electron.isWindowFocused || !this.api.kernel.OptionsManager.getOption("AntiLagHideHit"))))
       {
-         this.mc.setAnim("Hit");
+         this.mc.setAnim("hit");
       }
    }
    function updateAP(dAP, bUsed)

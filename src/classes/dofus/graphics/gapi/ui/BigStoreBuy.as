@@ -311,7 +311,7 @@ class dofus.graphics.gapi.ui.BigStoreBuy extends dofus.graphics.gapi.core.DofusA
    {
       this._lstItems.selectedIndex = -1;
       this._mcPricesGrid.updateItem(undefined,true);
-      this._bIsCurrentTypeCeremonial = this._cbTypes.selectedItem.isCeremonial || nTypeID == dofus.datacenter.Item.TYPE_LIVING_ITEM;
+      this._bIsCurrentTypeCeremonial = this._cbTypes.selectedItem.isCeremonial == true;
       this.api.network.Exchange.bigStoreType(nTypeID);
       this._nCurrentTypeSelected = nTypeID;
       this._oCurrentItem = undefined;
@@ -484,9 +484,13 @@ class dofus.graphics.gapi.ui.BigStoreBuy extends dofus.graphics.gapi.core.DofusA
          {
             this._iifFilter = new dofus.graphics.gapi.controls.inventoryviewer.InventoryCeremonialFilter();
          }
-         else
+         else if(this.isTypeCeremonial(Number(this._cbTypes.selectedItem.id)))
          {
             this._iifFilter = new dofus.graphics.gapi.controls.inventoryviewer.InventoryEquipmentFilter();
+         }
+         else
+         {
+            this._iifFilter = undefined;
          }
       }
       else

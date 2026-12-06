@@ -82,21 +82,6 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaBestiaryViewerMonste
       this.api.datacenter.Player.addEventListener("updatePartyProspection",this);
       this.api.datacenter.Player.addEventListener("discernmentChanged",this);
    }
-   function applyColor(mc_, nZone)
-   {
-      var _loc4_ = this._oItem.colors["c" + nZone];
-      if(_loc4_ == -1 || _loc4_ == undefined)
-      {
-         return undefined;
-      }
-      var _loc5_ = (_loc4_ & 0xFF0000) >> 16;
-      var _loc6_ = (_loc4_ & 0xFF00) >> 8;
-      var _loc7_ = _loc4_ & 0xFF;
-      var _loc8_ = new Color(mc_);
-      var _loc9_ = {};
-      _loc9_ = {ra:0,ga:0,ba:0,rb:_loc5_,gb:_loc6_,bb:_loc7_};
-      _loc8_.setTransform(_loc9_);
-   }
    function layoutCtrContent()
    {
       var _loc2_ = this._oItem.id;
@@ -208,7 +193,7 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaBestiaryViewerMonste
       var ref = this;
       this._ldrIcon.content.stringCourseColor = function(mc_, nStringCourseColor)
       {
-         ref.applyColor(mc_,nStringCourseColor);
+         dofus.managers.ColorsManager.getInstance().applyColorFromObject(mc_,nStringCourseColor,ref._oItem.colors);
       };
    }
    function updatePartyProspection(oEvent_)

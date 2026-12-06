@@ -28,6 +28,7 @@ class ank.gapi.controls.ComboBox extends ank.gapi.core.UIBasicComponent
    var localToGlobal;
    var setMovieClipTransform;
    static var CLASS_NAME = "ComboBox";
+   static var MAX_BOTTOM_Y = 438;
    var _bButtonLeft = false;
    var _nRowHeight = 20;
    var _nButtonWidth = 20;
@@ -287,12 +288,15 @@ class ank.gapi.controls.ComboBox extends ank.gapi.core.UIBasicComponent
       var _loc2_ = this._eaDataProvider != undefined ? this._eaDataProvider.length : 1;
       var _loc3_ = this._nListLeftMargin;
       var _loc4_ = this.__height;
-      this._nListWidth = this.__width - this._nListLeftMargin - this._nListRightMargin - 2;
-      this._nListHeight = Math.min(_loc2_,this._nRowCount) * this._nRowHeight + 1;
       var _loc5_ = {x:_loc3_,y:_loc4_};
       this.localToGlobal(_loc5_);
       this._nListX = _loc5_.x;
       this._nListY = _loc5_.y;
+      var _loc6_ = Math.min(_loc2_,this._nRowCount);
+      var _loc7_ = Math.floor((ank.gapi.controls.ComboBox.MAX_BOTTOM_Y - this._nListY - 1) / this._nRowHeight);
+      _loc6_ = Math.max(1,Math.min(_loc6_,_loc7_));
+      this._nListWidth = this.__width - this._nListLeftMargin - this._nListRightMargin - 2;
+      this._nListHeight = _loc6_ * this._nRowHeight + 1;
    }
    function clearDrawedList()
    {

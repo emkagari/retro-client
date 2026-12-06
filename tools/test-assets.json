@@ -1,5 +1,5 @@
 {
- "base": "1.49.10",
+ "base": "1.50.0",
  "tolerance": 8,
  "close": 0.01,
  "extraImages": 37,
@@ -159,10 +159,6 @@
   "shapes/802.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 2"
-  },
-  "shapes/808.svg": {
-   "status": "close",
-   "detail": "0.26 % of pixels, delta up to 255"
   },
   "shapes/811.svg": {
    "status": "close",
@@ -896,10 +892,6 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
-  "shapes/2637.svg": {
-   "status": "close",
-   "detail": "0.00 % of pixels, delta up to 3"
-  },
   "shapes/2674.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
@@ -963,6 +955,10 @@
   "shapes/2977.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/21215.svg": {
+   "status": "close",
+   "detail": "0.26 % of pixels, delta up to 255"
   }
  }
 }

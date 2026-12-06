@@ -266,32 +266,6 @@ class dofus.graphics.gapi.controls.BannerSpriteInfos extends dofus.graphics.gapi
          ldr.tempVars = {fightStateToPut:nState};
       }
    }
-   function applyColor(mc, zone)
-   {
-      var _loc4_ = 0;
-      switch(zone)
-      {
-         case 1:
-            _loc4_ = this._oSprite.color1;
-            break;
-         case 2:
-            _loc4_ = this._oSprite.color2;
-            break;
-         case 3:
-            _loc4_ = this._oSprite.color3;
-      }
-      if(_loc4_ == -1 || _loc4_ == undefined)
-      {
-         return undefined;
-      }
-      var _loc5_ = (_loc4_ & 0xFF0000) >> 16;
-      var _loc6_ = (_loc4_ & 0xFF00) >> 8;
-      var _loc7_ = _loc4_ & 0xFF;
-      var _loc8_ = new Color(mc);
-      var _loc9_ = {};
-      _loc9_ = {ra:0,ga:0,ba:0,rb:_loc5_,gb:_loc6_,bb:_loc7_};
-      _loc8_.setTransform(_loc9_);
-   }
    function initialization(oEvent)
    {
       var _loc3_ = oEvent.target;
@@ -315,7 +289,7 @@ class dofus.graphics.gapi.controls.BannerSpriteInfos extends dofus.graphics.gapi
       var ref = this;
       this._ldrSprite.content.stringCourseColor = function(mc_, nStringCourseColor)
       {
-         ref.applyColor(mc_,nStringCourseColor);
+         dofus.managers.ColorsManager.getInstance().applyColorFromObject(mc_,nStringCourseColor,ref._oSprite);
       };
       var _loc3_;
       if(this._oSprite.glowFilter != undefined && this._oSprite.glowFilter != "")

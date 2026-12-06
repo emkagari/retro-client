@@ -19,11 +19,11 @@ class ank.gapi.controls.SpriteLoader extends ank.gapi.controls.Loader
    }
    function set gfxID(nGfxID)
    {
-      if(nGfxID <= 0)
+      var _loc3_ = dofus.Constants.CLIPS_PERSOS_PATH + nGfxID + ".swf";
+      if(nGfxID <= 0 || this._sURL == _loc3_)
       {
          return;
       }
-      var _loc3_ = dofus.Constants.CLIPS_PERSOS_PATH + nGfxID + ".swf";
       this._sURL = _loc3_;
       if(this._bAutoLoad)
       {
@@ -52,19 +52,19 @@ class ank.gapi.controls.SpriteLoader extends ank.gapi.controls.Loader
    }
    function set colors(aColors)
    {
-      if(typeof (aColors == String))
+      if(typeof aColors == "string")
       {
          aColors = String(aColors).split(",");
       }
       this._aColors = aColors;
       if(this._bLoaded)
       {
-         this.applyColors(aColors);
+         this.updateSprite();
       }
    }
    function set accessories(aAccessories)
    {
-      if(typeof (aAccessories == String))
+      if(typeof aAccessories == "string")
       {
          aAccessories = String(aAccessories).split(",");
       }
@@ -101,11 +101,8 @@ class ank.gapi.controls.SpriteLoader extends ank.gapi.controls.Loader
       if(_loc3_._totalframes == 1)
       {
          _loc4_ = this.recursiveFindMovieclipChild(_loc3_);
+         _loc4_.gotoAndStop(_loc4_._totalframes);
          _loc4_.gotoAndStop("static");
-         if(_loc4_._currentframe == 1)
-         {
-            _loc4_.gotoAndStop(_loc4_._totalframes);
-         }
       }
       this.applyColors(this._aColors);
       this.applyAccessories(this._aAccessories);

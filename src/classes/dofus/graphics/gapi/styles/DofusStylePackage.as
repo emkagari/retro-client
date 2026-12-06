@@ -337,6 +337,8 @@ class dofus.graphics.gapi.styles.DofusStylePackage extends Object
    static var BrownProgressBar = {bgcolor:5327420,upcolor:16737792,uberupcolor:16756480};
    static var BrownProgressBarGain = {bgcolor:5327420,upcolor:16750848,uberupcolor:16737792};
    static var BrownProgressBarLoss = {bgcolor:5327420,upcolor:13369344,uberupcolor:16737792};
+   static var GreenProgressBar = {bgcolor:5327420,upcolor:39168};
+   static var RedProgressBar = {bgcolor:5327420,upcolor:14286848};
    static var EtherealNormalProgressBar = {bgcolor:11840653,upcolor:11840653};
    static var EtherealCriticalProgressBar = {bgcolor:11840653,upcolor:16711680};
    static var SkinDurabilityNormalProgressBar = {bgcolor:11840653,upcolor:10036853};
@@ -361,9 +363,10 @@ class dofus.graphics.gapi.styles.DofusStylePackage extends Object
    static var AchievementProgressBarCategory4 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:13851464};
    static var AchievementProgressBarCategory5 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:13222455};
    static var AchievementProgressBarCategory6 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:13482129};
-   static var AchievementProgressBarCategory7 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:15505192};
+   static var AchievementProgressBarCategory7 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:13610292};
    static var AchievementProgressBarCategory8 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:9538476};
    static var AchievementProgressBarCategory9 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:14445721};
+   static var AchievementProgressBarCategory10 = {bgcolor:dofus.graphics.gapi.styles.DofusStylePackage.AchievementProgressBarCategory1.bgcolor,upcolor:15505192};
    static var BrownPopupMenu = {bordercolor:16777215,backgroundcolor:5327420,foregroundcolor:14012330,itembgcolor:14012330,itemovercolor:16737792,itemstaticbgcolor:5327420,labelstaticstyle:"LightBrownLeftPixelLabel",labelenabledstyle:"BrownLeftPixelLabel",labeldisabledstyle:"GreyBrownLeftPixelLabel"};
    static var OrangeVolumeSlider = {oncolor:16737792,offcolor:11840653};
    static var OrangeChrono = {bgcolor:16737792};
@@ -422,6 +425,7 @@ class dofus.graphics.gapi.styles.DofusStylePackage extends Object
    static var ChooseCharacterSprite = {overcolor:16699273,selectedcolor:15502850,desabledtransform:{ra:70,rb:12,ga:70,gb:11,ba:70,bb:4}};
    static var LightBrownDataGrid = {labelstyle:"WhiteCenterSmallLabel",liststyle:"LightBrownListNoSelect",titlebgcolor:"0x514A3C"};
    static var LightTitleBrownDataGrid = {labelstyle:"WhiteCenterSmallLabel",liststyle:"LightBrownList",titlebgcolor:"0x93866C"};
+   static var LightTitleLightBrownDataGrid = {labelstyle:"WhiteCenterSmallLabel",liststyle:"LightBrownList2",titlebgcolor:"0x93866C"};
    static var TitleBrownDataGrid = {labelstyle:"WhiteNormalCenterBoldLabel",liststyle:"LightBrownList",titlebgcolor:"0x93866C"};
    static var LightTitleBrownDataGridNoSelectNoOver = {labelstyle:"WhiteCenterSmallLabel",liststyle:"LightBrownListNoSelectNoOver",titlebgcolor:"0x93866C"};
    static var ServersDataGrid = {labelstyle:"WhiteCenterSmallLabel",liststyle:"LightBrownListNoSelectNoOver",titlebgcolor:"0x93866C"};

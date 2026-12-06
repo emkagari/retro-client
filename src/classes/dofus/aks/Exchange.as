@@ -121,37 +121,25 @@ class dofus.aks.Exchange extends dofus.aks.Handler
    {
       this.aks.send("EJF" + nJobId,true);
    }
-   function putInShedFromInventory(nMountID)
+   function moveMount(nSource, nTarget, sRideID)
    {
-      this.aks.send("Erp" + nMountID,true);
+      this.aks.send("Efm" + nSource + "|" + nTarget + "|" + sRideID,true);
    }
-   function putInInventoryFromShed(nMountID)
+   function castrateMount(nInterface, sRideID)
    {
-      this.aks.send("Erg" + nMountID,true);
+      this.aks.send("Efc" + nInterface + "|" + sRideID,true);
    }
-   function putInCertificateFromShed(nMountID)
+   function freeMount(nInterface, sRideID)
    {
-      this.aks.send("Erc" + nMountID,true);
+      this.aks.send("Eff" + nInterface + "|" + sRideID,true);
    }
-   function putInShedFromCertificate(nCertifID)
+   function feedMount(nInterface, sRideID, nFoodID, nFoodQuantity)
    {
-      this.aks.send("ErC" + nCertifID,true);
+      this.aks.send("EfF" + nInterface + "|" + sRideID + "|" + nFoodID + "|" + nFoodQuantity,true);
    }
-   function putInMountParkFromShed(nMountID)
+   function renameMount(nInterface, sRideID, sName_)
    {
-      this.aks.send("Efp" + nMountID,true);
-   }
-   function putInShedFromMountPark(nMountID)
-   {
-      this.aks.send("Efg" + nMountID,true);
-   }
-   function killMountInPark(nMountID)
-   {
-      this.aks.send("Eff" + nMountID,false);
-   }
-   function killMount(nMountID)
-   {
-      this.aks.send("Erf" + nMountID,false);
+      this.aks.send("Efr" + nInterface + "|" + sRideID + "|" + sName_,true);
    }
    function getItemMiddlePriceInBigStore(nItemID)
    {
@@ -248,7 +236,7 @@ class dofus.aks.Exchange extends dofus.aks.Handler
                case 13:
                   _loc13_ = "A_WANT_CRAFT_ARTISAN";
             }
-            this.api.electron.makeNotification(this.api.lang.getText(_loc13_,[_loc12_.name]));
+            this.api.electron.makeActionNotification(this.api.lang.getText(_loc13_,[_loc12_.name]),{buttons:[{action:"yes",label:this.api.lang.getText("YES"),focus:true},{action:"no",label:this.api.lang.getText("NO")},{action:"ignore",label:this.api.lang.getText("POPUP_ADD_IGNORE",[_loc12_.name])}],dialog:"AskYesNoIgnoreExchange",icon:"trade.png"});
             this.api.kernel.showMessage(this.api.lang.getText("EXCHANGE"),this.api.lang.getText(_loc13_,[_loc12_.name]),"CAUTION_YESNOIGNORE",{name:"Exchange",player:_loc12_.name,listener:this,params:{player:_loc12_.name}});
          }
       }
@@ -365,6 +353,12 @@ class dofus.aks.Exchange extends dofus.aks.Handler
       var _loc25_;
       var _loc26_;
       var _loc27_;
+      var _loc28_;
+      var _loc29_;
+      var _loc30_;
+      var _loc31_;
+      var _loc32_;
+      var _loc33_;
       switch(_loc5_)
       {
          case 0:
@@ -521,34 +515,54 @@ class dofus.aks.Exchange extends dofus.aks.Handler
          case 16:
             _loc22_ = new ank.utils.ExtendedArray();
             _loc23_ = new ank.utils.ExtendedArray();
+            _loc24_ = new ank.utils.ExtendedArray();
             _loc4_ = _loc6_.split("~");
-            _loc24_ = _loc4_[0].split(";");
-            _loc25_ = _loc4_[1].split(";");
-            if(_loc24_ != undefined)
-            {
-               _loc26_ = 0;
-               while(_loc26_ < _loc24_.length)
-               {
-                  if(_loc24_[_loc26_] != "")
-                  {
-                     _loc22_.push(this.api.network.Mount.createMount(_loc24_[_loc26_]));
-                  }
-                  _loc26_ = _loc26_ + 1;
-               }
-            }
+            _loc25_ = _loc4_[0].split(";");
+            _loc26_ = _loc4_[1].split(";");
+            _loc27_ = _loc4_[2].split(";");
             if(_loc25_ != undefined)
             {
-               _loc27_ = 0;
-               while(_loc27_ < _loc25_.length)
+               _loc28_ = 0;
+               while(_loc28_ < _loc25_.length)
                {
-                  if(_loc25_[_loc27_] != "")
+                  _loc29_ = _loc25_[_loc28_];
+                  if(_loc29_ != "")
                   {
-                     _loc23_.push(this.api.network.Mount.createMount(_loc25_[_loc27_]));
+                     _loc22_.push(this.api.network.Mount.createMount(_loc29_));
                   }
-                  _loc27_ = _loc27_ + 1;
+                  _loc28_ = _loc28_ + 1;
                }
             }
-            this.api.ui.loadUIComponent("MountStorage","MountStorage",{mounts:_loc22_,parkMounts:_loc23_});
+            if(_loc26_ != undefined)
+            {
+               _loc30_ = 0;
+               while(_loc30_ < _loc26_.length)
+               {
+                  _loc31_ = _loc26_[_loc30_];
+                  if(_loc31_ != "")
+                  {
+                     _loc23_.push(this.api.network.Mount.createMount(_loc31_));
+                  }
+                  _loc30_ = _loc30_ + 1;
+               }
+            }
+            if(_loc27_ != undefined)
+            {
+               _loc32_ = 0;
+               while(_loc32_ < _loc27_.length)
+               {
+                  _loc33_ = _loc27_[_loc32_];
+                  if(_loc33_ != "")
+                  {
+                     _loc24_.push(this.api.network.Mount.createMount(_loc33_));
+                  }
+                  _loc32_ = _loc32_ + 1;
+               }
+            }
+            this.api.network.Mount.sortMounts(_loc22_);
+            this.api.network.Mount.sortMounts(_loc23_);
+            this.api.network.Mount.sortMounts(_loc24_);
+            this.api.ui.loadUIComponent("MountStorage","MountStorage",{mounts:_loc22_,parkMounts:_loc23_,inventoryMounts:_loc24_,currentTab:"Stats"});
          default:
             return;
       }
@@ -626,61 +640,51 @@ class dofus.aks.Exchange extends dofus.aks.Handler
          _loc5_.removeItems(_loc8_.index,1);
       }
    }
-   function onMountStorage(sExtraData)
-   {
-      var _loc3_ = sExtraData.charAt(0);
-      var _loc4_ = false;
-      var _loc5_;
-      var _loc6_;
-      switch(_loc3_)
-      {
-         case "~":
-            _loc4_ = true;
-            break;
-         case "+":
-            break;
-         case "-":
-            _loc5_ = Number(sExtraData.substr(1));
-            _loc6_ = this.api.ui.getUIComponent("MountStorage").mounts;
-            for(var a in _loc6_)
-            {
-               if(_loc6_[a].ID == _loc5_)
-               {
-                  _loc6_.removeItems(Number(a),1);
-               }
-            }
-            break;
-         case "E":
-         default:
-            return;
-      }
-      this.api.ui.getUIComponent("MountStorage").mounts.push(this.api.network.Mount.createMount(sExtraData.substr(1),_loc4_));
-   }
    function onMountPark(sExtraData)
    {
-      var _loc3_ = sExtraData.charAt(0);
+      if(sExtraData.charAt(0) == "E")
+      {
+         return undefined;
+      }
+      var _loc3_ = Number(sExtraData.charAt(0));
+      var _loc5_ = this.api.ui.getUIComponent("MountStorage");
       var _loc4_;
-      var _loc5_;
       switch(_loc3_)
       {
+         case 0:
+            _loc4_ = _loc5_.inventoryMounts;
+            break;
+         case 1:
+            _loc4_ = _loc5_.mounts;
+            break;
+         case 2:
+            _loc4_ = _loc5_.parkMounts;
+      }
+      var _loc6_ = sExtraData.charAt(1);
+      var _loc7_ = false;
+      var _loc8_;
+      switch(_loc6_)
+      {
+         case "~":
+            _loc7_ = true;
+            break;
          case "+":
-            this.api.ui.getUIComponent("MountStorage").parkMounts.push(this.api.network.Mount.createMount(sExtraData.substr(1)));
             break;
          case "-":
-            _loc4_ = Number(sExtraData.substr(1));
-            _loc5_ = this.api.ui.getUIComponent("MountStorage").parkMounts;
-            for(var a in _loc5_)
+            _loc8_ = Number(sExtraData.substr(2));
+            for(var a in _loc4_)
             {
-               if(_loc5_[a].ID == _loc4_)
+               if(_loc4_[a].ID == _loc8_)
                {
-                  _loc5_.removeItems(Number(a),1);
+                  _loc4_.removeItems(Number(a),1);
                }
             }
-            break;
-         case "E":
          default:
             return;
       }
+      _loc4_.push(this.api.network.Mount.createMount(sExtraData.substr(2),_loc7_));
+      this.api.network.Mount.sortMounts(_loc4_);
+      _loc5_.modelChanged({target:_loc4_});
    }
    function onCraft(bSuccess, sExtraData)
    {
@@ -792,7 +796,7 @@ class dofus.aks.Exchange extends dofus.aks.Handler
       switch(_loc3_)
       {
          case 1:
-            this.api.electron.makeNotification(this.api.lang.getText("CRAFT_LOOP_END_OK"));
+            this.api.electron.makeNotification(this.api.lang.getText("CRAFT_LOOP_END_OK"),"craft.png");
             _loc4_ = this.api.lang.getText("CRAFT_LOOP_END_OK");
             break;
          case 2:

@@ -4,16 +4,21 @@ class dofus.graphics.gapi.controls.AchievementSynthesis extends dofus.graphics.g
    var _mcBigItem;
    var _mcPlacer;
    var _mcSynthesisItems;
+   var _nContentHeight;
    var addToQueue;
    var createEmptyMovieClip;
    var getNextHighestDepth;
    static var CLASS_NAME = "AchievementSynthesis";
    static var NB_COLUMNS = 2;
    static var Y_OFFSET = 7;
-   static var X_OFFSET = 13;
+   static var X_OFFSET = 10;
    function AchievementSynthesis()
    {
       super();
+   }
+   function get contentHeight()
+   {
+      return this._nContentHeight;
    }
    function set data(aValues)
    {
@@ -56,10 +61,12 @@ class dofus.graphics.gapi.controls.AchievementSynthesis extends dofus.graphics.g
          _loc2_._y = _loc6_ * (_loc2_._height + dofus.graphics.gapi.controls.AchievementSynthesis.Y_OFFSET);
          _loc3_ = _loc3_ + 1;
       }
+      this._nContentHeight = this._mcSynthesisItems._y + _loc2_._y + _loc2_._height;
+      this.api.ui.getUIComponent("Achievements").refreshSynthesisScrollbar();
    }
    function initData()
    {
-      this._mcBigItem.data = {ID:dofus.graphics.gapi.ui.Achievements.SYNTHESIS_CATEGORY,name:this.api.lang.getText("PROGRESS"),completionPercent:this.getTotalProgress()};
+      this._mcBigItem.data = {ID:dofus.graphics.gapi.ui.Achievements.SYNTHESIS_CATEGORY,name:this.api.lang.getText("PROGRESS"),iconID:1,completionPercent:this.getTotalProgress()};
    }
    function getTotalProgress()
    {

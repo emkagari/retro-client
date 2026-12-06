@@ -1,10 +1,10 @@
 on(construct){
-   backgroundDown = "ButtonCraftDown";
-   backgroundUp = "ButtonCraftUp";
+   backgroundDown = "ButtonToggleDown";
+   backgroundUp = "ButtonToggleUp";
    enabled = true;
-   icon = "";
+   icon = "Loupe";
    label = "";
    selected = false;
-   styleName = "OrangeWhiteBorderButton";
-   toggle = false;
+   styleName = "FilterButton";
+   toggle = true;
 }

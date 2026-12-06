@@ -56,11 +56,14 @@ class ank.gapi.controls.DraggableButton extends ank.gapi.controls.Button
       {
          this.dispatchEvent({type:"drop",data:_loc3_,target:this});
          this.gapi.removeCursor();
-         this._alpha = 100;
       }
       else if(this.selected)
       {
          super.onRelease();
+      }
+      if(this._bDragOver)
+      {
+         this._alpha = 100;
       }
       this._bDragOver = false;
       this._bDragging = false;

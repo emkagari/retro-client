@@ -38,6 +38,7 @@ class dofus.graphics.gapi.controls.EvolvingItemsViewer extends dofus.graphics.ga
       this._lblLevel.text = String(this._oItemData.maxSkin) + " / " + this._oItemData.nbSkin;
       this._btnDissociate.label = this.api.lang.getText("DISSOCIATE");
       this._btnSkin.label = this.api.lang.getText("CHOOSE_SKIN");
+      this._ctrItem.highlightRenderer = !dofus.Constants.TRIPLEFRAMERATE ? "UI_InventoryContainerHighlight" : "UI_InventoryContainerHighlight_TripleFramerate";
    }
    function updateData()
    {

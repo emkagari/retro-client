@@ -7,6 +7,7 @@ class dofus.graphics.gapi.controls.Smileys extends dofus.graphics.gapi.core.Dofu
    var _x;
    var _y;
    var addToQueue;
+   var api;
    var dispatchEvent;
    var gapi;
    static var CLASS_NAME = "Smileys";

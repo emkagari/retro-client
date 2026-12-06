@@ -70,7 +70,7 @@ class dofus.graphics.battlefield.GuildOverHead extends dofus.graphics.battlefiel
       this.attachMovie("Emblem","_eEmblem",100,{_x:Math.ceil((- _loc11_) / 2) + dofus.graphics.battlefield.AbstractTextOverHead.WIDTH_SPACER,_y:dofus.graphics.battlefield.AbstractTextOverHead.HEIGHT_SPACER,_height:30,_width:30,data:oEmblem,shadow:true});
       if(_loc9_)
       {
-         this.drawGfx(sFile,nFrame);
+         this.drawGfx(sFile,nFrame,_loc10_);
          this.addPvpGfxEffect(nPvpGain,nFrame);
       }
    }

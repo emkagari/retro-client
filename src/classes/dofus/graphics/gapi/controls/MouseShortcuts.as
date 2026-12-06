@@ -675,58 +675,59 @@ class dofus.graphics.gapi.controls.MouseShortcuts extends dofus.graphics.gapi.co
    function over(oEvent)
    {
       var _loc0_;
-      var _loc6_;
       var _loc7_;
       var _loc8_;
       var _loc9_;
+      var _loc10_;
       var _loc3_;
       var _loc4_;
       var _loc5_;
+      var _loc6_;
       if((_loc0_ = oEvent.target) !== this._ctrCC)
       {
          switch(this._sCurrentTab)
          {
             case "Spells":
                this._currentOverContainer = oEvent.target;
-               _loc6_ = oEvent.target.contentData;
-               if(_loc6_ != undefined && this.gapi.isCursorHidden())
+               _loc7_ = oEvent.target.contentData;
+               if(_loc7_ != undefined && this.gapi.isCursorHidden())
                {
-                  _loc7_ = "<b>" + _loc6_.name + "</b> - ";
-                  _loc7_ += (_loc6_.apCost >= 1 ? _loc6_.apCost : "1") + " " + this.api.lang.getText("AP");
-                  _loc7_ += _loc6_.actualCriticalHit <= 0 ? "" : "\n(" + this.api.lang.getText("ACTUAL_CRITICAL_CHANCE") + ": 1/" + _loc6_.actualCriticalHit + ")";
-                  _loc7_ += !(_loc6_.rangeMin == 0 && this.api.kernel.OptionsManager.getOption("RightClickToCast")) ? "" : "\n\n" + this.api.lang.getText("RIGHT_CLICK_TO_CAST_SPELL_ON_SELF");
-                  this.gapi.showTooltip(_loc7_);
+                  _loc8_ = "<b>" + _loc7_.name + "</b> - ";
+                  _loc8_ += (_loc7_.apCost >= 1 ? _loc7_.apCost : "1") + " " + this.api.lang.getText("AP");
+                  _loc8_ += _loc7_.actualCriticalHit <= 0 ? "" : "\n(" + this.api.lang.getText("ACTUAL_CRITICAL_CHANCE") + ": 1/" + _loc7_.actualCriticalHit + ")";
+                  _loc8_ += !(_loc7_.rangeMin == 0 && this.api.kernel.OptionsManager.getOption("RightClickToCast")) ? "" : "\n\n" + this.api.lang.getText("RIGHT_CLICK_TO_CAST_SPELL_ON_SELF");
+                  this.gapi.showTooltip(_loc8_);
                }
                break;
             case "Items":
                this._currentOverContainer = oEvent.target;
-               _loc8_ = oEvent.target.contentData;
-               if(_loc8_ != undefined && this.gapi.isCursorHidden())
+               _loc9_ = oEvent.target.contentData;
+               if(_loc9_ != undefined && this.gapi.isCursorHidden())
                {
-                  _loc9_ = "<b>" + _loc8_.name + "</b>";
+                  _loc10_ = "<b>" + _loc9_.name + "</b>";
                   if(this.gapi.getUIComponent("Inventory") == undefined)
                   {
-                     if(_loc8_.isEquipable || _loc8_.isCustomSet)
+                     if(_loc9_.isEquipable || _loc9_.isCustomSet)
                      {
-                        _loc9_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_DBLCLICK_EQUIP");
+                        _loc10_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_DBLCLICK_EQUIP");
                      }
-                     else if(_loc8_.canUse)
+                     else if(_loc9_.canUse)
                      {
-                        if(_loc8_.canTarget)
+                        if(_loc9_.canTarget)
                         {
-                           _loc9_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_DBLCLICK_CLICK");
+                           _loc10_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_DBLCLICK_CLICK");
                         }
                         else
                         {
-                           _loc9_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_DBLCLICK");
+                           _loc10_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_DBLCLICK");
                         }
                      }
-                     else if(_loc8_.canTarget)
+                     else if(_loc9_.canTarget)
                      {
-                        _loc9_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_CLICK");
+                        _loc10_ += "\n" + this.api.lang.getText("HELP_SHORTCUT_CLICK");
                      }
                   }
-                  this.gapi.showTooltip(_loc9_,_loc8_.style);
+                  this.gapi.showTooltip(_loc10_,_loc9_.style);
                }
          }
       }
@@ -740,8 +741,12 @@ class dofus.graphics.gapi.controls.MouseShortcuts extends dofus.graphics.gapi.co
          _loc4_ = this.api.kernel.GameManager.getCriticalHitChance(_loc3_.criticalHit);
          _loc5_ = "<b>" + _loc3_.name + "</b> - ";
          _loc5_ += !_loc3_.isUnusable ? _loc3_.apCost + " " + this.api.lang.getText("AP") : this.api.lang.getText("UNUSABLE");
-         _loc5_ += _global.isNaN(_loc4_) ? "\n\n" : "\n" + "(" + this.api.lang.getText("ACTUAL_CRITICAL_CHANCE") + ": 1/" + _loc4_ + ")" + "\n\n";
-         _loc5_ += _loc3_.descriptionVisibleEffects;
+         _loc5_ += _global.isNaN(_loc4_) ? "" : "\n" + "(" + this.api.lang.getText("ACTUAL_CRITICAL_CHANCE") + ": 1/" + _loc4_ + ")";
+         _loc6_ = _loc3_.descriptionVisibleEffects;
+         if(_loc6_ != "")
+         {
+            _loc5_ += "\n\n" + _loc6_;
+         }
          this.gapi.showTooltip(_loc5_);
       }
    }

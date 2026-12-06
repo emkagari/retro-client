@@ -54,7 +54,6 @@ class dofus.graphics.gapi.ui.Craft extends dofus.graphics.gapi.core.DofusAdvance
    var _winItemViewer;
    var _winLocal;
    var addToQueue;
-   var api;
    var attachMovie;
    var gapi;
    var getNextHighestDepth;
@@ -628,7 +627,7 @@ class dofus.graphics.gapi.ui.Craft extends dofus.graphics.gapi.core.DofusAdvance
       for(var i in this._eaDataProvider)
       {
          _loc5_ = this._eaDataProvider[i];
-         if(_loc4_)
+         if(_loc4_ && !_loc5_.isCaptureItem)
          {
             _loc6_ = _loc5_.getMonsterList();
             if(!(!_loc6_ || _loc6_.length == 0))

@@ -2,7 +2,7 @@
  "frames": [
   {
     "place": [
-      { "depth": 1, "sprite": 2638, "x": 39.1, "y": 31.45, "scaleX": 1.14948, "scaleY": 1.21039, "name": "icone" }
+      { "depth": 6, "shape": 21215, "x": 0, "y": 0 }
     ]
   }
  ]

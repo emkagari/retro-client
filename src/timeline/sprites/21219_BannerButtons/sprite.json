@@ -1,0 +1,10 @@
+{
+ "frames": [
+  {
+    "place": [
+      { "depth": 1, "sprite": 21218, "x": -16.95, "y": -31, "name": "_mcMoreButtonBannerEnd" },
+      { "depth": 4, "export": "Button", "x": -11.95, "y": -11.6, "scaleX": 0.24, "scaleY": 1.33374, "name": "_btnMore", "actions": true }
+    ]
+  }
+ ]
+}

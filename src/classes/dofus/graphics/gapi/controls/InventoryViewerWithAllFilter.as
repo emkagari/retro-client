@@ -10,7 +10,7 @@ class dofus.graphics.gapi.controls.InventoryViewerWithAllFilter extends dofus.gr
    var dispatchEvent;
    static var DEFAULT_FILTER = 3;
    static var FILTER_ID_ALL = 3;
-   static var FILTER_ALL = [true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,true,true,true];
+   static var FILTER_ALL = [true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,true,true,true,false,true];
    function InventoryViewerWithAllFilter()
    {
       super();

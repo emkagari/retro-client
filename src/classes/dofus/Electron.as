@@ -6,11 +6,14 @@ class dofus.Electron extends dofus.utils.ApiElement
    static var POPUP_MENU_BOTTOMLEFT_POSITION = {x:0.65,y:278};
    static var POPUP_MENU_BOTTOMRIGHT_POSITION = {x:737.6,y:278};
    static var EXTERNAL_INTERFACE_UNDEFINED_TEXT = "|null|";
+   static var MAX_NOTIFICATIONS = 20;
    var _bEnabled = dofus.Electron.isEnabled();
    var _bUseRsaCrypto = _root.RSACrypto != undefined;
    var _bFocused = true;
    var _bShowingWidescreenPanel = false;
    var _bWaitingClose = false;
+   var _oNotifications = {};
+   var _nNotificationId = 0;
    function Electron(oAPI)
    {
       super();
@@ -39,6 +42,7 @@ class dofus.Electron extends dofus.utils.ApiElement
       flash.external.ExternalInterface.addCallback("setWaitingClose",this,this.setWaitingClose);
       flash.external.ExternalInterface.addCallback("onZaapConnect",this,this.onZaapConnect);
       flash.external.ExternalInterface.addCallback("onZaapAuth",this,this.onZaapAuth);
+      flash.external.ExternalInterface.addCallback("onNotificationAction",this,this.onNotificationAction);
       this.initialize(oAPI);
    }
    function get waitingClose()
@@ -568,6 +572,14 @@ class dofus.Electron extends dofus.utils.ApiElement
       }
       return !!flash.external.ExternalInterface.call("hasSystemInformations");
    }
+   static function canContinueInit()
+   {
+      if(!dofus.Electron.isEnabled())
+      {
+         return true;
+      }
+      return !!flash.external.ExternalInterface.call("canContinueGameInit");
+   }
    function getSystemInformation(sType)
    {
       if(!this._bEnabled)
@@ -837,18 +849,139 @@ class dofus.Electron extends dofus.utils.ApiElement
       {
          return undefined;
       }
-      var _loc2_ = "Client v" + dofus.Constants.VERSION + "." + dofus.Constants.SUBVERSION + "." + dofus.Constants.SUBSUBVERSION;
+      var _loc2_ = "Dofus Retro v" + dofus.Constants.VERSION + "." + dofus.Constants.SUBVERSION + "." + dofus.Constants.SUBSUBVERSION;
       var _loc3_ = "Build " + dofus.Constants.VERSIONDATE;
       flash.external.ExternalInterface.call("setLoginDiscordActivity",_loc2_,_loc3_);
    }
-   function makeNotification(sContent)
+   function makeNotification(sContent, sIcon)
    {
       if(!this._bEnabled || sContent == undefined)
       {
          return undefined;
       }
-      var _loc3_ = new ank.utils.ExtendedString(sContent).externalInterfaceEscape();
-      flash.external.ExternalInterface.call("makeNotification",_loc3_);
+      flash.external.ExternalInterface.call("makeNotification",new ank.utils.ExtendedString(sContent).externalInterfaceEscape(),undefined,undefined,sIcon);
+   }
+   function makeActionNotification(sContent, oOptions)
+   {
+      if(!this._bEnabled || (sContent == undefined || (oOptions == undefined || oOptions.buttons == undefined)))
+      {
+         return undefined;
+      }
+      var _loc4_ = ++this._nNotificationId;
+      if(oOptions.dialog != undefined)
+      {
+         for(var sId in this._oNotifications)
+         {
+            if(this._oNotifications[sId].dialogName == oOptions.dialog)
+            {
+               this.closeNotification(Number(sId));
+            }
+         }
+      }
+      if(this._oNotifications[_loc4_ - dofus.Electron.MAX_NOTIFICATIONS] != undefined)
+      {
+         this.closeNotification(_loc4_ - dofus.Electron.MAX_NOTIFICATIONS);
+      }
+      this._oNotifications[_loc4_] = {listener:oOptions.listener,params:oOptions.params,dialogName:oOptions.dialog};
+      var _loc5_ = new ank.utils.ExtendedString(sContent).externalInterfaceEscape();
+      flash.external.ExternalInterface.call("makeNotification",_loc5_,_loc4_,oOptions.buttons,oOptions.icon);
+   }
+   function onUIComponentUnloaded(sInstanceName)
+   {
+      if(!this._bEnabled || sInstanceName == undefined)
+      {
+         return undefined;
+      }
+      for(var sId in this._oNotifications)
+      {
+         if(this._oNotifications[sId].dialogName == sInstanceName)
+         {
+            this.addToQueue({object:this,method:this.closeNotificationsOfClosedDialog,params:[sInstanceName]});
+            return undefined;
+         }
+      }
+   }
+   function closeNotificationsOfClosedDialog(sDialogName)
+   {
+      if(this.api.ui.getUIComponent(sDialogName) != undefined)
+      {
+         return undefined;
+      }
+      for(var sId in this._oNotifications)
+      {
+         if(this._oNotifications[sId].dialogName == sDialogName)
+         {
+            this.closeNotification(Number(sId));
+         }
+      }
+   }
+   function closeAllNotifications()
+   {
+      if(!this._bEnabled)
+      {
+         return undefined;
+      }
+      for(var sId in this._oNotifications)
+      {
+         this.closeNotification(Number(sId));
+      }
+   }
+   function closeNotification(nId_)
+   {
+      delete this._oNotifications[nId_];
+      flash.external.ExternalInterface.call("closeNotification",nId_);
+   }
+   function onNotificationAction(nId_, sAction_)
+   {
+      if(!this._bEnabled)
+      {
+         return undefined;
+      }
+      var _loc4_ = this._oNotifications[nId_];
+      if(_loc4_ == undefined)
+      {
+         return undefined;
+      }
+      delete this._oNotifications[nId_];
+      if(sAction_ == undefined || (sAction_.length == 0 || sAction_ == "null"))
+      {
+         return undefined;
+      }
+      var _loc5_;
+      var _loc6_;
+      if(_loc4_.dialogName != undefined)
+      {
+         _loc5_ = this.api.ui.getUIComponent(_loc4_.dialogName);
+         if(_loc5_ == undefined)
+         {
+            return undefined;
+         }
+         _loc6_ = _loc5_._winBackground.content;
+         switch(sAction_)
+         {
+            case "yes":
+               _loc5_.click({target:_loc6_._btnYes});
+               return undefined;
+            case "no":
+               _loc5_.click({target:_loc6_._btnNo});
+               return undefined;
+            case "ignore":
+               _loc5_.href();
+               return undefined;
+            case "ok":
+               _loc5_.click({target:_loc6_._btnOk});
+               return undefined;
+            case "cancel":
+               _loc5_.click({target:_loc6_._btnCancel});
+               return undefined;
+         }
+      }
+      var _loc7_ = _loc4_.listener;
+      if(_loc7_ == undefined || _loc7_[sAction_] == undefined)
+      {
+         return undefined;
+      }
+      _loc7_[sAction_]({target:{_name:_loc4_.dialogName},params:_loc4_.params});
    }
    function updateWindowTitle(sPlayerName)
    {

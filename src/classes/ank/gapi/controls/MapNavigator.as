@@ -49,6 +49,7 @@ class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
    var _nWPage = 10;
    var _nHPage = 10;
    var _sInteractionMode = "move";
+   var _oLoadingLayers = {};
    var _nDepthCount = 0;
    var _nXCurrent = 0;
    var _nYCurrent = 0;
@@ -343,6 +344,25 @@ class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
       _loc16_._alpha = nAlpha != undefined ? nAlpha : 100;
       return _loc16_;
    }
+   function createXtraClip(sLayer_, sID, nX, nY, bDispatchClickEvent)
+   {
+      var _loc7_ = this._nWPage * (0.5 + nX);
+      var _loc8_ = this._nHPage * (0.5 + nY);
+      var _loc9_ = this.createXtraLayer(sLayer_);
+      var _loc10_ = _loc9_.getNextHighestDepth();
+      var _loc11_ = _loc9_.createEmptyMovieClip(sID,_loc10_);
+      _loc11_._x = _loc7_;
+      _loc11_._y = _loc8_;
+      if(bDispatchClickEvent)
+      {
+         _loc11_.mn = this;
+         _loc11_.onRelease = function()
+         {
+            this.mn.click({target:this.mn._btnLocateClick});
+         };
+      }
+      return _loc11_;
+   }
    function removeXtraClip(sLayer, sID, nX, nY)
    {
       var _loc6_;
@@ -359,6 +379,7 @@ class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
    function loadXtraLayer(sFile, sLayer)
    {
       var _loc4_ = this.createXtraLayer(sLayer);
+      this._oLoadingLayers[sLayer] = true;
       var _loc5_ = new MovieClipLoader();
       _loc5_.addListener(this);
       _loc5_.loadClip(sFile,_loc4_);
@@ -382,10 +403,12 @@ class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
    {
       if(sLayer != undefined)
       {
+         delete this._oLoadingLayers[sLayer];
          this._mcXtra[sLayer].removeMovieClip();
       }
       else
       {
+         this._oLoadingLayers = {};
          for(var k in this._mcXtra)
          {
             this._mcXtra[k].removeMovieClip();
@@ -596,11 +619,14 @@ class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
       var _loc3_;
       switch(sLayer.toLowerCase())
       {
+         case "hintclusters":
+            _loc3_ = 1000;
+            break;
          case "highlight":
-            _loc3_ = 400;
+            _loc3_ = 1200;
             break;
          case "flag":
-            _loc3_ = 800;
+            _loc3_ = 1400;
             break;
          default:
             _loc3_ = 0;
@@ -754,6 +780,21 @@ class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
    function onLoadInit(m)
    {
       this.dispatchEvent({type:"xtraLayerLoad",mc:m});
+      this.layerLoaded(m);
+   }
+   function onLoadError(m_)
+   {
+      this.layerLoaded(m_);
+   }
+   function layerLoaded(m_)
+   {
+      delete this._oLoadingLayers[m_._name];
+      for(var sLayer in this._oLoadingLayers)
+      {
+         return undefined;
+         break;
+      }
+      this.dispatchEvent({type:"xtraLayersLoaded"});
    }
    function onClickTimer()
    {

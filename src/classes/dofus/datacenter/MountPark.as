@@ -40,7 +40,7 @@ class dofus.datacenter.MountPark extends Object
    }
    function isMine(oApi)
    {
-      return this.guildName == oApi.datacenter.Player.guildInfos.name;
+      return this.guildName == oApi.datacenter.Player.guildInfos.name || this.isPublic;
    }
    function get areaID()
    {
@@ -84,7 +84,7 @@ class dofus.datacenter.MountPark extends Object
    }
    function get name()
    {
-      var _loc2_ = !this.isPublic ? this.api.lang.getText("MOUNTPARK_PRIVATE") : this.api.lang.getText("MOUNTPARK_PUBLIC");
+      var _loc2_ = !this.isPublic ? this.api.lang.getText("MOUNTPARK_GUILD") : this.api.lang.getText("MOUNTPARK_ACCOUNT");
       if(dofus.Constants.DEBUG)
       {
          _loc2_ += " (" + this.id + ")";

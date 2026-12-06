@@ -17,7 +17,6 @@ class dofus.graphics.gapi.ui.NpcShop extends dofus.graphics.gapi.core.DofusAdvan
    var _winInventory2;
    var _winItemViewer;
    var addToQueue;
-   var api;
    var gapi;
    static var CLASS_NAME = "NpcShop";
    var _bIsCurrencyKamas = true;
@@ -218,21 +217,6 @@ class dofus.graphics.gapi.ui.NpcShop extends dofus.graphics.gapi.core.DofusAdvan
       this.setSellMode(false);
       this.setBuyMode(false);
    }
-   function applyColor(mc, zone)
-   {
-      var _loc4_ = this._colors[zone];
-      if(_loc4_ == -1 || _loc4_ == undefined)
-      {
-         return undefined;
-      }
-      var _loc5_ = (_loc4_ & 0xFF0000) >> 16;
-      var _loc6_ = (_loc4_ & 0xFF00) >> 8;
-      var _loc7_ = _loc4_ & 0xFF;
-      var _loc8_ = new Color(mc);
-      var _loc9_ = {};
-      _loc9_ = {ra:0,ga:0,ba:0,rb:_loc5_,gb:_loc6_,bb:_loc7_};
-      _loc8_.setTransform(_loc9_);
-   }
    function getNotEnoughMoneyText()
    {
       var _loc3_;
@@ -349,7 +333,7 @@ class dofus.graphics.gapi.ui.NpcShop extends dofus.graphics.gapi.core.DofusAdvan
       var ref = this;
       this._ldrArtwork.content.stringCourseColor = function(mc_, nStringCourseColor)
       {
-         ref.applyColor(mc_,nStringCourseColor);
+         dofus.managers.ColorsManager.getInstance().applyColor(mc_,ref._colors[nStringCourseColor]);
       };
    }
    function kamaChanged(oEvent_)

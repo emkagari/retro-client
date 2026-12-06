@@ -35,6 +35,8 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
       var _loc15_;
       var _loc16_;
       var _loc17_;
+      var _loc18_;
+      var _loc19_;
       var _loc20_;
       var _loc21_;
       var _loc22_;
@@ -48,17 +50,6 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
       var _loc30_;
       var _loc31_;
       var _loc32_;
-      var _loc33_;
-      var _loc34_;
-      var _loc35_;
-      var _loc36_;
-      var _loc37_;
-      var _loc38_;
-      var _loc39_;
-      var _loc40_;
-      var _loc41_;
-      var _loc42_;
-      var _loc43_;
       if(sCmd.charAt(0) == "/")
       {
          _loc5_ = sCmd.split(" ");
@@ -252,37 +243,10 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                this.api.network.ping();
                break;
             case "GOD":
-               _loc20_ = Math.random();
-               _loc21_ = [];
-               _loc22_ = "Retro Legacy";
-               _loc23_ = "Hall des Valeureux du Dieu Iop";
-               _loc24_ = "Retro 1.30+";
-               _loc25_ = ["Bill","Tyn","Nyx","Lichen","Simsoft"];
-               _loc26_ = ["Sastip","Papinaut","Iotam"];
-               _loc27_ = ["Kam","ToT","LeLag","Sannho","Treuff","Artand","Ekyn","Simeth","Asthenis","Oopah","Seydlex","Eknelis"];
-               _loc28_ = 0;
-               while(_loc28_ < _loc25_.length)
-               {
-                  _loc21_.push({pseudo:_loc25_[_loc28_],godtype:_loc22_});
-                  _loc28_ = _loc28_ + 1;
-               }
-               _loc29_ = 0;
-               while(_loc29_ < _loc26_.length)
-               {
-                  _loc21_.push({pseudo:_loc26_[_loc29_],godtype:_loc23_});
-                  _loc29_ = _loc29_ + 1;
-               }
-               _loc30_ = 0;
-               while(_loc30_ < _loc27_.length)
-               {
-                  _loc21_.push({pseudo:_loc27_[_loc30_],godtype:_loc24_});
-                  _loc30_ = _loc30_ + 1;
-               }
-               _loc21_.push({pseudo:"DUSK",godtype:"Retro & Retro Remastered 1.30+, Swiss Made"});
-               _loc21_.push({pseudo:"Lakha",godtype:"Retro 1.30+, Détentrice du cahier de l\'annulation suprême"});
-               _loc21_.push({pseudo:"Logan",godtype:"Retro 1.30+, Ch\'pécialiste de la divulgach\'"});
-               _loc31_ = _loc21_[Math.floor(Math.random() * _loc21_.length)];
-               this.api.kernel.showMessage(undefined,"God : <u>" + _loc31_.pseudo + "</u> (<b>" + _loc31_.godtype + "</b>)","COMMANDS_CHAT");
+               _loc18_ = this.api.lang.getText("GOD_STAFF_COMMAND");
+               _loc19_ = _loc18_.split("|");
+               _loc20_ = _loc19_[Math.floor(Math.random() * _loc19_.length)];
+               this.api.kernel.showMessage(undefined,"God : " + _loc20_,"COMMANDS_CHAT");
                break;
             case "APING":
                this.api.kernel.showMessage(undefined,"Average ping : " + this.api.network.getAveragePing() + "ms (on " + this.api.network.getAveragePingPacketsCount() + " packets)","COMMANDS_CHAT");
@@ -309,16 +273,16 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                   this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_DO_COMMAND_HERE",[_loc6_]),"ERROR_CHAT");
                   return undefined;
                }
-               _loc32_ = [];
-               _loc33_ = this.api.datacenter.Sprites.getItems();
-               for(var k in _loc33_)
+               _loc21_ = [];
+               _loc22_ = this.api.datacenter.Sprites.getItems();
+               for(var k in _loc22_)
                {
-                  if(_loc33_[k] instanceof dofus.datacenter.Character)
+                  if(_loc22_[k] instanceof dofus.datacenter.Character)
                   {
-                     _loc32_.push("- " + _loc33_[k].name);
+                     _loc21_.push("- " + _loc22_[k].name);
                   }
                }
-               this.api.kernel.showMessage(undefined,this.api.lang.getText("PLAYERS_LIST") + " :\n" + _loc32_.join("\n"),"COMMANDS_CHAT");
+               this.api.kernel.showMessage(undefined,this.api.lang.getText("PLAYERS_LIST") + " :\n" + _loc21_.join("\n"),"COMMANDS_CHAT");
                break;
             case "KICK":
                if(!this.api.datacenter.Game.isFight || this.api.datacenter.Game.isRunning)
@@ -326,23 +290,23 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                   this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_DO_COMMAND_HERE",[_loc6_]),"ERROR_CHAT");
                   return undefined;
                }
-               _loc34_ = String(_loc5_[0]);
-               _loc35_ = this.api.datacenter.Sprites.getItems();
-               for(var k in _loc35_)
+               _loc23_ = String(_loc5_[0]);
+               _loc24_ = this.api.datacenter.Sprites.getItems();
+               for(var k in _loc24_)
                {
-                  if(_loc35_[k] instanceof dofus.datacenter.Character && _loc35_[k].name == _loc34_)
+                  if(_loc24_[k] instanceof dofus.datacenter.Character && _loc24_[k].name == _loc23_)
                   {
-                     _loc36_ = _loc35_[k].id;
+                     _loc25_ = _loc24_[k].id;
                      break;
                   }
                }
-               if(_loc36_ != undefined)
+               if(_loc25_ != undefined)
                {
-                  this.api.network.Game.leave(_loc36_);
+                  this.api.network.Game.leave(_loc25_);
                }
                else
                {
-                  this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_KICK_A",[_loc34_]),"ERROR_CHAT");
+                  this.api.kernel.showMessage(undefined,this.api.lang.getText("CANT_KICK_A",[_loc23_]),"ERROR_CHAT");
                }
                break;
             case "SPECTATOR":
@@ -361,12 +325,12 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                this.api.network.Basics.invisible();
                break;
             case "INVITE":
-               _loc37_ = String(_loc5_[0]);
-               if(_loc37_.length == 0 || _loc37_ == undefined)
+               _loc26_ = String(_loc5_[0]);
+               if(_loc26_.length == 0 || _loc26_ == undefined)
                {
                   break;
                }
-               this.api.network.Party.invite(_loc37_);
+               this.api.network.Party.invite(_loc26_);
                break;
             case "CONSOLE":
                if(this.api.datacenter.Player.isAuthorized)
@@ -402,10 +366,10 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                   this.api.kernel.showMessage(undefined,this.api.lang.getText("SYNTAX_ERROR",[" /" + _loc6_.toLowerCase() + " &lt;" + this.api.lang.getText("TEXT_WORD") + "&gt;"]),"ERROR_CHAT");
                   break;
                }
-               _loc38_ = "!THINK!" + _loc5_.join(" ");
+               _loc27_ = "!THINK!" + _loc5_.join(" ");
                if(this.api.datacenter.Player.canChatToAll)
                {
-                  this.api.network.Chat.send(_loc38_,"*",oParams);
+                  this.api.network.Chat.send(_loc27_,"*",oParams);
                }
                break;
             case "ME":
@@ -422,10 +386,10 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                   this.api.kernel.showMessage(undefined,this.api.lang.getText("SYNTAX_ERROR",[" /" + _loc6_.toLowerCase() + " &lt;" + this.api.lang.getText("TEXT_WORD") + "&gt;"]),"ERROR_CHAT");
                   break;
                }
-               _loc39_ = _loc5_.join(" ");
+               _loc28_ = _loc5_.join(" ");
                if(this.api.datacenter.Player.canChatToAll)
                {
-                  this.api.network.Chat.send(dofus.Constants.EMOTE_CHAR + _loc39_ + dofus.Constants.EMOTE_CHAR,"*",oParams);
+                  this.api.network.Chat.send(dofus.Constants.EMOTE_CHAR + _loc28_ + dofus.Constants.EMOTE_CHAR,"*",oParams);
                }
                break;
             case "KB":
@@ -482,10 +446,10 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
             case "TACTIC":
                if(this.api.datacenter.Player.isAuthorized || this.api.datacenter.Game.isFight)
                {
-                  _loc40_ = !this.api.datacenter.Game.isTacticMode;
-                  this.api.datacenter.Game.isTacticMode = _loc40_;
-                  this.api.gfx.activateTacticMode(this.api,_loc40_);
-                  this.api.ui.getUIComponent("FightOptionButtons")._btnTactic.selected = _loc40_;
+                  _loc29_ = !this.api.datacenter.Game.isTacticMode;
+                  this.api.datacenter.Game.isTacticMode = _loc29_;
+                  this.api.gfx.activateTacticMode(this.api,_loc29_);
+                  this.api.ui.getUIComponent("FightOptionButtons")._btnTactic.selected = _loc29_;
                }
                break;
             case "RETROCHAT":
@@ -508,26 +472,26 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                }
                if(this.api.electron.enabled)
                {
-                  _loc41_ = Number(_loc5_[0]);
-                  if(_loc5_[0] == undefined || (_global.isNaN(_loc41_) || (_loc41_ < 0 || _loc41_ > 2)))
+                  _loc30_ = Number(_loc5_[0]);
+                  if(_loc5_[0] == undefined || (_global.isNaN(_loc30_) || (_loc30_ < 0 || _loc30_ > 2)))
                   {
                      this.api.kernel.showMessage(undefined,"/fileoutput &lt;0 (disabled) | 1 (enabled) | 2 (full)&gt;","ERROR_CHAT");
                      return undefined;
                   }
-                  _loc42_ = "";
-                  switch(_loc41_)
+                  _loc31_ = "";
+                  switch(_loc30_)
                   {
                      case 0:
-                        _loc42_ = "Disabled";
+                        _loc31_ = "Disabled";
                         break;
                      case 1:
-                        _loc42_ = "Enabled";
+                        _loc31_ = "Enabled";
                         break;
                      case 2:
-                        _loc42_ = "Enabled (full)";
+                        _loc31_ = "Enabled (full)";
                   }
-                  this.api.kernel.ChatManager.fileOutput = _loc41_;
-                  this.api.kernel.showMessage(undefined,"File Output (Chat) : " + _loc42_,"COMMANDS_CHAT");
+                  this.api.kernel.ChatManager.fileOutput = _loc30_;
+                  this.api.kernel.showMessage(undefined,"File Output (Chat) : " + _loc31_,"COMMANDS_CHAT");
                }
                else
                {
@@ -547,10 +511,10 @@ class dofus.utils.consoleParsers.ChatConsoleParser extends dofus.utils.consolePa
                   break;
                }
             default:
-               _loc43_ = this.api.lang.getEmoteID(_loc6_.toLowerCase());
-               if(_loc43_ != undefined)
+               _loc32_ = this.api.lang.getEmoteID(_loc6_.toLowerCase());
+               if(_loc32_ != undefined)
                {
-                  this.api.network.Emotes.useEmote(_loc43_);
+                  this.api.network.Emotes.useEmote(_loc32_);
                   break;
                }
                this.api.kernel.showMessage(undefined,this.api.lang.getText("UNKNOW_COMMAND",[_loc6_]),"ERROR_CHAT");

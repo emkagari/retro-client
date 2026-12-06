@@ -13,6 +13,7 @@ class dofus.graphics.gapi.ui.CardsRecycler extends dofus.graphics.gapi.core.Dofu
    var _winInventory;
    var _winInventory2;
    var addToQueue;
+   var api;
    var gapi;
    var unloadThis;
    static var CLASS_NAME = "CardsRecycler";

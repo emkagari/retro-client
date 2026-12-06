@@ -116,8 +116,7 @@ class ank.gapi.controls.Label extends ank.gapi.core.UIBasicComponent
    {
       super.size();
       this._tText._height = this.__height - 1;
-      this._tDotText.removeTextField();
-      this._mcDot.removeMovieClip();
+      this.removeDot();
       if(this._tText.textWidth > this.__width && this._sTextfiledType == "dynamic")
       {
          this.createTextField("_tDotText",20,0,1,this.__width,this.__height - 1);
@@ -149,6 +148,17 @@ class ank.gapi.controls.Label extends ank.gapi.core.UIBasicComponent
       {
          this._tText._width = this.__width;
       }
+   }
+   function removeDot()
+   {
+      var _loc2_;
+      if(this._mcDot != undefined && this._mcDot.hitTest(_root._xmouse,_root._ymouse))
+      {
+         _loc2_ = this.gapi == undefined ? _global.API.ui : this.gapi;
+         _loc2_.hideTooltip();
+      }
+      this._tDotText.removeTextField();
+      this._mcDot.removeMovieClip();
    }
    function updateOverZone()
    {
@@ -215,8 +225,7 @@ class ank.gapi.controls.Label extends ank.gapi.core.UIBasicComponent
          }
          else
          {
-            this._tDotText.removeTextField();
-            this._mcDot.removeMovieClip();
+            this.removeDot();
          }
          this.onChanged();
          this.updateOverZone();

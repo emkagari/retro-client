@@ -71,18 +71,14 @@ class dofus.aks.Items extends dofus.aks.Handler
          return false;
       }
       var _loc3_ = oItem.superType;
-      var _loc4_;
-      if(oItem.superType != 8)
+      var _loc4_ = 0;
+      while(_loc4_ < dofus.graphics.gapi.ui.Inventory.SUPERTYPE_NOT_EQUIPABLE.length)
       {
-         _loc4_ = 0;
-         while(_loc4_ < dofus.graphics.gapi.ui.Inventory.SUPERTYPE_NOT_EQUIPABLE.length)
+         if(dofus.graphics.gapi.ui.Inventory.SUPERTYPE_NOT_EQUIPABLE[_loc4_] == _loc3_)
          {
-            if(dofus.graphics.gapi.ui.Inventory.SUPERTYPE_NOT_EQUIPABLE[_loc4_] == _loc3_)
-            {
-               return false;
-            }
-            _loc4_ = _loc4_ + 1;
+            return false;
          }
+         _loc4_ = _loc4_ + 1;
       }
       var _loc5_ = this.api.lang.getSlotsFromSuperType(oItem.superType);
       var _loc6_;

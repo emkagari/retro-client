@@ -74,6 +74,10 @@ class dofus.datacenter.achievements.AchievementCategory extends dofus.utils.ApiE
    {
       return this._nFinishedAchievementsCount;
    }
+   function get iconID()
+   {
+      return this._nIconID;
+   }
    function refresh()
    {
       this.refreshCompletionPercent();

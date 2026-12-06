@@ -4,7 +4,9 @@ class ank.battlefield.mc.InteractiveObject extends MovieClip
    var _battlefield;
    var _mcExternal;
    var _mclLoader;
+   var _nLastAlphaValue;
    var _oCell;
+   var _bGhostView = false;
    function InteractiveObject()
    {
       super();
@@ -28,6 +30,32 @@ class ank.battlefield.mc.InteractiveObject extends MovieClip
          _loc4_ = {ra:100,rb:0,ga:100,gb:0,ba:100,bb:0};
       }
       _loc3_.setTransform(_loc4_);
+   }
+   function setGhostView(bEnabled_)
+   {
+      if(bEnabled_ == this._bGhostView)
+      {
+         return undefined;
+      }
+      this._bGhostView = bEnabled_;
+      var _loc3_ = this.getDepth();
+      if(bEnabled_)
+      {
+         this.swapDepths(_loc3_ + ank.battlefield.Constants.MAX_DEPTH_IN_MAP);
+      }
+      else
+      {
+         this.swapDepths(_loc3_ - ank.battlefield.Constants.MAX_DEPTH_IN_MAP);
+      }
+      if(bEnabled_)
+      {
+         this._nLastAlphaValue = this._oCell._alpha;
+         this._oCell._alpha = ank.battlefield.Constants.GHOSTVIEW_SPRITE_ALPHA;
+      }
+      else
+      {
+         this._oCell._alpha = this._nLastAlphaValue;
+      }
    }
    function loadExternalClip(sFile, bAutoSize)
    {
@@ -89,5 +117,9 @@ class ank.battlefield.mc.InteractiveObject extends MovieClip
       var _loc7_ = mc.getBounds(mc._parent);
       mc._x = - _loc7_.xMin - mc._width / 2;
       mc._y = - _loc7_.yMin - mc._height;
+      if(this._bGhostView)
+      {
+         this._oCell._alpha = ank.battlefield.Constants.GHOSTVIEW_SPRITE_ALPHA;
+      }
    }
 }

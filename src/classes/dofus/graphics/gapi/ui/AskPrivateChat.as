@@ -1,6 +1,7 @@
 class dofus.graphics.gapi.ui.AskPrivateChat extends ank.gapi.ui.FlyWindow
 {
    var _winBackground;
+   var addToQueue;
    var api;
    var dispatchEvent;
    var gapi;
@@ -21,6 +22,11 @@ class dofus.graphics.gapi.ui.AskPrivateChat extends ank.gapi.ui.FlyWindow
    {
       this.gapi.getUIComponent("Banner").chatAutoFocus = true;
    }
+   function callClose()
+   {
+      this.unloadThis();
+      return true;
+   }
    function draw()
    {
       var _loc2_ = this.getStyle();
@@ -37,7 +43,11 @@ class dofus.graphics.gapi.ui.AskPrivateChat extends ank.gapi.ui.FlyWindow
       _loc2_._btnAddFriend.addEventListener("click",this);
       _loc2_._btnSend.addEventListener("click",this);
       this.api.kernel.KeyManager.addShortcutsListener("onShortcut",this);
-      Selection.setFocus(_loc2_._txtMessage._tText);
+      this.addToQueue({object:this,method:this.focusInput});
+   }
+   function focusInput()
+   {
+      Selection.setFocus(this._winBackground.content._txtMessage._tText);
    }
    function onShortcut(sShortcut)
    {

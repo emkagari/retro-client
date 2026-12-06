@@ -160,6 +160,7 @@ class dofus.graphics.gapi.ui.Options extends dofus.graphics.gapi.core.DofusAdvan
       this._mcTabViewer._lblMovableBarSize.text = this.api.lang.getText("OPTION_MOVABLEBARSIZE");
       this._mcTabViewer._lblSpellBar.text = this.api.lang.getText("OPTION_SPELLBAR");
       this._mcTabViewer._lblViewAllMonsterInGroup.text = this.api.lang.getText("OPTION_VIEWALLMONSTERINGROUP");
+      this._mcTabViewer._lblTargetCellOnly.text = this.api.lang.getText("OPTION_TARGET_CELL_ONLY");
       this._mcTabViewer._lblCharacterPreview.text = this.api.lang.getText("OPTION_CHARACTERPREVIEW");
       this._mcTabViewer._lblSeeAllSpell.text = this.api.lang.getText("UI_OPTION_SEEALLSPELL");
       this._mcTabViewer._lblAura.text = this.api.lang.getText("OPTION_AURA");
@@ -243,6 +244,7 @@ class dofus.graphics.gapi.ui.Options extends dofus.graphics.gapi.core.DofusAdvan
       this._mcTabViewer._btnTipsOnStart.addEventListener("click",this);
       this._mcTabViewer._btnMovableBar.addEventListener("click",this);
       this._mcTabViewer._btnViewAllMonsterInGroup.addEventListener("click",this);
+      this._mcTabViewer._btnTargetCellOnly.addEventListener("click",this);
       this._mcTabViewer._btnCharacterPreview.addEventListener("click",this);
       this._mcTabViewer._btnAura.addEventListener("click",this);
       this._mcTabViewer._btnTutorialTips.addEventListener("click",this);
@@ -340,6 +342,7 @@ class dofus.graphics.gapi.ui.Options extends dofus.graphics.gapi.core.DofusAdvan
       this._mcTabViewer._btnBannerShortcuts.selected = _loc2_.getOption("BannerShortcuts");
       this._mcTabViewer._btnTipsOnStart.selected = _loc2_.getOption("TipsOnStart");
       this._mcTabViewer._btnViewAllMonsterInGroup.selected = _loc2_.getOption("ViewAllMonsterInGroup");
+      this._mcTabViewer._btnTargetCellOnly.selected = _loc2_.getOption("TargetCellOnly");
       this._mcTabViewer._btnCharacterPreview.selected = _loc2_.getOption("CharacterPreview");
       this._mcTabViewer._btnAura.selected = _loc2_.getOption("Aura");
       this._mcTabViewer._btnTutorialTips.selected = _loc2_.getOption("DisplayingFreshTips");
@@ -605,6 +608,9 @@ class dofus.graphics.gapi.ui.Options extends dofus.graphics.gapi.core.DofusAdvan
             break;
          case "_btnViewAllMonsterInGroup":
             this.api.kernel.OptionsManager.setOption("ViewAllMonsterInGroup",oEvent.target.selected);
+            break;
+         case "_btnTargetCellOnly":
+            this.api.kernel.OptionsManager.setOption("TargetCellOnly",oEvent.target.selected);
             break;
          case "_btnCharacterPreview":
             this.api.kernel.OptionsManager.setOption("CharacterPreview",oEvent.target.selected);
@@ -879,6 +885,9 @@ class dofus.graphics.gapi.ui.Options extends dofus.graphics.gapi.core.DofusAdvan
             break;
          case "ViewAllMonsterInGroup":
             this._mcTabViewer._btnViewAllMonsterInGroup.selected = oEvent.value;
+            break;
+         case "TargetCellOnly":
+            this._mcTabViewer._btnTargetCellOnly.selected = oEvent.value;
             break;
          case "CharacterPreview":
             this._mcTabViewer._btnCharacterPreview.selected = oEvent.value;

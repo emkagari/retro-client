@@ -27,6 +27,7 @@ class dofus.graphics.gapi.controls.JobViewer extends dofus.graphics.gapi.core.Do
    var _tiSearch;
    var _winBg;
    var addToQueue;
+   var api;
    var attachMovie;
    var gapi;
    var unloadThis;

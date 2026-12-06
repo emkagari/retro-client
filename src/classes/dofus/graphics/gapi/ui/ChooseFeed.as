@@ -10,15 +10,23 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
    var _lblNoItem;
    var _mcItvIconBg;
    var _oItem;
+   var _sStorageRideID;
+   var _visible;
    var _winBg;
    var addToQueue;
    var api;
    var gapi;
    var unloadThis;
-   static var CLASS_NAME = "LivingItemsViewer";
+   static var CLASS_NAME = "ChooseFeed";
+   static var INVENTORY_POSITION_RIDE = 16;
+   var _nStorageInterface = -1;
    function ChooseFeed()
    {
       super();
+   }
+   function set item(oData)
+   {
+      this._oItem = oData;
    }
    function set itemsType(aTypes)
    {
@@ -28,9 +36,13 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
          this.updateData();
       }
    }
-   function set item(oData)
+   function set storageInterface(nInterface)
    {
-      this._oItem = oData;
+      this._nStorageInterface = nInterface;
+   }
+   function set storageRideID(sRideID)
+   {
+      this._sStorageRideID = sRideID;
    }
    function init()
    {
@@ -38,6 +50,7 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
    }
    function createChildren()
    {
+      this._visible = false;
       this.addToQueue({object:this,method:this.initTexts});
       this.addToQueue({object:this,method:this.addListeners});
       this.addToQueue({object:this,method:this.updateData});
@@ -67,18 +80,23 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
       var _loc2_ = new ank.utils.ExtendedArray();
       var _loc3_;
       var _loc4_;
+      var _loc5_;
       for(var k in this._eaDataProvider)
       {
          _loc3_ = this._eaDataProvider[k];
-         _loc4_ = 0;
-         while(_loc4_ < this._aFiltersType.length)
+         if(!(_loc3_.skineable || (_loc3_.isCeremonial || (_loc3_.position != -1 || (!_loc3_.canBeExchange || _loc3_.isLock)))))
          {
-            if(_loc3_.type == this._aFiltersType[_loc4_] && (!_loc3_.skineable && (!_loc3_.isCeremonial && (_loc3_.position == -1 && _loc3_.canBeExchange))))
+            _loc4_ = 0;
+            while(_loc4_ < this._aFiltersType.length)
             {
-               _loc2_.push(_loc3_);
-               break;
+               _loc5_ = this._aFiltersType[_loc4_];
+               if(typeof _loc5_ != "string" ? _loc3_.type == _loc5_ : _loc3_[_loc5_])
+               {
+                  _loc2_.push(_loc3_);
+                  break;
+               }
+               _loc4_ = _loc4_ + 1;
             }
-            _loc4_ = _loc4_ + 1;
          }
       }
       if(_loc2_.length)
@@ -90,26 +108,58 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
          this.api.kernel.showMessage(undefined,this.api.lang.getText("ERROR_NO_FOOD_LIVING_ITEM",[this._oItem.name]),"ERROR_BOX",{name:"noItem",listener:this});
          this.callClose();
       }
+      if(!this._visible)
+      {
+         this._visible = true;
+      }
    }
    function callClose()
    {
       this.unloadThis();
       return true;
    }
-   function validate(oItem, noConfirm)
+   function askQuantity(oFoodItem)
    {
-      if(!oItem.ID)
+      var _loc3_ = this.gapi.loadUIComponent("PopupQuantity","PopupQuantity",{value:oFoodItem.Quantity,max:oFoodItem.Quantity,min:1,params:{oItem:oFoodItem}});
+      _loc3_.addEventListener("validate",this);
+   }
+   function validateFeed(oFoodItem, noConfirm, nQuantity)
+   {
+      if(!oFoodItem.ID)
       {
          this.api.kernel.showMessage(undefined,this.api.lang.getText("SELECT_ITEM"),"ERROR_BOX",{name:"noSelection",listener:this});
          return undefined;
       }
+      if(nQuantity == undefined)
+      {
+         if(this._oItem instanceof dofus.datacenter.Mount && oFoodItem.Quantity > 1)
+         {
+            this.askQuantity(oFoodItem);
+            return undefined;
+         }
+         nQuantity = oFoodItem.Quantity;
+      }
       if(!noConfirm)
       {
-         this.api.kernel.showMessage(undefined,this.api.lang.getText("CONFIRM_FOOD_LIVING_ITEM"),"CAUTION_YESNO",{name:"Confirm",params:{oItem:oItem},listener:this});
+         this.api.kernel.showMessage(undefined,this.api.lang.getText("CONFIRM_FOOD_LIVING_ITEM",["x" + nQuantity + " " + oFoodItem.name]),"CAUTION_YESNO",{name:"Confirm",params:{oItem:oFoodItem,quantity:nQuantity},listener:this});
          return undefined;
       }
-      this.api.kernel.SpeakingItemsManager.triggerPrivateEvent(dofus.managers.SpeakingItemsManager.SPEAK_TRIGGER_FEED);
-      this.api.network.Items.feed(this._oItem.ID,this._oItem.position,oItem.ID);
+      if(this._oItem instanceof dofus.datacenter.Mount)
+      {
+         if(this._nStorageInterface != -1)
+         {
+            this.api.network.Exchange.feedMount(this._nStorageInterface,this._sStorageRideID,oFoodItem.ID,nQuantity);
+         }
+         else
+         {
+            this.api.network.Items.movement(oFoodItem.ID,dofus.graphics.gapi.ui.ChooseFeed.INVENTORY_POSITION_RIDE,oFoodItem.Quantity);
+         }
+      }
+      else if(this._oItem instanceof dofus.datacenter.Item)
+      {
+         this.api.kernel.SpeakingItemsManager.triggerPrivateEvent(dofus.managers.SpeakingItemsManager.SPEAK_TRIGGER_FEED);
+         this.api.network.Items.feed(this._oItem.ID,this._oItem.position,oFoodItem.ID);
+      }
       this.callClose();
    }
    function click(oEvent)
@@ -121,14 +171,22 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
             this.callClose();
             break;
          case this._btnValid:
-            this.validate(this._cgGrid.selectedContentData);
+            this.validateFeed(this._cgGrid.selectedContentData);
          default:
             return;
       }
    }
    function dblClickItem(oEvent)
    {
-      this.validate(oEvent.target.contentData);
+      this.validateFeed(oEvent.target.contentData);
+   }
+   function validate(oEvent_)
+   {
+      if(oEvent_.value <= 0)
+      {
+         return undefined;
+      }
+      this.validateFeed(oEvent_.params.oItem,false,Math.min(oEvent_.value,oEvent_.params.oItem.Quantity));
    }
    function selectItem(oEvent)
    {
@@ -150,7 +208,7 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
       var _loc0_;
       if((_loc0_ = oEvent.target._name) === "AskYesNoConfirm")
       {
-         this.validate(oEvent.params.oItem,true);
+         this.validateFeed(oEvent.params.oItem,true,oEvent.params.quantity);
       }
    }
 }

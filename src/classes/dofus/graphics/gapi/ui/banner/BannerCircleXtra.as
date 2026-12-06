@@ -2,6 +2,7 @@ class dofus.graphics.gapi.ui.banner.BannerCircleXtra extends ank.gapi.core.UIBas
 {
    var _api;
    var _banner;
+   var setMovieClipColor;
    function BannerCircleXtra(api, uiBanner)
    {
       super();

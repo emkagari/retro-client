@@ -144,10 +144,10 @@ class ank.battlefield.datacenter.Cell extends Object
       }
       return false;
    }
-   function turnTactic(mapHandler, map)
+   function turnTactic(mapHandler)
    {
-      var _loc4_ = _global.API;
-      var _loc5_ = this.isTrigger;
+      var _loc3_ = _global.API;
+      var _loc4_ = this.isTrigger;
       if(this.nPermanentLevel == 0)
       {
          this.nPermanentLevel = 1;
@@ -156,9 +156,9 @@ class ank.battlefield.datacenter.Cell extends Object
       this.layerObject1Rot = 0;
       this.layerObject1Flip = false;
       this.layerObject2Flip = false;
+      var _loc5_;
       var _loc6_;
       var _loc7_;
-      var _loc8_;
       if(!this.lineOfSight)
       {
          this.layerObject1Num = 100012;
@@ -169,10 +169,10 @@ class ank.battlefield.datacenter.Cell extends Object
       }
       else
       {
-         _loc6_ = ank.battlefield.utils.Pathfinding.getCaseCoordonnee(mapHandler,this.num);
-         _loc7_ = Math.abs(_loc6_.x) % 2 == Math.abs(_loc6_.y) % 2;
-         _loc8_ = this.groundSlope <= 9 ? "0" + this.groundSlope : this.groundSlope;
-         this.layerObject1Num = !_loc7_ ? Number("100" + _loc8_ + "3") : Number("100" + _loc8_ + "1");
+         _loc5_ = ank.battlefield.utils.Pathfinding.getCaseCoordonnee(mapHandler,this.num);
+         _loc6_ = Math.abs(_loc5_.x) % 2 == Math.abs(_loc5_.y) % 2;
+         _loc7_ = this.groundSlope <= 9 ? "0" + this.groundSlope : this.groundSlope;
+         this.layerObject1Num = !_loc6_ ? Number("100" + _loc7_ + "3") : Number("100" + _loc7_ + "1");
       }
       if(this.layerObject2Num != 25)
       {
@@ -180,7 +180,7 @@ class ank.battlefield.datacenter.Cell extends Object
          {
             this.layerObject2Num = 100010;
          }
-         else if(_loc5_)
+         else if(_loc4_)
          {
             this.layerObject2Num = 1030;
          }

@@ -178,6 +178,9 @@ class dofus.managers.EffectsManager extends dofus.utils.ApiElement
       var _loc0_;
       var _loc20_;
       var _loc15_;
+      var _loc21_;
+      var _loc22_;
+      var _loc23_;
       while(_loc7_ < _loc5_.length)
       {
          _loc5_[_loc7_] = new ank.utils.ExtendedString(_loc5_[_loc7_]).replace(["(",")"],["",""]);
@@ -364,6 +367,12 @@ class dofus.managers.EffectsManager extends dofus.utils.ApiElement
                         case "X":
                            _loc15_ = _loc3_.lang.getText("ITEM_NOT_EQUIPPED",[_loc14_]);
                      }
+                     break;
+                  case "Pq":
+                     _loc21_ = Number(_loc14_);
+                     _loc22_ = _loc11_ == "=" == _loc21_;
+                     _loc23_ = _loc21_ != 0 ? _loc3_.lang.getMountText(_loc21_).n : _loc3_.lang.getText("MOUNT");
+                     _loc15_ = _loc23_ + " " + (!_loc22_ ? _loc3_.lang.getText("ITEM_NO") + " " : "") + ank.utils.PatternDecoder.combine(_loc3_.lang.getText("EQUIPPED_WORD"),"f",true);
                      break;
                   case "Mt":
                      if((_loc0_ = _loc14_) === "0")

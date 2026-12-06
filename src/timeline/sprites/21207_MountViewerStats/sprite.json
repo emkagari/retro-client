@@ -1,0 +1,36 @@
+{
+ "frames": [
+  {
+    "place": [
+      { "depth": 1, "export": "Rectangle", "x": 148, "y": 61, "scaleX": 0.01, "scaleY": 0.15, "color": { "mult": [0, 0, 0, 1], "add": [81, 74, 60, 0] } },
+      { "depth": 3, "export": "Rectangle", "x": 169, "y": 61, "scaleX": 0.01, "scaleY": 0.15, "color": { "mult": [0, 0, 0, 1], "add": [81, 74, 60, 0] } },
+      { "depth": 5, "export": "Rectangle", "x": 109, "y": 50, "scaleX": 0.39978, "scaleY": 0.20001, "color": { "mult": [0, 0, 0, 1], "add": [81, 74, 60, 0] }, "name": "_mcZone1" },
+      { "depth": 7, "export": "Rectangle", "x": 169, "y": 50, "scaleX": 0.39978, "scaleY": 0.20001, "color": { "mult": [0, 0, 0, 1], "add": [81, 74, 60, 0] }, "name": "_mcZone3" },
+      { "depth": 9, "export": "Rectangle", "x": 148, "y": 50, "scaleX": 0.21988, "scaleY": 0.20001, "color": { "mult": [0, 0, 0, 1], "add": [81, 74, 60, 0] }, "name": "_mcZone2" },
+      { "depth": 11, "export": "ProgressBar", "x": 210, "y": 6, "name": "_pbLove", "actions": true },
+      { "depth": 12, "export": "ProgressBar", "x": 210, "y": 21, "name": "_pbMaturity", "actions": true },
+      { "depth": 13, "export": "ProgressBar", "x": 210, "y": 36, "name": "_pbStamina", "actions": true },
+      { "depth": 14, "export": "Label", "x": 18, "y": 59, "scaleX": 0.69984, "scaleY": 0.75, "name": "_lblMountable", "actions": true },
+      { "depth": 15, "export": "Label", "x": 29, "y": 0, "scaleX": 0.99994, "scaleY": 0.75, "name": "_lblLove", "actions": true },
+      { "depth": 16, "export": "Label", "x": 29, "y": 16, "scaleX": 0.99994, "scaleY": 0.75, "name": "_lblMaturity", "actions": true },
+      { "depth": 17, "export": "Label", "x": 29, "y": 32, "scaleX": 0.99994, "scaleY": 0.75, "name": "_lblStamina", "actions": true },
+      { "depth": 18, "export": "ProgressBar", "x": 109, "y": 66, "name": "_pbSerenity", "actions": true },
+      { "depth": 19, "export": "Label", "x": 230, "y": 59, "scaleX": 0.69984, "scaleY": 0.7, "name": "_lblWildValue", "actions": true },
+      { "depth": 20, "export": "GAPILoader", "x": 91, "y": 61, "scale": 0.15001, "name": "_ldrLove2", "actions": true },
+      { "depth": 21, "export": "GAPILoader", "x": 212, "y": 60, "scale": 0.15001, "name": "_ldrStamina2", "actions": true },
+      { "depth": 22, "export": "GAPILoader", "x": 184, "y": 52, "scale": 0.12001, "name": "_ldrSerenity", "actions": true },
+      { "depth": 23, "export": "GAPILoader", "x": 122, "y": 52, "scale": 0.12001, "name": "_mcMaturity", "actions": true },
+      { "depth": 24, "export": "GAPILoader", "x": 153, "y": 52, "scale": 0.12001, "name": "_ldrStamina", "actions": true },
+      { "depth": 25, "export": "GAPILoader", "x": 10, "y": 3, "scale": 0.15001, "name": "_ldrMaturity2", "actions": true },
+      { "depth": 26, "export": "GAPILoader", "x": 10, "y": 19, "scale": 0.15001, "name": "_mcEnergy", "actions": true },
+      { "depth": 27, "export": "GAPILoader", "x": 10, "y": 35, "scale": 0.15001, "name": "_mcLove", "actions": true },
+      { "depth": 28, "export": "Label", "x": 137, "y": 2, "scaleX": 0.69997, "scaleY": 0.75, "name": "_lblLoveValue", "actions": true },
+      { "depth": 29, "export": "Label", "x": 137, "y": 17, "scaleX": 0.69997, "scaleY": 0.75, "name": "_lblMaturityValue", "actions": true },
+      { "depth": 30, "export": "Label", "x": 137, "y": 32, "scaleX": 0.69997, "scaleY": 0.75, "name": "_lblStaminaValue", "actions": true },
+      { "depth": 31, "export": "Rectangle", "x": 282, "y": 33.5, "scaleX": 0.01, "scaleY": 0.12497, "color": { "mult": [0, 0, 0, 1], "add": [81, 74, 60, 0] } },
+      { "depth": 33, "export": "Label", "x": 109, "y": 73, "scaleX": 0.99982, "scaleY": 0.75, "name": "_lblSerenityValue", "actions": true },
+      { "depth": 34, "export": "Rectangle", "x": 282, "y": 3.5, "scaleX": 0.01, "scaleY": 0.12505, "color": { "mult": [0, 0, 0, 1], "add": [81, 74, 60, 0] } }
+    ]
+  }
+ ]
+}

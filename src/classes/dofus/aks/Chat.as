@@ -318,7 +318,7 @@ class dofus.aks.Chat extends dofus.aks.Handler
                return undefined;
             }
             _loc13_ = this.api.lang.getText("FROM") + " " + _loc7_ + " : ";
-            this.api.electron.makeNotification(_loc13_ + this.api.kernel.ChatManager.applyInputCensorship(_loc6_));
+            this.api.electron.makeActionNotification(_loc13_ + this.api.kernel.ChatManager.applyInputCensorship(_loc6_),{buttons:[{action:"reply",label:this.api.lang.getText("WISPER_MESSAGE"),focus:true}],listener:this,params:{player:_loc7_},icon:"whisper.png"});
             _loc6_ = this.api.lang.getText("FROM") + " <i>" + this.getLinkName(_loc8_,_loc7_) + "</i> : " + this.getLinkMessage(_loc8_,_loc7_,_loc13_,_loc10_,_loc6_);
             this.api.kernel.Console.pushWhisper("/w " + _loc7_ + " ");
             break;
@@ -427,6 +427,10 @@ class dofus.aks.Chat extends dofus.aks.Handler
             }
       }
       this.api.kernel.showMessage(undefined,_loc6_,_loc12_);
+   }
+   function reply(oEvent_)
+   {
+      this.api.kernel.GameManager.askPrivateMessage(oEvent_.params.player);
    }
    function getRawFullMessage(sPreMessage, sRawMessage)
    {

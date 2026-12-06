@@ -1,0 +1,9 @@
+{
+ "frames": [
+  {
+    "place": [
+      { "depth": 1, "export": "List", "x": 0, "y": 0, "scaleX": 3.1398, "scaleY": 4.00005, "name": "_lstList", "actions": true }
+    ]
+  }
+ ]
+}

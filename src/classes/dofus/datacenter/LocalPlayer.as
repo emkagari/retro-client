@@ -712,6 +712,7 @@ class dofus.datacenter.LocalPlayer extends dofus.utils.ApiElement
    function set isRiding(nLevelID)
    {
       this.spellIDByLevelID_ = nLevelID;
+      this.dispatchEvent({type:"isRidingChanged",value:nLevelID});
    }
    function set mountXPPercent(value_)
    {

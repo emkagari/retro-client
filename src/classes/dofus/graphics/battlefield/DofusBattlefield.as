@@ -5,6 +5,7 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
    var _rollOverMcSprite;
    var dispatchEvent;
    var mapHandler;
+   var spriteHandler;
    function DofusBattlefield()
    {
       super();
@@ -37,6 +38,15 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
       {
          super.addSpritePoints(sID,sValue,nTypePoint);
       }
+   }
+   function refreshTargetCellOnly()
+   {
+      if(this.spriteHandler == undefined)
+      {
+         return undefined;
+      }
+      var _loc2_ = this.api.datacenter.Game.isRunning && this.api.kernel.OptionsManager.getOption("TargetCellOnly");
+      this.spriteHandler.setAllSpritesMousePassThrough(_loc2_);
    }
    function onInitError()
    {
@@ -270,12 +280,7 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
             {
                this.api.network.Items.use(this.api.datacenter.Player.currentUseObject.ID,this.mapHandler.getCellData(mcCell.num).spriteOnID,mcCell.num);
             }
-            this.api.gfx.setInteraction(ank.battlefield.Constants.INTERACTION_CELL_RELEASE);
-            this.api.gfx.clearPointer();
-            this.unSelect(true);
-            this.api.datacenter.Player.reset();
-            this.api.ui.removeCursor();
-            this.api.datacenter.Game.setInteractionType("move");
+            this.clearItemTarget();
             break;
          case 6:
             if(this.api.datacenter.Game.isFight)
@@ -653,7 +658,7 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
          }
          else if(_loc4_ instanceof dofus.datacenter.ParkMount)
          {
-            if(_loc4_.ownerName == this.api.datacenter.Player.Name || this.api.datacenter.Map.firstMountPark.guildName == this.api.datacenter.Player.guildInfos.name && this.api.datacenter.Player.guildInfos.playerRights.canManageOtherMount)
+            if(_loc4_.isMine || this.api.datacenter.Map.firstMountPark.guildName == this.api.datacenter.Player.guildInfos.name && this.api.datacenter.Player.guildInfos.playerRights.canUseMountPark)
             {
                if(Key.isDown(Key.SHIFT) || bRightClick)
                {
@@ -813,12 +818,7 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
          {
             this.api.network.Items.use(this.api.datacenter.Player.currentUseObject.ID,_loc4_.id,_loc4_.cellNum);
          }
-         this.api.gfx.setInteraction(ank.battlefield.Constants.INTERACTION_CELL_RELEASE);
-         this.api.gfx.clearPointer();
-         this.unSelect(true);
-         this.api.datacenter.Player.reset();
-         this.api.ui.removeCursor();
-         this.api.datacenter.Game.setInteractionType("move");
+         this.clearItemTarget();
       }
    }
    function onSpriteRollOver(mcSprite, bFakeEvent)
@@ -1102,12 +1102,27 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
          {
             if(this.api.datacenter.Map.firstMountPark.isMine(this.api))
             {
+               if(this.api.ui.getCursor() != undefined)
+               {
+                  this.replaceRideItem(_loc7_,_loc5_.num);
+                  return undefined;
+               }
+               if(Key.isDown(Key.SHIFT) || bRightClick)
+               {
+                  this.moveRideItem(_loc7_,_loc5_.num);
+                  return undefined;
+               }
                _loc8_ = this.api.ui.createPopupMenu();
                _loc8_.addStaticItem(_loc7_.name);
                _loc8_.addItem(this.api.lang.getText("REMOVE"),this.api.network.Mount,this.api.network.Mount.removeObjectInPark,[_loc5_.num]);
+               _loc8_.addItem(this.api.lang.getText("MOVE"),this,this.moveRideItem,[_loc7_,_loc5_.num]);
                _loc8_.show(_root._xmouse,_root._ymouse);
                return undefined;
             }
+         }
+         if(this.api.ui.getCursor() != undefined)
+         {
+            return undefined;
          }
       }
       var _loc9_;
@@ -1376,5 +1391,55 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
       {
          this.api.ui.loadUIAutoHideComponent("Encyclopedia","Encyclopedia",{_sCurrentTab:"Bestiary",_aSearchedIDs:oMonsterGroup._aIDList},{bStayIfPresent:true});
       }
+   }
+   function replaceRideItem(oOverItem, nCellID)
+   {
+      var _loc4_ = this.api.datacenter.Player.currentUseObject;
+      if(this.api.datacenter.Game.interactionType != 5 || (_loc4_.durability == undefined || _loc4_.unicID == oOverItem.unicID && _loc4_.durability == oOverItem.rideItemDurability))
+      {
+         return undefined;
+      }
+      this.moveRideItem(oOverItem,nCellID);
+      this.api.network.Items.use(_loc4_.ID,undefined,nCellID);
+      this.clearItemTarget();
+   }
+   function clearItemTarget()
+   {
+      this.api.gfx.setInteraction(ank.battlefield.Constants.INTERACTION_CELL_RELEASE);
+      this.api.gfx.clearPointer();
+      this.unSelect(true);
+      this.api.datacenter.Player.reset();
+      this.api.ui.removeCursor();
+      this.api.datacenter.Game.setInteractionType("move");
+   }
+   function moveRideItem(oItem_, nCellID)
+   {
+      if(oItem_ == undefined || oItem_.rideItemDurability == undefined)
+      {
+         return undefined;
+      }
+      var nUnicID = oItem_.unicID;
+      var nDurability = oItem_.rideItemDurability;
+      this.api.network.Mount.removeObjectInPark(nCellID);
+      var oGame = this.api.kernel.GameManager;
+      var eaInventory = this.api.datacenter.Player.Inventory;
+      var _loc4_ = {};
+      _loc4_.modelChanged = function(oEvent_)
+      {
+         var _loc3_ = eaInventory.length - 1;
+         var _loc4_;
+         while(_loc3_ >= 0)
+         {
+            _loc4_ = eaInventory[_loc3_];
+            if(!(_loc4_.unicID != nUnicID || _loc4_.durability != nDurability))
+            {
+               eaInventory.removeEventListener("modelChanged",this);
+               oGame.switchToItemTarget(_loc4_);
+               return undefined;
+            }
+            _loc3_ = _loc3_ - 1;
+         }
+      };
+      eaInventory.addEventListener("modelChanged",_loc4_);
    }
 }

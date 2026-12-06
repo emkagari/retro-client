@@ -288,7 +288,7 @@ class dofus.aks.extend.GameActionsEx
                   _loc8_ = false;
                   break;
                }
-               this.api.electron.makeNotification(this.api.lang.getText("A_CHALENGE_YOU",[_loc37_.name]));
+               this.api.electron.makeActionNotification(this.api.lang.getText("A_CHALENGE_YOU",[_loc37_.name]),{buttons:[{action:"yes",label:this.api.lang.getText("YES"),focus:true},{action:"no",label:this.api.lang.getText("NO")},{action:"ignore",label:this.api.lang.getText("POPUP_ADD_IGNORE",[_loc37_.name])}],dialog:"AskYesNoIgnoreChallenge",icon:"challenge.png"});
                this.api.kernel.showMessage(this.api.lang.getText("CHALENGE"),this.api.lang.getText("A_CHALENGE_YOU",[_loc37_.name]),"CAUTION_YESNOIGNORE",{name:"Challenge",player:_loc37_.name,listener:this._parent,params:{spriteID:_loc37_.id,player:_loc37_.name}});
                this.api.sounds.events.onGameInvitation();
             }
@@ -298,6 +298,7 @@ class dofus.aks.extend.GameActionsEx
             if(sSenderID == this.api.datacenter.Player.ID || Number(sParams) == this.api.datacenter.Player.ID)
             {
                this.api.ui.unloadUIComponent("AskCancelChallenge");
+               this.api.ui.unloadUIComponent("AskYesNoIgnoreChallenge");
             }
             break;
          case 902:
@@ -383,7 +384,7 @@ class dofus.aks.extend.GameActionsEx
             this.api.kernel.showMessage(undefined,this.api.lang.getText("A_ATTACK_B",[this.api.kernel.ChatManager.getLinkName(_loc40_.id,_loc42_),this.api.kernel.ChatManager.getLinkName(_loc41_.id,_loc43_)]),"INFO_CHAT");
             if(_loc39_ == this.api.datacenter.Player.ID)
             {
-               this.api.electron.makeNotification(this.api.lang.getText("A_ATTACK_B",[_loc42_,_loc43_]));
+               this.api.electron.makeNotification(this.api.lang.getText("A_ATTACK_B",[_loc42_,_loc43_]),"pvp.png");
                this.api.ui.loadUIComponent("CenterText","CenterText",{text:this.api.lang.getText("YOU_ARE_ATTAC"),background:true,timer:2000},{bForceLoad:true});
                this.api.kernel.SpeakingItemsManager.triggerEvent(dofus.managers.SpeakingItemsManager.SPEAK_TRIGGER_AGRESSED);
             }
@@ -571,9 +572,9 @@ class dofus.aks.extend.GameActionsEx
          case 305:
             _loc100_ = sParams.split(";");
             _loc101_ = this.api.datacenter.Sprites.getItemAt(sSenderID);
-            _loc102_ = _loc100_[0] != 0 ? new dofus.datacenter.CloseCombat(new dofus.datacenter.Item(undefined,_loc100_[0]),_loc101_.Guild) : this.api.lang.getSpellText(0).n;
+            _loc102_ = new dofus.datacenter.CloseCombat(new dofus.datacenter.Item(undefined,_loc100_[0]),_loc101_.Guild);
             oSeq.addAction(102,false,this.api.sounds.events,this.api.sounds.events.onGameCriticalMiss,[]);
-            oSeq.addAction(103,false,this.api.kernel,this.api.kernel.showMessage,[undefined,this.api.lang.getText("HAS_ATTACK_CC_NAME",[_loc101_.name,_loc102_.name]),"INFO_FIGHT_CHAT"]);
+            oSeq.addAction(103,false,this.api.kernel,this.api.kernel.showMessage,[undefined,this.api.lang.getText("HAS_ATTACK_CC_NAME",[_loc101_.name,_loc100_[0] != 0 ? _loc102_.name : this.api.lang.getSpellText(0).n]),"INFO_FIGHT_CHAT"]);
             oSeq.addAction(104,false,this.api.kernel,this.api.kernel.showMessage,[undefined,"(" + this.api.lang.getText("CRITICAL_MISS") + ")","INFO_FIGHT_CHAT"]);
             oSeq.addAction(105,false,this.api.gfx,this.api.gfx.addSpriteBubble,[sSenderID,this.api.lang.getText("CRITICAL_MISS")]);
             if(sSenderID == this.api.datacenter.Player.ID)

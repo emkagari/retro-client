@@ -204,18 +204,19 @@ class ank.battlefield.GlobalSpriteHandler extends dofus.utils.ApiElement
          bFix = false;
       }
       var _loc7_ = this.getSpriteData(mc);
-      var _loc8_;
+      var _loc8_ = _loc7_.accessories;
       var _loc9_;
       var _loc10_;
       var _loc11_;
+      var _loc12_;
       if(_loc7_ != undefined)
       {
-         _loc8_ = dofus.datacenter.Accessory(_loc7_.accessories[accessoryID]);
-         if(_loc8_.canBeHide && this.api.kernel.OptionsManager.getOption("HideOptionalItem"))
+         _loc9_ = dofus.datacenter.Accessory(_loc8_[accessoryID]);
+         if(_loc9_.canBeHide && this.api.kernel.OptionsManager.getOption("HideOptionalItem"))
          {
             return undefined;
          }
-         _loc9_ = _loc8_.gfx;
+         _loc10_ = _loc9_.gfx;
          mc.clip.removeMovieClip();
          if(bFix)
          {
@@ -227,18 +228,18 @@ class ank.battlefield.GlobalSpriteHandler extends dofus.utils.ApiElement
                   mc._x = - mc._x;
             }
          }
-         if(_loc9_ != undefined)
+         if(_loc10_ != undefined)
          {
             if(mcToHide)
             {
-               mcToHide.gotoAndStop(!(_loc9_.length == 0 || _loc9_ == "_") ? 2 : 1);
+               mcToHide.gotoAndStop(!(_loc10_.length == 0 || _loc10_ == "_") ? 2 : 1);
             }
             if(!ank.battlefield.Constants.USE_STREAMING_FILES || ank.battlefield.Constants.STREAMING_METHOD == "compact")
             {
-               mc.attachMovie(_loc9_,"clip",10);
-               if(_loc7_.accessories[accessoryID].frame != undefined)
+               mc.attachMovie(_loc10_,"clip",10);
+               if(_loc8_[accessoryID].frame != undefined)
                {
-                  mc.clip.gotoAndStop(side + _loc7_.accessories[accessoryID].frame);
+                  mc.clip.gotoAndStop(side + _loc8_[accessoryID].frame);
                }
                else
                {
@@ -247,21 +248,21 @@ class ank.battlefield.GlobalSpriteHandler extends dofus.utils.ApiElement
             }
             else
             {
-               _loc10_ = _loc9_.split("_");
-               if(_loc10_[0] == undefined || (_global.isNaN(Number(_loc10_[0])) || (_loc10_[1] == undefined || _global.isNaN(Number(_loc10_[1])))))
+               _loc11_ = _loc10_.split("_");
+               if(_loc11_[0] == undefined || (_global.isNaN(Number(_loc11_[0])) || (_loc11_[1] == undefined || _global.isNaN(Number(_loc11_[1])))))
                {
                   return undefined;
                }
-               _loc11_ = mc.createEmptyMovieClip("clip",10);
+               _loc12_ = mc.createEmptyMovieClip("clip",10);
                if(_loc7_.skin !== undefined)
                {
-                  this._aFrameToGo[_loc11_] = side + _loc7_.skin;
+                  this._aFrameToGo[_loc12_] = side + _loc7_.skin;
                }
                else
                {
-                  this._aFrameToGo[_loc11_] = side;
+                  this._aFrameToGo[_loc12_] = side;
                }
-               this._mclLoader.loadClip(this._sAccessoriesPath + _loc10_.join("/") + ".swf",_loc11_);
+               this._mclLoader.loadClip(this._sAccessoriesPath + _loc11_.join("/") + ".swf",_loc12_);
             }
          }
       }

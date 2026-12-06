@@ -4,6 +4,7 @@ class dofus.managers.GameManager extends dofus.utils.ApiElement
    var _nInactivityInterval;
    var _nLastActivity;
    var _sLastClickedMessage;
+   var api;
    static var _sSelf = null;
    var _bScaleAllowed = [];
    var _bIsFullScreen = false;
@@ -445,7 +446,7 @@ class dofus.managers.GameManager extends dofus.utils.ApiElement
       {
          return undefined;
       }
-      var _loc7_ = this.api.gfx.mapHandler.validCellsData;
+      var _loc7_ = this.api.gfx.mapHandler.getCellsData();
       var _loc8_ = [];
       var _loc9_ = ank.battlefield.utils.Pathfinding.getCaseCoordonnee(this.api.gfx.mapHandler,originCell);
       var _loc10_ = this.api.datacenter.Player.currentUseObject;
@@ -455,19 +456,22 @@ class dofus.managers.GameManager extends dofus.utils.ApiElement
       for(; _loc11_ < _loc7_.length; _loc11_ = _loc11_ + 1)
       {
          _loc12_ = _loc7_[_loc11_];
-         _loc13_ = ank.battlefield.utils.Pathfinding.goalDistance(this.api.gfx.mapHandler,originCell,_loc12_.num);
-         if(_loc13_ >= innerRay && _loc13_ <= outerRay)
+         if(_loc12_.isTargetable)
          {
-            if(lineOnly)
+            _loc13_ = ank.battlefield.utils.Pathfinding.goalDistance(this.api.gfx.mapHandler,originCell,_loc12_.num);
+            if(_loc13_ >= innerRay && _loc13_ <= outerRay)
             {
-               if(!ank.battlefield.utils.Pathfinding.checkAlign(this.api.gfx.mapHandler,originCell,_loc12_.num))
+               if(lineOnly)
                {
-                  continue;
+                  if(!ank.battlefield.utils.Pathfinding.checkAlign(this.api.gfx.mapHandler,originCell,_loc12_.num))
+                  {
+                     continue;
+                  }
                }
-            }
-            if(this.api.datacenter.Player.SpellsManager.checkCanLaunchSpellOnCell(this.api.gfx.mapHandler,_loc10_,_loc12_,0,true))
-            {
-               this.api.gfx.select(_loc12_.num,26316,"spell",50,false);
+               if(this.api.datacenter.Player.SpellsManager.checkCanLaunchSpellOnCell(this.api.gfx.mapHandler,_loc10_,_loc12_,0,true))
+               {
+                  this.api.gfx.select(_loc12_.num,26316,"spell",50,false);
+               }
             }
          }
       }

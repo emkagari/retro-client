@@ -16,6 +16,7 @@ class dofus.graphics.gapi.controls.JobOptionsViewer extends dofus.graphics.gapi.
    var _txtInfos;
    var _vsCraftComplexity;
    var addToQueue;
+   var api;
    var gapi;
    var initialized;
    static var CLASS_NAME = "JobOptionsViewer";

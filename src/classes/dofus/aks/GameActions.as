@@ -505,7 +505,7 @@ class dofus.aks.GameActions extends dofus.aks.Handler
             _loc11_.addAction(62,false,this.api.kernel,this.api.kernel.showMessage,[undefined,this.api.lang.getText("CANT_MOVEOUT"),"INFO_FIGHT_CHAT"]);
             if(!this.api.datacenter.Player.isSkippingFightAnimations && (this.api.electron.isWindowFocused || !this.api.kernel.OptionsManager.getOption("AntiLagHideHit")))
             {
-               _loc11_.addAction(63,false,_loc60_,_loc60_.setAnim,["Hit"]);
+               _loc11_.addAction(63,false,_loc60_,_loc60_.setAnim,["hit"]);
             }
             this.api.gfx.unSelect(true);
             break;

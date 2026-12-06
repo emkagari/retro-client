@@ -12,26 +12,21 @@ class ank.battlefield.utils.Compressor extends ank.utils.Compressor
       }
       var _loc10_ = [];
       var _loc11_ = [];
-      var _loc12_ = [];
-      var _loc13_ = sData.length;
+      var _loc12_ = sData.length;
+      var _loc14_ = 0;
       var _loc15_ = 0;
-      var _loc16_ = 0;
-      var _loc14_;
-      while(_loc16_ < _loc13_)
+      var _loc13_;
+      while(_loc15_ < _loc12_)
       {
-         _loc14_ = ank.battlefield.utils.Compressor.uncompressCell(sData.substring(_loc16_,_loc16_ + 10),bForced,0);
-         _loc14_.num = _loc15_;
-         _loc10_.push(_loc14_);
-         if(_loc14_.isTargetable)
+         _loc13_ = ank.battlefield.utils.Compressor.uncompressCell(sData.substring(_loc15_,_loc15_ + 10),bForced,0);
+         _loc13_.num = _loc14_;
+         _loc10_.push(_loc13_);
+         if(!_loc13_.lineOfSight && (_loc14_ > width * 3 && (_loc14_ % (2 * width - 1) != 0 && _loc14_ % (2 * width - 1) != width - 1)))
          {
-            _loc11_.push(_loc14_);
+            _loc11_.push(_loc13_);
          }
-         if(!_loc14_.lineOfSight && (_loc15_ > width * 3 && (_loc15_ % (2 * width - 1) != 0 && _loc15_ % (2 * width - 1) != width - 1)))
-         {
-            _loc12_.push(_loc14_);
-         }
-         _loc15_ = _loc15_ + 1;
-         _loc16_ += 10;
+         _loc14_ = _loc14_ + 1;
+         _loc15_ += 10;
       }
       oMap.id = Number(mapID);
       oMap.name = name;
@@ -39,8 +34,7 @@ class ank.battlefield.utils.Compressor extends ank.utils.Compressor
       oMap.height = Number(height);
       oMap.backgroundNum = backgroundNum;
       oMap.data = _loc10_;
-      oMap.validCells = _loc11_;
-      oMap.lineOfSightCells = _loc12_;
+      oMap.lineOfSightCells = _loc11_;
    }
    static function uncompressCell(sData, bForced, nPermanentLevel)
    {
@@ -51,10 +45,6 @@ class ank.battlefield.utils.Compressor extends ank.utils.Compressor
       if(nPermanentLevel == undefined)
       {
          nPermanentLevel = 0;
-      }
-      else
-      {
-         nPermanentLevel = Number(nPermanentLevel);
       }
       var _loc5_ = new ank.battlefield.datacenter.Cell();
       var _loc6_ = sData.split("");

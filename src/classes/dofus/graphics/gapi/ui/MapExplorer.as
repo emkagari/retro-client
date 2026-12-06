@@ -34,11 +34,11 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
    var _vsZoom;
    var _winBg;
    var addToQueue;
+   var api;
    var attachMovie;
    var gapi;
    var getNextHighestDepth;
    var label;
-   var oHint;
    var setMovieClipTransform;
    var unloadThis;
    static var CLASS_NAME = "MapExplorer";
@@ -46,6 +46,7 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
    static var OUT_TRIANGLE_TRANSFORM = {ra:0,rb:184,ga:0,gb:177,ba:0,bb:143};
    static var DIRECTIONS = ["NW","N","NE","W","E","SW","S","SE"];
    static var FILTER_CONQUEST_ID = 5;
+   var _aHintClusters = [];
    var _bShowPlayerPosition = true;
    var _bSaveZoom = true;
    var _bSavePosition = true;
@@ -166,6 +167,7 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
             this.api.datacenter.Basics.mapExplorer_coord = {x:this._mnMap.currentX,y:this._mnMap.currentY};
          }
       }
+      this.clearHintClusters();
       this.gapi.hideTooltip();
       this.gapi.removeCursor(true);
       this.api.gfx._visible = true;
@@ -283,6 +285,7 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
       this._mnMap.addEventListener("zoom",this);
       this._mnMap.addEventListener("select",this);
       this._mnMap.addEventListener("xtraLayerLoad",this);
+      this._mnMap.addEventListener("xtraLayersLoaded",this);
       this._mnMap.addEventListener("moved",this);
       if(this.api.datacenter.Player.isAuthorized)
       {
@@ -390,10 +393,15 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
       else
       {
          this._mnMap.clear(_loc4_);
+         this.rebuildHintClusters();
       }
    }
    function drawHintsOnCategoryLayer(categoryID)
    {
+      if(!this.api.gfx.isMapBuild)
+      {
+         return undefined;
+      }
       var _loc3_ = "hints" + categoryID;
       var _loc4_;
       if(dofus.graphics.gapi.ui.MapExplorer.FILTER_CONQUEST_ID == categoryID)
@@ -408,41 +416,137 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
       var _loc6_;
       var _loc7_;
       var _loc8_;
+      var _loc9_;
       while(_loc5_ < _loc4_.length)
       {
-         var oHint = new dofus.datacenter.Hint(_loc4_[_loc5_]);
-         _loc6_ = "hint" + _loc5_;
-         _loc7_ = this._mnMap.getXtraLayer(_loc3_)[_loc6_];
-         if(oHint.superAreaID !== this._dmMap.superarea)
+         _loc6_ = new dofus.datacenter.Hint(_loc4_[_loc5_]);
+         _loc7_ = "hint" + _loc5_;
+         _loc8_ = this._mnMap.getXtraLayer(_loc3_)[_loc7_];
+         if(_loc6_.superAreaID !== this._dmMap.superarea)
          {
-            _loc7_.removeMovieClip();
+            _loc8_.removeMovieClip();
          }
-         else if(_loc7_.oHint.gfx != oHint.gfx)
+         else if(!(_loc8_.oHint.gfx == _loc6_.gfx && (_loc8_.oHint.x == _loc6_.x && _loc8_.oHint.y == _loc6_.y)))
          {
-            _loc8_ = this._mnMap.addXtraClip(oHint.gfx,_loc3_,_loc6_,oHint.x,oHint.y,undefined,undefined,true);
-            _loc8_.oHint = oHint;
-            _loc8_.gapi = this.gapi;
-            var self = this;
-            _loc8_.onRollOver = function()
-            {
-               self.gapi.showTooltip("[" + this.oHint.x + ", " + this.oHint.y + "] " + this.oHint.name);
-               var _loc2_;
-               if(oHint.isDungeonHint)
-               {
-                  _loc2_ = this.oHint.getSubareaFromDungeonHint();
-                  if(_loc2_ != undefined)
-                  {
-                     self.currentOverItem = _loc2_;
-                  }
-               }
-            };
-            _loc8_.onRollOut = function()
-            {
-               self.gapi.hideTooltip();
-            };
+            _loc8_.removeMovieClip();
+            _loc9_ = this._mnMap.addXtraClip(_loc6_.gfx,_loc3_,_loc7_,_loc6_.x,_loc6_.y,undefined,undefined,true);
+            _loc9_.oHint = _loc6_;
+            _loc9_.gapi = this.gapi;
          }
          _loc5_ = _loc5_ + 1;
       }
+   }
+   function clearHintClusters()
+   {
+      if(this._aHintClusters == undefined)
+      {
+         return undefined;
+      }
+      var _loc2_ = 0;
+      while(_loc2_ < this._aHintClusters.length)
+      {
+         dofus.graphics.gapi.ui.HintCluster(this._aHintClusters[_loc2_]).destroy();
+         _loc2_ = _loc2_ + 1;
+      }
+      this._aHintClusters = [];
+   }
+   function rebuildHintClusters()
+   {
+      this.clearHintClusters();
+      var _loc2_ = this.groupHintsByCell(this.collectVisibleHints());
+      var _loc3_;
+      var _loc4_;
+      var _loc5_;
+      var _loc6_;
+      for(var sCell in _loc2_)
+      {
+         _loc3_ = _loc2_[sCell];
+         _loc4_ = _loc3_[0].oHint;
+         _loc5_ = _loc3_[0];
+         if(_loc3_.length > 1)
+         {
+            _loc5_ = this._mnMap.createXtraClip("hintClusters","cluster_" + sCell,_loc4_.x,_loc4_.y,true);
+         }
+         _loc6_ = new dofus.graphics.gapi.ui.HintCluster(this.gapi,_loc5_,_loc3_,this._mnMap.wPage,this._mnMap.hPage,_loc4_.x,_loc4_.y);
+         this.bindDungeonOverItem(_loc6_,_loc3_);
+         this._aHintClusters.push(_loc6_);
+      }
+   }
+   function bindDungeonOverItem(hCluster, aGroup)
+   {
+      var _loc4_;
+      var _loc5_ = 0;
+      while(_loc5_ < aGroup.length)
+      {
+         if(dofus.datacenter.Hint(aGroup[_loc5_].oHint).isDungeonHint)
+         {
+            _loc4_ = aGroup[_loc5_].oHint;
+            break;
+         }
+         _loc5_ = _loc5_ + 1;
+      }
+      if(_loc4_ == undefined)
+      {
+         return undefined;
+      }
+      var self = this;
+      var oSubarea = _loc4_.getSubareaFromDungeonHint();
+      var oPrevious;
+      hCluster.onOver = function()
+      {
+         oPrevious = self.currentOverItem;
+         self.currentOverItem = oSubarea;
+      };
+      hCluster.onOut = function()
+      {
+         if(self.currentOverItem == oSubarea)
+         {
+            self.currentOverItem = oPrevious;
+         }
+      };
+   }
+   function collectVisibleHints()
+   {
+      var _loc2_ = [];
+      var _loc3_ = this.api.kernel.OptionsManager.getOption("MapFilters");
+      var _loc4_ = 0;
+      var _loc5_;
+      while(_loc4_ < this._aCategories.length)
+      {
+         if(!(_loc4_ == 0 || this._aCategories[_loc4_] == undefined))
+         {
+            if(!(_loc4_ != dofus.graphics.gapi.ui.MapExplorer.FILTER_CONQUEST_ID && _loc3_[_loc4_] != 1))
+            {
+               _loc5_ = this._mnMap.getXtraLayer("hints" + _loc4_);
+               for(var sChild in _loc5_)
+               {
+                  if(sChild.indexOf("hint") == 0 && _loc5_[sChild].oHint != undefined)
+                  {
+                     _loc2_.push(_loc5_[sChild]);
+                  }
+               }
+            }
+         }
+         _loc4_ = _loc4_ + 1;
+      }
+      return _loc2_;
+   }
+   function groupHintsByCell(aHints)
+   {
+      var _loc3_ = {};
+      var _loc4_ = 0;
+      var _loc5_;
+      while(_loc4_ < aHints.length)
+      {
+         _loc5_ = aHints[_loc4_].oHint.x + "_" + aHints[_loc4_].oHint.y;
+         if(_loc3_[_loc5_] == undefined)
+         {
+            _loc3_[_loc5_] = [];
+         }
+         _loc3_[_loc5_].push(aHints[_loc4_]);
+         _loc4_ = _loc4_ + 1;
+      }
+      return _loc3_;
    }
    function drawHighlightedMaps()
    {
@@ -454,6 +558,7 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
       this._lblArea.text = this._dmMap.dungeonName;
       var _loc2_ = this.api.datacenter.Map;
       this._mnMap.contentPath = "";
+      this.clearHintClusters();
       this._mnMap.clear();
       this._mnMap.createXtraLayer("dungeonParchment");
       this._mnMap.createXtraLayer("dungeonMap");
@@ -834,9 +939,14 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
             return;
       }
    }
+   function xtraLayersLoaded(oEvent_)
+   {
+      this.addToQueue({object:this,method:this.rebuildHintClusters});
+   }
    function worldDataChanged(oEvent)
    {
       this.addToQueue({object:this,method:this.drawHintsOnCategoryLayer,params:[dofus.graphics.gapi.ui.MapExplorer.FILTER_CONQUEST_ID]});
+      this.addToQueue({object:this,method:this.rebuildHintClusters});
    }
    function moved()
    {

@@ -2,7 +2,7 @@ on(construct){
    backgroundDown = "ButtonToggleDown";
    backgroundUp = "ButtonToggleUp";
    enabled = true;
-   icon = "Loupe";
+   icon = "FilterIcon12";
    label = "";
    selected = false;
    styleName = "FilterButton";

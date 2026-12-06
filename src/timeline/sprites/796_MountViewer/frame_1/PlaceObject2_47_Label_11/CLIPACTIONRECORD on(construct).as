@@ -2,7 +2,7 @@ on(construct){
    enabled = true;
    html = false;
    multiline = false;
-   styleName = "WhiteRightMediumBoldLabel";
+   styleName = "WhiteLeftMediumBoldLabel";
    text = "";
    wordWrap = false;
 }

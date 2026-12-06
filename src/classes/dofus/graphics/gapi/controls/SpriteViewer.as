@@ -390,6 +390,18 @@ class dofus.graphics.gapi.controls.SpriteViewer extends dofus.graphics.gapi.core
       _loc4_.color3 = _loc3_.color3;
       _loc4_.accessories = _loc3_.accessories;
       _loc4_.mount = _loc3_.mount;
+      if(this._oSpriteData != undefined)
+      {
+         _loc4_.color1 = this._oSpriteData.color1;
+         _loc4_.color2 = this._oSpriteData.color2;
+         _loc4_.color3 = this._oSpriteData.color3;
+         if(_loc4_.isMounting && _loc4_.mount.isChameleon)
+         {
+            _loc4_.mount.customColor1 = _loc4_.color2;
+            _loc4_.mount.customColor2 = _loc4_.color3;
+            _loc4_.mount.customColor3 = _loc4_.color3;
+         }
+      }
       this.sourceSpriteData = _loc3_;
       this.spriteData = _loc4_;
    }

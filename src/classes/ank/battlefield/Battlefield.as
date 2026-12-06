@@ -176,10 +176,6 @@ class ank.battlefield.Battlefield extends MovieClip
       {
          nPermanentLevel = Number.POSITIVE_INFINITY;
       }
-      else
-      {
-         nPermanentLevel = Number(nPermanentLevel);
-      }
       this.mapHandler.initializeMap(nPermanentLevel);
       this.unSelect(true);
       this.clearAllZones();
@@ -888,7 +884,7 @@ class ank.battlefield.Battlefield extends MovieClip
       this.unSelect(true);
       this.clearZoneLayer("spell");
       this.clearPointer();
-      this.api.ui.hideCursor();
+      this.api.ui.removeCursor();
    }
    function initializeDatacenter(Void)
    {

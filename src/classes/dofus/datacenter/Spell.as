@@ -8,6 +8,8 @@ class dofus.datacenter.Spell extends Object
    var _hasInvocationConditionnedEffectCache;
    var _minPlayerLevel;
    var _nAnimID;
+   var _nBreed;
+   var _nCategory;
    var _nID;
    var _nLevel;
    var _nMaxLevel;
@@ -391,11 +393,11 @@ class dofus.datacenter.Spell extends Object
    }
    function get spellBreed()
    {
-      return this._oSpellText.b;
+      return this._nBreed;
    }
    function get category()
    {
-      return this._oSpellText.c;
+      return this._nCategory;
    }
    function get rarity()
    {
@@ -513,6 +515,8 @@ class dofus.datacenter.Spell extends Object
       this._aRequiredStates = this.getSpellLevelText(16);
       this._aForbiddenStates = this.getSpellLevelText(17);
       this._minPlayerLevel = this.normalMinPlayerLevel;
+      this._nBreed = this._oSpellText.b;
+      this._nCategory = this._oSpellText.c;
    }
    function getSpellLevelText(nPropertyIndex, nLevel)
    {

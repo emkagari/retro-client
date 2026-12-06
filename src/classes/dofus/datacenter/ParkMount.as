@@ -1,8 +1,11 @@
 class dofus.datacenter.ParkMount extends dofus.datacenter.PlayableCharacter
 {
+   var _bOwnedByPlayerAccount;
    var _lang;
+   var api;
    var initialize;
    var modelID;
+   var _sOwnerName = "-1";
    function ParkMount(sID, clipClass, sGfxFile, cellNum, dir, gfxID, nModelID)
    {
       super();
@@ -25,5 +28,25 @@ class dofus.datacenter.ParkMount extends dofus.datacenter.PlayableCharacter
    function get modelName()
    {
       return this._lang.n;
+   }
+   function get ownerName()
+   {
+      if(this._sOwnerName == "-1" || this._sOwnerName == -1)
+      {
+         return this.api.lang.getText("UNKNOWN_OWNER");
+      }
+      return this._sOwnerName;
+   }
+   function set ownerName(sOwnerName)
+   {
+      this._sOwnerName = sOwnerName;
+   }
+   function get isMine()
+   {
+      return this._bOwnedByPlayerAccount;
+   }
+   function set isMine(bOwnedByPlayerAccount)
+   {
+      this._bOwnedByPlayerAccount = bOwnedByPlayerAccount;
    }
 }

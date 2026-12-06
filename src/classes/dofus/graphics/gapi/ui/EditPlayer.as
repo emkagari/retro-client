@@ -85,12 +85,14 @@ class dofus.graphics.gapi.ui.EditPlayer extends dofus.graphics.gapi.core.DofusAd
       if(this.api.datacenter.Player.mount != undefined)
       {
          this._btnShowMount.addEventListener("click",this);
+         this._btnShowMount.selected = this.api.datacenter.Player.isRiding;
       }
       else
       {
          this._btnShowMount._visible = false;
          this._lblShowMount._visible = false;
       }
+      this.api.datacenter.Player.addEventListener("isRidingChanged",this);
       this._btnClose.addEventListener("click",this);
       this._itCharacterName.addEventListener("change",this);
       this._csColors.addEventListener("change",this);
@@ -336,6 +338,14 @@ class dofus.graphics.gapi.ui.EditPlayer extends dofus.graphics.gapi.core.DofusAd
       {
          this.validateNameEdit();
          this.unloadThis();
+      }
+   }
+   function isRidingChanged(oEvent_)
+   {
+      if(this._btnShowMount.selected != oEvent_.value)
+      {
+         this._btnShowMount.selected = oEvent_.value;
+         this.showMyself();
       }
    }
    function over(oEvent)

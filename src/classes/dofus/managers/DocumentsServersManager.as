@@ -2,6 +2,7 @@ class dofus.managers.DocumentsServersManager extends dofus.managers.ServersManag
 {
    var addToQueue;
    var api;
+   var loadData;
    static var _sSelf = null;
    function DocumentsServersManager()
    {

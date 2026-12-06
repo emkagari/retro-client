@@ -413,7 +413,7 @@ class dofus.graphics.gapi.ui.StatsJob extends dofus.graphics.gapi.core.DofusAdva
             }
             break;
          case this._ctrGuild:
-            this.api.ui.getUIComponent("Banner").onGuildAskOpen();
+            this.api.ui.getUIComponent("Banner").bannerButtons.onGuildAskOpen();
             break;
          case this._btn10:
          case this._btn11:

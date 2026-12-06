@@ -85,7 +85,7 @@ class dofus.graphics.battlefield.TextWithTitleOverHead extends dofus.graphics.ba
       }
       if(_loc8_)
       {
-         this.drawGfx(sFile,nFrame);
+         this.drawGfx(sFile,nFrame,_loc9_);
       }
    }
    function getStarsColor()

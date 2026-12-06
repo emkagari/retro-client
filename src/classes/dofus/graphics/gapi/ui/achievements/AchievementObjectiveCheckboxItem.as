@@ -47,7 +47,7 @@ class dofus.graphics.gapi.ui.achievements.AchievementObjectiveCheckboxItem exten
    }
    function href(oEvent_)
    {
-      this.api.ui.getUIComponent("Chat").href(oEvent_);
+      this.api.ui.getUIComponent("Banner").chat.href(oEvent_);
    }
    function updateFinishedState(oEvent_)
    {

@@ -1,10 +1,10 @@
 on(construct){
-   backgroundDown = "ButtonTabDown";
-   backgroundUp = "ButtonTabUp";
+   backgroundDown = "ButtonTransparentUp";
+   backgroundUp = "ButtonTransparentUp";
    enabled = true;
    icon = "";
-   label = "Stats";
-   selected = true;
-   styleName = "BrownTabButton";
-   toggle = true;
+   label = "";
+   selected = false;
+   styleName = "FilterButton";
+   toggle = false;
 }

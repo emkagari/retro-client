@@ -181,24 +181,48 @@ class ank.gapi.controls.List extends ank.gapi.core.UIBasicComponent
       {
          _loc4_ = 0;
       }
-      var _loc5_;
-      var _loc6_;
       if(this._nScrollPosition != nPosition || bForced)
       {
          this._nScrollPosition = nPosition;
          this.setScrollBarProperties(bForced == true);
          this.layoutContent();
-         _loc5_ = this.getRolledOverRows();
-         if(_loc5_.length == 1)
-         {
-            _loc6_ = _loc5_[0];
-            this.dispatchEvent({type:"itemRollOver",row:_loc6_,item:_loc6_.item,targets:this.getSelectedItems()});
-         }
       }
    }
-   function sortOn(sPropName, nOption)
+   function sortOn(oPropName, oOption)
    {
-      this._eaDataProvider.sortOn(sPropName,nOption);
+      var _loc4_ = this._eaDataProvider.length;
+      if(_loc4_ == 0 || typeof this._eaDataProvider[0] != "object")
+      {
+         this._eaDataProvider.sortOn(oPropName,oOption);
+         this.modelChanged();
+         return undefined;
+      }
+      var _loc5_ = !(oPropName instanceof Array) ? [oPropName] : oPropName.concat();
+      var _loc6_ = [];
+      var _loc7_ = 0;
+      while(_loc7_ < _loc5_.length)
+      {
+         _loc6_.push(!(oOption instanceof Array) ? (oOption != undefined ? Number(oOption) : 0) : oOption[_loc7_]);
+         _loc7_ = _loc7_ + 1;
+      }
+      var _loc9_ = 0;
+      var _loc8_;
+      while(_loc9_ < _loc4_)
+      {
+         _loc8_ = this._eaDataProvider[_loc9_];
+         _loc8_.__sortIndex = _loc9_;
+         _loc9_ = _loc9_ + 1;
+      }
+      _loc5_.push("__sortIndex");
+      _loc6_.push(Array.NUMERIC);
+      this._eaDataProvider.sortOn(_loc5_,_loc6_);
+      var _loc10_ = 0;
+      while(_loc10_ < _loc4_)
+      {
+         _loc8_ = this._eaDataProvider[_loc10_];
+         delete _loc8_.__sortIndex;
+         _loc10_ = _loc10_ + 1;
+      }
       this.modelChanged();
    }
    function init()
@@ -289,8 +313,8 @@ class ank.gapi.controls.List extends ank.gapi.core.UIBasicComponent
          _loc7_ = _loc6_ == undefined ? undefined : _loc6_.item;
          _loc8_ = _loc7_ != undefined ? (typeof _loc7_ != "string" ? _loc7_.label : _loc7_) : "";
          _loc9_ = !((_loc6_.selected || _loc5_ == this._nSelectedIndex) && _loc7_ != undefined) ? "normal" : "selected";
-         _loc4_.setValue(_loc8_,_loc7_,_loc9_);
          _loc4_.itemIndex = _loc5_;
+         _loc4_.setValue(_loc8_,_loc7_,_loc9_);
          _loc3_ = _loc3_ + 1;
       }
       this._bInvalidateLayout = false;

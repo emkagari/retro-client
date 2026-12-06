@@ -3,6 +3,7 @@ class dofus.graphics.battlefield.AbstractTextOverHead extends ank.gapi.core.UIBa
    var _height;
    var _mcGfx;
    var _mcTxtBackground;
+   var _nGfxHeight;
    var _width;
    var createEmptyMovieClip;
    var drawRoundRect;
@@ -15,6 +16,7 @@ class dofus.graphics.battlefield.AbstractTextOverHead extends ank.gapi.core.UIBa
    static var CORNER_RADIUS = 0;
    static var WIDTH_SPACER = 4;
    static var HEIGHT_SPACER = 4;
+   static var GFX_REFERENCE_HEIGHT = 51.5;
    function AbstractTextOverHead()
    {
       super();
@@ -29,17 +31,23 @@ class dofus.graphics.battlefield.AbstractTextOverHead extends ank.gapi.core.UIBa
    }
    function initialize()
    {
-      this.createEmptyMovieClip("_mcGfx",10);
-      this.createEmptyMovieClip("_mcTxtBackground",20);
+      this.createEmptyMovieClip("_mcGfx",5);
+      this.createEmptyMovieClip("_mcTxtBackground",10);
    }
    function drawBackground(nWidth, nHeight, nColor)
    {
       this.drawRoundRect(this._mcTxtBackground,(- nWidth) / 2,0,nWidth,nHeight,3,nColor,dofus.graphics.battlefield.AbstractTextOverHead.BACKGROUND_ALPHA);
    }
-   function drawGfx(sFile, nFrame)
+   function drawGfx(sFile_, nFrame, nHeight)
    {
+      this._nGfxHeight = nHeight;
       this._mcGfx.attachClassMovie(ank.utils.SWFLoader,"_mcSwfLoader",10);
-      this._mcGfx._mcSwfLoader.loadSWF(sFile,nFrame);
+      this._mcGfx._mcSwfLoader.addListener(this);
+      this._mcGfx._mcSwfLoader.loadSWF(sFile_,nFrame);
+   }
+   function onLoadInit(mc_)
+   {
+      mc_.bottom._y += this._nGfxHeight - dofus.graphics.battlefield.AbstractTextOverHead.GFX_REFERENCE_HEIGHT;
    }
    function addPvpGfxEffect(nPvpGain, nFrame)
    {

@@ -21,9 +21,9 @@ class dofus.aks.Mount extends dofus.aks.Handler
    {
       this.aks.send("Rr",false);
    }
-   function data(nMountID, sTime)
+   function data(nCertificateUnicID, nCertificateLocation)
    {
-      this.aks.send("Rd" + nMountID + "|" + sTime,true);
+      this.aks.send("Rd" + nCertificateUnicID + "|" + nCertificateLocation,true);
    }
    function parkMountData(nSpriteID)
    {
@@ -81,7 +81,7 @@ class dofus.aks.Mount extends dofus.aks.Handler
    function onData(sExtraData)
    {
       var _loc3_ = this.createMount(sExtraData);
-      this.api.ui.loadUIComponent("MountViewer","MountViewer",{mount:_loc3_});
+      this.api.ui.loadUIComponent("MountViewer","MountViewer",{mount:_loc3_,currentTab:"Stats"});
    }
    function onMountPark(sExtraData)
    {
@@ -138,6 +138,27 @@ class dofus.aks.Mount extends dofus.aks.Handler
    {
       this.api.ui.unloadUIComponent("MountParkSale");
    }
+   function onMountStorageQuantities(sExtraData)
+   {
+      var _loc3_ = dofus.graphics.gapi.ui.MountStorage(this.api.ui.getUIComponent("MountStorage"));
+      if(_loc3_ == undefined)
+      {
+         return undefined;
+      }
+      var _loc4_ = sExtraData.split(";");
+      var _loc5_ = _loc4_[0].split(",");
+      var _loc6_ = Number(_loc5_[0]);
+      var _loc7_ = Number(_loc5_[1]);
+      var _loc8_ = _loc4_[1].split(",");
+      var _loc9_ = Number(_loc8_[0]);
+      var _loc10_ = Number(_loc8_[1]);
+      var _loc11_ = _loc4_[2].split(",");
+      var _loc12_ = Number(_loc11_[0]);
+      var _loc13_ = Number(_loc11_[1]);
+      var _loc14_ = Number(_loc11_[2]);
+      var _loc15_ = Number(_loc11_[3]);
+      _loc3_.setStorageCounts(_loc6_,_loc7_,_loc9_,_loc10_,_loc12_,_loc13_,_loc14_,_loc15_);
+   }
    function equipError(errorType)
    {
       var _loc3_;
@@ -157,6 +178,10 @@ class dofus.aks.Mount extends dofus.aks.Handler
    function unequipMount()
    {
       this.api.datacenter.Player.mount = undefined;
+   }
+   function sortMounts(eaMounts)
+   {
+      eaMounts.sortOn(["modelID","sex","_sName","level"],[Array.NUMERIC,Array.NUMERIC,Array.CASEINSENSITIVE,Array.NUMERIC]);
    }
    function createMount(sParams, newBorn)
    {
@@ -213,6 +238,8 @@ class dofus.aks.Mount extends dofus.aks.Handler
       var _loc17_ = _loc4_[20].split(",");
       _loc6_.reprod = Number(_loc17_[0]);
       _loc6_.reprodMax = Number(_loc17_[1]);
+      _loc6_.isMine = _loc4_[21] == "1";
+      _loc6_.ownerName = _loc4_[22];
       return _loc6_;
    }
 }

@@ -1,0 +1,18 @@
+{
+ "frames": [
+  {
+    "place": [
+      { "depth": 1, "export": "Rectangle", "x": 0, "y": 40, "scaleX": 3.14001, "scaleY": 0.2, "color": { "mult": [0, 0, 0, 1], "add": [201, 191, 157, 0] } },
+      { "depth": 3, "export": "Rectangle", "x": 0, "y": 0, "scaleX": 3.14001, "scaleY": 0.2, "color": { "mult": [0, 0, 0, 1], "add": [201, 191, 157, 0] } },
+      { "depth": 5, "export": "Label", "x": 7, "y": 20, "scaleX": 1.10004, "scaleY": 1, "name": "_lblTired", "actions": true },
+      { "depth": 6, "export": "Label", "x": 7, "y": 60, "scaleX": 1.10092, "scaleY": 1, "name": "_ldrAgressivity", "actions": true },
+      { "depth": 7, "export": "Label", "x": 7, "y": 40, "scaleX": 1.10004, "scaleY": 1, "name": "_lblSerenity", "actions": true },
+      { "depth": 8, "export": "Label", "x": 217, "y": 20, "scaleX": 0.90001, "scaleY": 1, "name": "_lblWild", "actions": true },
+      { "depth": 9, "export": "Label", "x": 217, "y": 40, "scaleX": 0.90001, "scaleY": 1, "name": "_lblSex", "actions": true },
+      { "depth": 10, "export": "Label", "x": 217, "y": 60, "scaleX": 0.90001, "scaleY": 1, "name": "_ldrEnergy", "actions": true },
+      { "depth": 11, "export": "Label", "x": 187, "y": 0, "scaleX": 1.20023, "scaleY": 1, "name": "_lblNameValue", "actions": true },
+      { "depth": 12, "export": "Label", "x": 7, "y": 0, "scaleX": 1.09978, "scaleY": 1, "name": "_lblName", "actions": true }
+    ]
+  }
+ ]
+}

@@ -356,9 +356,9 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
                   if(_loc28_._name == "Banner")
                   {
                      _loc37_ = dofus.graphics.gapi.ui.Banner(this.api.ui.getUIComponent("Banner"));
-                     if(_loc37_.isButtonInMorePanel(oBloc.params[1]))
+                     if(_loc37_.bannerButtons.isButtonInMorePanel(oBloc.params[1]))
                      {
-                        _loc37_.showMoreButtons();
+                        _loc37_.bannerButtons.showMoreButtons();
                      }
                   }
                   this._oSequencer.addAction(158,false,this.api.ui,this.api.ui.unloadUIComponent,["Indicator"]);
@@ -371,11 +371,11 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
                   this._oSequencer.addAction(161,false,this.api.ui,this.api.ui.loadUIComponent,[oBloc.params[0],oBloc.params[0],oBloc.params[1],oBloc.params[2]]);
                   break;
                case "UI_OPEN_AUTOHIDE":
-                  this.api.ui.getUIComponent("Banner").hideMoreButtons();
+                  this.api.ui.getUIComponent("Banner").bannerButtons.hideMoreButtons();
                   this._oSequencer.addAction(162,false,this.api.ui,this.api.ui.loadUIAutoHideComponent,[oBloc.params[0],oBloc.params[0],oBloc.params[1],oBloc.params[2]]);
                   break;
                case "UI_CLOSE":
-                  this.api.ui.getUIComponent("Banner").hideMoreButtons();
+                  this.api.ui.getUIComponent("Banner").bannerButtons.hideMoreButtons();
                   this._oSequencer.addAction(163,false,this.api.ui,this.api.ui.unloadUIComponent,[oBloc.params[0]]);
                   break;
                case "UI_EXEC_FUNCTION":

@@ -776,9 +776,6 @@ class dofus.aks.DataProcessor extends dofus.aks.Handler
                case "W":
                   this.aks.Exchange.onCraftPublicMode(sData.substr(2));
                   break;
-               case "e":
-                  this.aks.Exchange.onMountStorage(sData.substr(2));
-                  break;
                case "f":
                   this.aks.Exchange.onMountPark(sData.substr(2));
                   break;
@@ -1334,6 +1331,9 @@ class dofus.aks.DataProcessor extends dofus.aks.Handler
                   break;
                case "r":
                   this.aks.Mount.onRidingState(sData.substr(2));
+                  break;
+               case "q":
+                  this.aks.Mount.onMountStorageQuantities(sData.substr(2));
                   break;
                default:
                   this.defaultProcessAction(sType,sAction,bError,sData);

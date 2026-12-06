@@ -32,6 +32,7 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
    var _sHighlight = "DefaultHighlight";
    var _bHighlightFront = true;
    var _bShowLabel = false;
+   var _bOver = false;
    var _bSelected = false;
    var _nMargin = 2;
    var _bHighlightOnFront = true;
@@ -65,6 +66,11 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
    }
    function set contentData(oContentData)
    {
+      var _loc3_ = this._bOver && (oContentData != this._sBorder && this._mcInteraction.hitTest(_root._xmouse,_root._ymouse));
+      if(_loc3_)
+      {
+         this.dispatchEvent({type:"out"});
+      }
       this._sBorder = oContentData;
       if(oContentData.forceReloadOnContainer != undefined)
       {
@@ -100,6 +106,10 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
       else
       {
          this.label = "";
+      }
+      if(_loc3_)
+      {
+         this.dispatchEvent({type:"over"});
       }
    }
    function get contentData()
@@ -394,6 +404,7 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
          this._mcInteraction.onRollOver = function()
          {
             this._parent._mcHighlight._visible = true;
+            this._parent._bOver = true;
             this._parent._sLastMouseAction = "RollOver";
             this._parent.dispatchEvent({type:"over"});
          };
@@ -403,6 +414,7 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
             {
                this._parent._mcHighlight._visible = false;
             }
+            this._parent._bOver = false;
             this._parent._sLastMouseAction = "RollOver";
             this._parent.dispatchEvent({type:"out"});
          };
@@ -411,6 +423,7 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
             this._mcInteraction.onDragOver = function()
             {
                this._parent._mcHighlight._visible = true;
+               this._parent._bOver = true;
                this._parent._sLastMouseAction = "DragOver";
                this._parent.dispatchEvent({type:"over"});
             };
@@ -424,6 +437,7 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
                {
                   this._parent.dispatchEvent({type:"drag"});
                }
+               this._parent._bOver = false;
                this._parent._sLastMouseAction = "DragOut";
                this._parent.dispatchEvent({type:"out"});
             };
@@ -431,6 +445,7 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
       }
       else
       {
+         this._bOver = false;
          delete this._mcInteraction.onRelease;
          delete this._mcInteraction.onPress;
          delete this._mcInteraction.onRollOver;

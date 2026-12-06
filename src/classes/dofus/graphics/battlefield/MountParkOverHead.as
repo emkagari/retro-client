@@ -41,8 +41,12 @@ class dofus.graphics.battlefield.MountParkOverHead extends dofus.graphics.battle
       this._txtInfo.embedFonts = true;
       this._txtInfo.autoSize = "center";
       this._txtInfo.html = true;
-      this._txtInfo.htmlText = !_loc6_.isPublic ? dofus.graphics.battlefield.MountParkOverHead.api.lang.getText("MOUNTPARK_INFOS",[_loc6_.size,_loc6_.maxItems]) : "5 " + dofus.graphics.battlefield.MountParkOverHead.api.lang.getText("MOUNTS");
+      this._txtInfo.htmlText = dofus.graphics.battlefield.MountParkOverHead.api.lang.getText("MOUNTPARK_INFOS",[_loc6_.size,_loc6_.maxItems]);
       this._txtInfo.selectable = false;
+      if(_loc6_.isPublic)
+      {
+         this._txtInfo._y = 13 + dofus.graphics.battlefield.AbstractTextOverHead.HEIGHT_SPACER;
+      }
       this._txtOwnerName.setNewTextFormat(dofus.graphics.battlefield.AbstractTextOverHead.TEXT_SMALL_FORMAT);
       this._txtOwnerName.setTextFormat();
       this._txtOwnerName.embedFonts = true;
@@ -87,14 +91,15 @@ class dofus.graphics.battlefield.MountParkOverHead extends dofus.graphics.battle
          _loc15_ += dofus.graphics.battlefield.MountParkOverHead.EMBLEM_SIZE + dofus.graphics.battlefield.AbstractTextOverHead.WIDTH_SPACER;
       }
       this._txtInfo._x = this._txtName._x = this._txtOwnerName._x = (- _loc15_) / 2 + 30 + dofus.graphics.battlefield.AbstractTextOverHead.WIDTH_SPACER * 2;
-      var _loc17_;
+      var _loc17_ = Math.ceil(_loc14_ / 2) - 15;
+      var _loc18_;
       if(_loc5_ && (_loc6_.guildName != undefined && (_loc6_.guildName != "" && !_loc6_.isPublic)))
       {
-         _loc8_.attachMovie("Emblem","_eEmblem",100,{_y:dofus.graphics.battlefield.AbstractTextOverHead.HEIGHT_SPACER,_height:30,_width:30,data:_loc6_.guildEmblem,shadow:true});
+         _loc8_.attachMovie("Emblem","_eEmblem",100,{_y:_loc17_,_height:30,_width:30,data:_loc6_.guildEmblem,shadow:true});
       }
       else
       {
-         _loc17_ = ank.gapi.controls.Loader(this.attachMovie("GAPILoader","_ldrIcon",100,{contentPath:sIconFile,_height:30,_width:30,_x:Math.ceil((- _loc15_) / 2) + dofus.graphics.battlefield.AbstractTextOverHead.WIDTH_SPACER,_y:dofus.graphics.battlefield.AbstractTextOverHead.HEIGHT_SPACER,scaleContent:true}));
+         _loc18_ = ank.gapi.controls.Loader(this.attachMovie("GAPILoader","_ldrIcon",100,{contentPath:sIconFile,_height:30,_width:30,_x:Math.ceil((- _loc15_) / 2) + dofus.graphics.battlefield.AbstractTextOverHead.WIDTH_SPACER,_y:_loc17_,scaleContent:true}));
       }
       _loc8_._x = Math.ceil((- _loc15_) / 2) + dofus.graphics.battlefield.AbstractTextOverHead.WIDTH_SPACER;
       this.drawBackground(_loc15_,_loc14_,dofus.graphics.battlefield.AbstractTextOverHead.BACKGROUND_COLOR);

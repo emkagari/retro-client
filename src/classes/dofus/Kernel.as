@@ -5,6 +5,7 @@ class dofus.Kernel extends dofus.utils.ApiElement
    var AudioManager;
    var CharactersManager;
    var ChatManager;
+   var ColorsManager;
    var Console;
    var DebugConsole;
    var DebugManager;
@@ -128,6 +129,10 @@ class dofus.Kernel extends dofus.utils.ApiElement
       if((this.JobsManager = dofus.managers.JobsManager.getInstance()) == null)
       {
          this.JobsManager = new dofus.managers.JobsManager(oAPI);
+      }
+      if((this.ColorsManager = dofus.managers.ColorsManager.getInstance()) == null)
+      {
+         this.ColorsManager = new dofus.managers.ColorsManager(oAPI);
       }
       dofus.managers.UIdManager.getInstance().update();
       this._sendScreenInfoTimer = _global.setInterval(this,"sendScreenInfo",1000);

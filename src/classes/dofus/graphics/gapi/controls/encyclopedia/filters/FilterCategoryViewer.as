@@ -54,10 +54,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterCategoryViewer ext
       this._cbList.listLeftMargin = 6;
       this._cbList.dataProvider = this._oData.list;
       this._cbList.selectedIndex = 0;
-      var _loc2_ = {x:0,y:0};
-      this._cbList.localToGlobal(_loc2_);
-      var _loc3_ = Math.floor((432 - _loc2_.y - this._cbList.height) / this._cbList.rowHeight);
-      this._cbList.rowCount = Math.max(1,Math.min(this._cbList.rowCount,_loc3_));
    }
    function addListeners()
    {

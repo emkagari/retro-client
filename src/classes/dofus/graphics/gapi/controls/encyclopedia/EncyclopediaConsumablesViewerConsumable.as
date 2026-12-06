@@ -141,7 +141,7 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaConsumablesViewerCon
             this.api.ui.showTooltip(this.api.lang.getText("ASSOCIATE_RECEIPTS"));
             return;
          case this._btnViewMonsters:
-            if(this._oItem.isDroppable)
+            if(this._oItem.droppable)
             {
                this.api.ui.showTooltip(this.api.lang.getText("DISPLAY_MONSTERS_WHO_DROP_ITEM"));
             }

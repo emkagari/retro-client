@@ -17,13 +17,16 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
    var _cbTypes;
    var _cgGrid;
    var _ctr1;
+   var _ctr8;
    var _ctr15;
    var _ctr16;
    var _ctrMount;
+   var _ctrPet;
    var _ctrShield;
    var _ctrWeapon;
    var _currentOverItem;
    var _eaDataProvider;
+   var _equipMountViewer;
    var _evolvItemViewer;
    var _icsCustomSet;
    var _iifFilter;
@@ -40,14 +43,18 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
    var _mcItvDescBg;
    var _mcItvIconBg;
    var _mcMountCross;
+   var _mcPetCross;
+   var _mcPetLink;
    var _mcTwoHandedCrossLeft;
    var _mcTwoHandedCrossRight;
    var _mcTwoHandedLink;
+   var _oMount;
    var _popupQuantity;
    var _srSearch;
    var _svCharacterViewer;
    var _tiSearch;
    var _winBg;
+   var _winEquippedMount;
    var _winEvolvingItems;
    var _winLivingItems;
    var _winPreview;
@@ -58,8 +65,8 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
    var getStyle;
    var unloadThis;
    static var CLASS_NAME = "Inventory";
-   static var CONTAINER_BY_TYPE = {type1:["_ctr0"],type2:["_ctr1"],type3:["_ctr2","_ctr4"],type4:["_ctr3"],type5:["_ctr5"],type6:["_ctrMount"],type8:["_ctr1"],type9:["_ctr8","_ctrMount"],type10:["_ctr6"],type11:["_ctr7"],type12:["_ctr8","_ctr16"],type13:["_ctr9","_ctr10","_ctr11","_ctr12","_ctr13","_ctr14"],type7:["_ctr15"],type23:["_ctr1"]};
-   static var SUPERTYPE_NOT_EQUIPABLE = [9,14,15,16,17,18,6,19,21,20,8,22];
+   static var CONTAINER_BY_TYPE = {type1:["_ctr0"],type2:["_ctr1"],type3:["_ctr2","_ctr4"],type4:["_ctr3"],type5:["_ctr5"],type8:["_ctr1"],type9:["_ctr8","_ctr16"],type10:["_ctr6"],type11:["_ctr7"],type12:["_ctr8"],type13:["_ctr9","_ctr10","_ctr11","_ctr12","_ctr13","_ctr14"],type7:["_ctr15"],type23:["_ctr1"],type27:["_ctr16"]};
+   static var SUPERTYPE_NOT_EQUIPABLE = [9,14,15,16,17,18,6,19,21,20,22,24,25];
    var _nSelectedTypeID = 0;
    var _sCurrentItemSearch = "";
    function Inventory()
@@ -101,6 +108,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
          this._isvItemSetViewer._y = this._mcBottomPlacer._y;
          this.showLivingItems(false);
          this.showEvolvingItems(false);
+         this.showEquippedMount(false);
       }
       else
       {
@@ -118,12 +126,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this._winLivingItems._visible = bShow;
       if(bShow)
       {
-         this._winPreview._visible = false;
-         this._svCharacterViewer._visible = false;
-         this._mcItemSetViewerPlacer._x = this._mcBottomPlacer._x;
-         this._mcItemSetViewerPlacer._y = this._mcBottomPlacer._y;
-         this._isvItemSetViewer._x = this._mcBottomPlacer._x;
-         this._isvItemSetViewer._y = this._mcBottomPlacer._y;
+         this.prepareSpaceForViewer([this._winEquippedMount,this._equipMountViewer]);
       }
    }
    function showEvolvingItems(bShow_)
@@ -132,18 +135,36 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this._winEvolvingItems._visible = bShow_;
       if(bShow_)
       {
-         this._winPreview._visible = false;
-         this._svCharacterViewer._visible = false;
-         this._mcItemSetViewerPlacer._x = this._mcBottomPlacer._x;
-         this._mcItemSetViewerPlacer._y = this._mcBottomPlacer._y;
-         this._isvItemSetViewer._x = this._mcBottomPlacer._x;
-         this._isvItemSetViewer._y = this._mcBottomPlacer._y;
+         this.prepareSpaceForViewer([this._winEquippedMount,this._equipMountViewer]);
       }
+   }
+   function showEquippedMount(bShow_)
+   {
+      this._winEquippedMount._visible = bShow_;
+      this._equipMountViewer._visible = bShow_;
+      if(bShow_)
+      {
+         this.prepareSpaceForViewer([this._livItemViewer,this._winLivingItems,this._evolvItemViewer,this._winEvolvingItems]);
+      }
+   }
+   function prepareSpaceForViewer(aOtherViewersToHide)
+   {
+      this._winPreview._visible = false;
+      this._svCharacterViewer._visible = false;
+      var _loc3_ = 0;
+      while(_loc3_ < aOtherViewersToHide.length)
+      {
+         aOtherViewersToHide[_loc3_]._visible = false;
+         _loc3_ = _loc3_ + 1;
+      }
+      this._mcItemSetViewerPlacer._x = this._mcBottomPlacer._x;
+      this._mcItemSetViewerPlacer._y = this._mcBottomPlacer._y;
+      this._isvItemSetViewer._x = this._mcBottomPlacer._x;
+      this._isvItemSetViewer._y = this._mcBottomPlacer._y;
    }
    function showItemInfos(oItem)
    {
       var _loc3_;
-      var _loc4_;
       if(oItem == undefined)
       {
          this.hideItemViewer(true);
@@ -152,17 +173,12 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       else
       {
          this.hideItemViewer(false);
-         _loc3_ = oItem.clone();
-         if(_loc3_.realGfx)
-         {
-            _loc3_.gfx = _loc3_.realGfx;
-         }
-         this._itvItemViewer.itemData = _loc3_;
+         this._itvItemViewer.itemData = oItem;
          if(oItem.isFromItemSet)
          {
-            _loc4_ = new dofus.datacenter.ItemSet(oItem.itemSetID,this.api.datacenter.Player.equippedItems);
+            _loc3_ = new dofus.datacenter.ItemSet(oItem.itemSetID,this.api.datacenter.Player.equippedItems);
             this.hideItemSetViewer(false);
-            this._isvItemSetViewer.itemSet = _loc4_;
+            this._isvItemSetViewer.itemSet = _loc3_;
          }
          else
          {
@@ -177,6 +193,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this.showCharacterPreview(this.api.kernel.OptionsManager.getOption("CharacterPreview"));
       this.showLivingItems(false);
       this.showEvolvingItems(false);
+      this.showEquippedMount(false);
    }
    function destroy()
    {
@@ -219,14 +236,13 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this._ctrShield = this._ctr15;
       this._ctrWeapon = this._ctr1;
       this._ctrMount = this._ctr16;
-      this._mcTwoHandedLink._visible = false;
-      this._mcTwoHandedLink.stop();
-      this._mcTwoHandedCrossLeft._visible = false;
-      this._mcTwoHandedCrossRight._visible = false;
+      this._ctrPet = this._ctr8;
+      this._mcMountCross._visible = this._mcPetCross._visible = this._mcTwoHandedCrossRight._visible = this._mcTwoHandedCrossLeft._visible = this._mcTwoHandedLink._visible = this._mcPetLink._visible = false;
       ank.utils.MouseEvents.addListener(this);
       this.api.datacenter.Player.addEventListener("kamaChanged",this);
       this.api.datacenter.Player.addEventListener("mountChanged",this);
       this.api.datacenter.Player.addEventListener("nameChanged",this);
+      this.api.datacenter.Player.addEventListener("isRidingChanged",this);
       this.api.kernel.OptionsManager.addEventListener("optionChanged",this);
       this.addToQueue({object:this,method:this.kamaChanged,params:[{value:this.api.datacenter.Player.Kama}]});
       this.addToQueue({object:this,method:this.mountChanged});
@@ -306,6 +322,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this._itvItemViewer.addEventListener("unlockItem",this);
       this._itvItemViewer.addEventListener("lockItem",this);
       this._itvItemViewer.addEventListener("unlinkLivingItem",this);
+      this._itvItemViewer.addEventListener("unlinkMountHarness",this);
       this._tiSearch.addEventListener("change",this);
       this._cbTypes.addEventListener("itemSelected",this);
       var _loc2_;
@@ -327,6 +344,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
             _loc3_ = _loc3_ + 1;
          }
       }
+      this._ctrMount.addEventListener("onContentLoaded",this);
    }
    function initTexts()
    {
@@ -368,6 +386,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this._lblNoItem.text = this.api.lang.getText("SELECT_ITEM");
       this._winLivingItems.title = this.api.lang.getText("MANAGE_ITEM");
       this._winEvolvingItems.title = this.api.lang.getText("MANAGE_ITEM");
+      this._winEquippedMount.title = this.api.lang.getText("MANAGE_MOUNT");
       this._tiSearch.placeholder = ank.utils.PatternDecoder.combine(this.api.lang.getText("NAME_MINIMUM_CHARACTERS",[dofus.Constants.INV_SEARCH_MIN_CHARACTERS]),null,dofus.Constants.INV_SEARCH_MIN_CHARACTERS <= 1);
       this._tiSearch.restrict = dofus.Constants.INV_SEARCH_RESTRICT;
    }
@@ -465,6 +484,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       var _loc7_;
       var _loc8_;
       var _loc9_;
+      var _loc10_;
       if(_loc3_ != undefined)
       {
          for(var k in dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE)
@@ -477,34 +497,25 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
             }
          }
          _loc5_ = this.api.lang.getItemSuperTypeText(_loc3_);
-         if(_loc5_)
+         _loc6_ = dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE["type" + _loc3_];
+         _loc7_ = 0;
+         while(_loc7_ < _loc6_.length)
          {
-            for(var i in dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE["type" + _loc3_])
+            _loc8_ = this[_loc6_[_loc7_]];
+            if(!(_loc5_ && (_loc3_ == 9 && _loc8_.contentPath == "")))
             {
-               _loc6_ = this[dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE["type" + _loc3_][i]];
-               if(!(_loc3_ == 9 && _loc6_.contentPath == ""))
-               {
-                  _loc6_.enabled = true;
-                  _loc6_.selected = true;
-               }
+               _loc8_.enabled = true;
+               _loc8_.selected = true;
             }
-         }
-         else
-         {
-            for(var i in dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE["type" + _loc3_])
-            {
-               _loc7_ = this[dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE["type" + _loc3_][i]];
-               _loc7_.enabled = true;
-               _loc7_.selected = true;
-            }
+            _loc7_ = _loc7_ + 1;
          }
          if(oItem.needTwoHands)
          {
-            _loc8_ = dofus.datacenter.Item(this._ctr15.contentData);
-            if(_loc8_ != undefined && !_loc8_.isCeremonial)
+            _loc9_ = dofus.datacenter.Item(this._ctr15.contentData);
+            if(_loc9_ != undefined && !_loc9_.isCeremonial)
             {
                this._mcTwoHandedCrossLeft._visible = true;
-               this._ctrShield.content._alpha = 30;
+               this._ctrShield.holder._alpha = 30;
                this._mcTwoHandedLink.play();
                this._mcTwoHandedLink._visible = true;
             }
@@ -515,10 +526,18 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
             if(!oItem.isCeremonial)
             {
                this._mcTwoHandedCrossRight._visible = true;
-               this._ctrWeapon.content._alpha = 30;
+               this._ctrWeapon.holder._alpha = 30;
                this._mcTwoHandedLink.play();
                this._mcTwoHandedLink._visible = true;
             }
+         }
+         if(_loc3_ == 12)
+         {
+            this._mcPetLink.play();
+            this._mcPetLink._visible = true;
+            this._mcPetCross._visible = false;
+            this._mcMountCross._visible = true;
+            this._ctrMount.holder._alpha = 30;
          }
       }
       else
@@ -527,20 +546,16 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
          {
             for(var i in dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE[k])
             {
-               _loc9_ = this[dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE[k][i]];
-               _loc9_.enabled = true;
-               if(_loc9_.selected)
+               _loc10_ = this[dofus.graphics.gapi.ui.Inventory.CONTAINER_BY_TYPE[k][i]];
+               _loc10_.enabled = true;
+               if(_loc10_.selected)
                {
-                  _loc9_.selected = false;
+                  _loc10_.selected = false;
                }
             }
          }
-         if(this.api.datacenter.Player.weaponItem.needTwoHands)
-         {
-            this._mcTwoHandedLink.gotoAndStop(1);
-            this._mcTwoHandedLink._visible = true;
-            this._mcTwoHandedCrossLeft._visible = this._ctr15.contentData == undefined;
-         }
+         this.resetTwoHandClip();
+         this.resetPetClip();
       }
    }
    function updateData(bOnlyInventoryGrid, eaDataProvider)
@@ -578,7 +593,14 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
             if(!bOnlyInventoryGrid)
             {
                _loc11_ = this["_ctr" + _loc10_];
-               _loc11_.contentData = _loc9_;
+               if(_loc11_ == this._ctrMount && this._oMount != undefined)
+               {
+                  _loc11_.contentData = this._oMount;
+               }
+               else
+               {
+                  _loc11_.contentData = _loc9_;
+               }
                delete _loc5_[_loc11_._name];
             }
          }
@@ -601,22 +623,33 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this._cbTypes.dataProvider = _loc7_;
       this.setType(this._nSelectedTypeID);
       this._cgGrid.dataProvider = _loc6_;
+      var _loc13_;
       if(!bOnlyInventoryGrid)
       {
          for(var k in _loc5_)
          {
-            if(this[k] != this._ctrMount)
+            _loc13_ = this[k];
+            if(_loc13_ == this._ctrMount && this._oMount != undefined)
             {
-               this[k].contentData = undefined;
+               _loc13_.cornerIcon = "";
+            }
+            else
+            {
+               _loc13_.contentData = undefined;
             }
          }
+         this.addToQueue({object:this,method:this.resetTwoHandClip});
+         this.addToQueue({object:this,method:this.resetPetClip});
       }
-      this.resetTwoHandClip();
+      if(!bOnlyInventoryGrid)
+      {
+         this._equipMountViewer.updateData();
+      }
    }
    function resetTwoHandClip()
    {
-      this._ctrShield.content._alpha = 100;
-      this._ctrWeapon.content._alpha = 100;
+      this._ctrShield.holder._alpha = 100;
+      this._ctrWeapon.holder._alpha = 100;
       this._mcTwoHandedLink.gotoAndStop(1);
       if(this.api.datacenter.Player.weaponItem.needTwoHands)
       {
@@ -629,6 +662,31 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
          this._mcTwoHandedLink._visible = false;
          this._mcTwoHandedCrossLeft._visible = false;
          this._mcTwoHandedCrossRight._visible = false;
+      }
+   }
+   function resetPetClip()
+   {
+      this._ctrPet.holder._alpha = 100;
+      this._ctrMount.holder._alpha = 100;
+      this._mcPetLink.gotoAndStop(1);
+      if(this.api.datacenter.Player.isRiding)
+      {
+         this._mcPetLink._visible = true;
+         this._mcPetCross._visible = true;
+         this._mcMountCross._visible = false;
+      }
+      else if(this._ctrPet.contentData != undefined && this._oMount != undefined)
+      {
+         this._mcPetLink._visible = true;
+         this._mcPetCross._visible = false;
+         this._mcMountCross._visible = true;
+         this._ctrMount.holder._alpha = 30;
+      }
+      else
+      {
+         this._mcPetLink._visible = false;
+         this._mcPetCross._visible = false;
+         this._mcMountCross._visible = this._oMount == undefined;
       }
    }
    function setType(nTypeID)
@@ -728,23 +786,24 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       for(var i in this._eaDataProvider)
       {
          _loc5_ = this._eaDataProvider[i];
-         if(_loc4_)
+         if(_loc4_ && !_loc5_.isCaptureItem)
          {
             _loc6_ = _loc5_.getMonsterList();
-            if(!(!_loc6_ || _loc6_.length == 0))
+            if(!_loc6_ || _loc6_.length == 0)
             {
-               _loc7_ = _loc6_.split("|");
-               for(var k in _loc7_)
+               continue;
+            }
+            _loc7_ = _loc6_.split("|");
+            for(var k in _loc7_)
+            {
+               _loc8_ = Number(_loc7_[k]);
+               if(!_global.isNaN(_loc8_))
                {
-                  _loc8_ = Number(_loc7_[k]);
-                  if(!_global.isNaN(_loc8_))
+                  _loc9_ = new ank.utils.ExtendedString(this.api.lang.getMonstersText(_loc8_).n).removeAccents().toUpperCase();
+                  if(_loc9_.indexOf(sText_) != -1)
                   {
-                     _loc9_ = new ank.utils.ExtendedString(this.api.lang.getMonstersText(_loc8_).n).removeAccents().toUpperCase();
-                     if(_loc9_.indexOf(sText_) != -1)
-                     {
-                        _loc3_.push(_loc5_);
-                        break;
-                     }
+                     _loc3_.push(_loc5_);
+                     break;
                   }
                }
             }
@@ -877,6 +936,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       this.hideItemSetViewer(true);
       this.showLivingItems(false);
       this.showEvolvingItems(false);
+      this.showEquippedMount(false);
       this.showCharacterPreview(this.api.kernel.OptionsManager.getOption("CharacterPreview"));
    }
    function onMouseUp()
@@ -890,16 +950,25 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       {
          return undefined;
       }
-      if(oEvent.target.contentData == undefined)
+      var _loc3_ = oEvent.target.contentData;
+      if(oEvent.target == this._ctrMount)
+      {
+         if(!this._oMount.hasHarness)
+         {
+            return undefined;
+         }
+         _loc3_ = this._oMount.harnessItem;
+      }
+      if(_loc3_ == undefined)
       {
          return undefined;
       }
-      if(oEvent.target.contentData.isCursed)
+      if(_loc3_.isCursed)
       {
          return undefined;
       }
-      this.enabledFromSuperType(oEvent.target.contentData);
-      this.gapi.setCursor(oEvent.target.contentData);
+      this.enabledFromSuperType(_loc3_);
+      this.gapi.setCursor(_loc3_);
    }
    function dropItem(oEvent)
    {
@@ -927,6 +996,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
          if(_loc3_.position == -1)
          {
             this.resetTwoHandClip();
+            this.resetPetClip();
             return undefined;
          }
          _loc4_ = -1;
@@ -934,11 +1004,12 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       if(_loc3_.position == _loc4_)
       {
          this.resetTwoHandClip();
+         this.resetPetClip();
          return undefined;
       }
       this.gapi.removeCursor();
       var _loc5_;
-      if(_loc3_.Quantity > 1 && (_loc4_ == -1 || _loc4_ == 16))
+      if(_loc3_.Quantity > 1 && (_loc4_ == -1 || _loc4_ == 16 && _loc3_.superType == 9))
       {
          _loc5_ = this.gapi.loadUIComponent("PopupQuantity","PopupQuantity",{value:_loc3_.Quantity,max:_loc3_.Quantity,params:{type:"move",position:_loc4_,item:_loc3_}});
          _loc5_.addEventListener("validate",this);
@@ -951,24 +1022,42 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
    }
    function selectItem(oEvent)
    {
-      if(Key.isDown(dofus.Constants.CHAT_INSERT_ITEM_KEY) && oEvent.target.contentData != undefined)
+      var _loc3_ = oEvent.target.contentData;
+      var _loc4_ = false;
+      if(oEvent.target == this._ctrMount)
       {
-         this.api.kernel.GameManager.insertItemInChat(oEvent.target.contentData);
+         if(this._oMount != undefined)
+         {
+            this.showEquippedMount(true);
+            _loc4_ = true;
+            if(this._oMount.hasHarness)
+            {
+               _loc3_ = this._oMount.harnessItem;
+            }
+            else
+            {
+               _loc3_;
+            }
+         }
+      }
+      if(Key.isDown(dofus.Constants.CHAT_INSERT_ITEM_KEY) && _loc3_ != undefined)
+      {
+         this.api.kernel.GameManager.insertItemInChat(_loc3_);
       }
       else
       {
-         this.showItemInfos(oEvent.target.contentData);
-         this.showLivingItems(oEvent.target.contentData.isLiving);
-         this.showEvolvingItems(oEvent.target.contentData.isEvolving);
-         if(oEvent.target.contentData.isLiving)
+         this.showItemInfos(_loc3_);
+         this.showLivingItems(_loc3_.isLiving);
+         this.showEvolvingItems(_loc3_.isEvolving);
+         if(_loc3_.isLiving)
          {
-            this._livItemViewer.itemData = oEvent.target.contentData;
+            this._livItemViewer.itemData = _loc3_;
          }
-         if(oEvent.target.contentData.isEvolving)
+         if(_loc3_.isEvolving)
          {
-            this._evolvItemViewer.itemData = oEvent.target.contentData;
+            this._evolvItemViewer.itemData = _loc3_;
          }
-         if(!oEvent.target.contentData.skineable)
+         if(!_loc3_.skineable && !_loc4_)
          {
             this.showCharacterPreview(this.api.kernel.OptionsManager.getOption("CharacterPreview"));
          }
@@ -977,8 +1066,13 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
    function overItem(oEvent)
    {
       var _loc3_ = oEvent.target;
-      var _loc4_ = dofus.datacenter.Item(_loc3_.contentData);
-      _loc4_.showStatsTooltip(_loc4_.style);
+      var _loc4_ = _loc3_.contentData;
+      var _loc5_;
+      if(_loc3_ == this._ctrMount || _loc3_ == this._ctrPet && !this._ctrPet.contentData.isCeremonial)
+      {
+         _loc5_ = this.api.lang.getText("DRAG_HERE_FOOD_FOR_CREATURE");
+      }
+      _loc4_.showStatsTooltip(_loc4_.style,_loc5_);
       this._currentOverItem = _loc4_;
    }
    function outItem(oEvent)
@@ -993,6 +1087,14 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
          return undefined;
       }
       var _loc3_ = oEvent.target.contentData;
+      if(oEvent.target == this._ctrMount)
+      {
+         if(!this._oMount.hasHarness)
+         {
+            return undefined;
+         }
+         _loc3_ = this._oMount.harnessItem;
+      }
       if(_loc3_ == undefined)
       {
          return undefined;
@@ -1027,7 +1129,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
          return undefined;
       }
       var _loc2_ = this.gapi.getCursor();
-      if(_loc2_ != undefined && _loc2_.isShortcut)
+      if(_loc2_.name == undefined || _loc2_.isShortcut)
       {
          return undefined;
       }
@@ -1133,6 +1235,40 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
    {
       this.api.network.Items.dissociate(oEvent_.item.ID,oEvent_.item.position);
    }
+   function unlinkMountHarness(oEvent)
+   {
+      if(!this.api.datacenter.Player.checkCanMoveItem())
+      {
+         return undefined;
+      }
+      var _loc3_ = oEvent.item;
+      if(_loc3_ == undefined)
+      {
+         return undefined;
+      }
+      if(!_loc3_.isEquiped)
+      {
+         if(_loc3_.canUse && this.api.datacenter.Player.canUseObject)
+         {
+            if(Key.isDown(Key.CONTROL) || Key.isDown(Key.SHIFT))
+            {
+               this._popupQuantity = dofus.graphics.gapi.ui.Inventory.askBatchUseItem(this.api,_loc3_);
+            }
+            else
+            {
+               this.api.network.Items.use(_loc3_.ID);
+            }
+         }
+         else if(this.api.lang.getConfigText("DOUBLE_CLICK_TO_EQUIP"))
+         {
+            this.api.network.Items.equipItem(_loc3_);
+         }
+      }
+      else
+      {
+         this.api.network.Items.movement(_loc3_.ID,-1);
+      }
+   }
    function destroyItem(oEvent)
    {
       var _loc3_;
@@ -1184,7 +1320,7 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
             this.api.network.Items.reinitialize(oEvent.target.params.item.ID);
             return;
          case "AskYesNoConfirmLock":
-            this.confrimedLockItem(oEvent.params);
+            this.confirmedLockItem(oEvent.params);
       }
       this.api.network.Items.destroy(oEvent.target.params.item.ID,oEvent.target.params.quantity);
    }
@@ -1203,15 +1339,21 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       var _loc3_ = this.api.datacenter.Player.mount;
       if(_loc3_ != undefined)
       {
-         this._ctrMount.contentPath = "UI_InventoryMountIcon";
+         this._ctrMount.contentData = _loc3_;
          this._mcMountCross._visible = false;
       }
       else
       {
-         this._ctrMount.contentPath = "";
+         this._ctrMount.contentData = undefined;
          this._mcMountCross._visible = true;
       }
+      this._oMount = _loc3_;
+      this._equipMountViewer.mount = _loc3_;
       this.hideEpisodicContent();
+   }
+   function isRidingChanged(oEvent_)
+   {
+      this.resetPetClip();
    }
    function over(oEvent)
    {
@@ -1307,15 +1449,33 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
       }
       else
       {
-         this.confrimedLockItem(oEvent);
+         this.confirmedLockItem(oEvent);
       }
    }
-   function confrimedLockItem(oItem)
+   function confirmedLockItem(oItem)
    {
+      if(oItem.item.bLockRequestPending)
+      {
+         return undefined;
+      }
+      oItem.item.bLockRequestPending = true;
       this.api.network.Items.lock(oItem.item.ID,1,oItem.delay);
    }
    function unlockItem(oEvent)
    {
+      if(oEvent.item.bLockRequestPending)
+      {
+         return undefined;
+      }
+      oEvent.item.bLockRequestPending = true;
       this.api.network.Items.lock(oEvent.item.ID,0,oEvent.delay);
+   }
+   function onContentLoaded(oEvent_)
+   {
+      var ref = this;
+      oEvent_.content.applyRideColor = function(mc_, nStringCourseColor)
+      {
+         dofus.managers.ColorsManager.getInstance().applyColorFromObject(mc_,nStringCourseColor,ref._oMount);
+      };
    }
 }

@@ -236,6 +236,7 @@ class dofus.aks.Infos extends dofus.aks.Handler
                         break;
                      case 220:
                      case 221:
+                     case 238:
                         _loc27_ = new dofus.datacenter.Item(0,_loc11_[0]);
                         _loc11_[0] = _loc27_.name;
                         break;

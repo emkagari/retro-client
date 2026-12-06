@@ -35,7 +35,7 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaRessourceDetails ext
    function set itemID(nItemID)
    {
       var _loc3_ = this._sEffects == undefined ? String(this.api.lang.getItemStats(nItemID)) : this._sEffects;
-      var _loc4_ = new dofus.datacenter.Item(undefined,nItemID,1,undefined,_loc3_);
+      var _loc4_ = new dofus.datacenter.Item(undefined,nItemID,1,undefined,_loc3_,undefined,undefined,undefined,true);
       this._oItem = _loc4_;
       if(this._bInitialized)
       {

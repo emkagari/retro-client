@@ -1,6 +1,7 @@
 class ank.battlefield.SpriteHandler
 {
    var _bAllSpritesMasked;
+   var _bAllSpritesMousePassThrough;
    var _mcBattlefield;
    var _mcContainer;
    var _oSprites;
@@ -71,6 +72,10 @@ class ank.battlefield.SpriteHandler
       var _loc6_ = this._mcContainer.getInstanceAtDepth(_loc5_);
       oSprite.mc = this._mcContainer.attachClassMovie(oSprite.clipClass,"sprite" + sID,_loc5_,[this._mcBattlefield,this._oSprites,oSprite]);
       oSprite.isHidden = this._bAllSpritesMasked;
+      if(this._bAllSpritesMousePassThrough)
+      {
+         oSprite.mc.setMousePassThrough(true);
+      }
       if(oSprite.allowGhostMode && this._mcBattlefield.bGhostView)
       {
          oSprite.mc.setAlpha(ank.battlefield.Constants.GHOSTVIEW_SPRITE_ALPHA);
@@ -144,6 +149,10 @@ class ank.battlefield.SpriteHandler
          };
          _loc4_.mc.updateMap(_loc5_.cellNum,_loc4_.isVisible);
          _loc4_.mc.setNewCellNum(_loc5_.cellNum);
+         if(this._bAllSpritesMousePassThrough)
+         {
+            _loc4_.mc.setMousePassThrough(true);
+         }
       }
    }
    function removeEffectsByCasterID(sCasterID)
@@ -211,6 +220,10 @@ class ank.battlefield.SpriteHandler
             oSprite.uncarryingSprite = false;
             oSprite.carriedParent = undefined;
             oParent_.carriedChild = undefined;
+            if(this._bAllSpritesMousePassThrough)
+            {
+               oChild.mc.setMousePassThrough(true);
+            }
          }
          ,[oSprite,_loc7_]);
          if(!oSeq.containsAction(_loc6_,_loc6_.setPosition))
@@ -965,6 +978,29 @@ class ank.battlefield.SpriteHandler
       {
          _loc4_ = this._oSprites.getItemAt(k);
          _loc4_.mc.setGhostView(_loc4_.allowGhostMode && bool);
+      }
+      var _loc5_ = this._mcBattlefield.mapHandler.getCellsData();
+      var _loc6_ = 0;
+      var _loc7_;
+      while(_loc6_ < _loc5_.length)
+      {
+         _loc7_ = _loc5_[_loc6_];
+         if(_loc7_.mcObjectExternal != undefined && _loc7_.layerObjectExternalData.rideItemDurability != undefined)
+         {
+            _loc7_.mcObjectExternal.setGhostView(bool);
+         }
+         _loc6_ = _loc6_ + 1;
+      }
+   }
+   function setAllSpritesMousePassThrough(bool)
+   {
+      this._bAllSpritesMousePassThrough = bool;
+      var _loc3_ = this._oSprites.getItems();
+      var _loc4_;
+      for(var k in _loc3_)
+      {
+         _loc4_ = this._oSprites.getItemAt(k);
+         _loc4_.mc.setMousePassThrough(bool);
       }
    }
    function selectSprite(sID, bSelect)

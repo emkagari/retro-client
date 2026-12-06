@@ -15,6 +15,7 @@ class dofus.graphics.gapi.ui.MonsterAndLookSelector extends dofus.graphics.gapi.
    var _tiSearch;
    var _winBg;
    var addToQueue;
+   var api;
    var dispatchEvent;
    var firstChild;
    var gapi;

@@ -1,10 +1,10 @@
 on(construct){
-   backgroundDown = "ButtonToggleDown";
-   backgroundUp = "ButtonToggleUp";
+   backgroundDown = "ButtonCloseDown";
+   backgroundUp = "ButtonCloseUp";
    enabled = true;
-   icon = "FilterIcon0";
+   icon = "";
    label = "";
    selected = false;
-   styleName = "FilterButton";
-   toggle = true;
+   styleName = "OrangeButton";
+   toggle = false;
 }

@@ -89,9 +89,7 @@ class dofus.datacenter.Hint extends Object
    }
    function getSubareaFromDungeonHint()
    {
-      var _loc2_ = this._oData.n;
-      var _loc3_ = Number(_loc2_.split(",")[0]);
-      return new dofus.datacenter.Subarea(this.api.lang.getDungeonText(_loc3_).sba);
+      return new dofus.datacenter.Subarea(this.api.lang.getDungeonText(this._oData.n).sba);
    }
    function processName(sName_)
    {
@@ -99,22 +97,11 @@ class dofus.datacenter.Hint extends Object
       {
          return this._oData.n;
       }
-      var _loc3_ = sName_.split(",");
-      var _loc4_ = [];
-      var _loc5_ = 0;
-      var _loc6_;
-      while(_loc5_ < _loc3_.length)
+      var _loc3_ = this.api.lang.getDungeonText(Number(sName_));
+      if(_loc3_ == undefined)
       {
-         if(_loc3_[_loc5_].length)
-         {
-            _loc6_ = this.api.lang.getDungeonText(Number(_loc3_[_loc5_]));
-            if(_loc6_ != undefined)
-            {
-               _loc4_.push(_loc6_.n + " (" + this.api.lang.getText("LEVEL_SMALL") + " " + _loc6_.lvl + ")");
-            }
-         }
-         _loc5_ = _loc5_ + 1;
+         return "";
       }
-      return _loc4_.join(",\n");
+      return _loc3_.n + " (" + this.api.lang.getText("LEVEL_SMALL") + " " + _loc3_.lvl + ")";
    }
 }

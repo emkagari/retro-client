@@ -39,10 +39,6 @@ class ank.battlefield.MapHandler
    {
       return this._nLoadRequest;
    }
-   function get validCellsData()
-   {
-      return this._oDatacenter.Map.validCells;
-   }
    function get lineOfSightCellsData()
    {
       return this._oDatacenter.Map.lineOfSightCells;
@@ -318,6 +314,10 @@ class ank.battlefield.MapHandler
                _loc29_._x = _loc22_;
                _loc29_._y = _loc23_;
                _loc21_.mcObjectExternal = _loc29_;
+               if(this._mcBattlefield.bGhostView && _loc21_.layerObjectExternalData.rideItemDurability != undefined)
+               {
+                  _loc29_.setGhostView(true);
+               }
             }
             else
             {
@@ -484,7 +484,7 @@ class ank.battlefield.MapHandler
       var _loc7_;
       if(!bOrig)
       {
-         _loc6_ = ank.battlefield.datacenter.Cell(_loc4_.originalsCellsBackup.getItemAt(String(nCellNum)));
+         _loc6_ = ank.battlefield.datacenter.Cell(_loc4_.originalsCellsBackup.getItemAt(nCellNum));
          if(_loc6_ == undefined)
          {
             ank.utils.Logger.err("[MapHandler] (tacticModeRefreshCell) La case est déjà dans son état init");
@@ -525,10 +525,6 @@ class ank.battlefield.MapHandler
       if(nPermanentLevel == undefined || _global.isNaN(nPermanentLevel))
       {
          nPermanentLevel = 0;
-      }
-      else
-      {
-         nPermanentLevel = Number(nPermanentLevel);
       }
       var _loc6_ = _global.parseInt(sMaskHex,16);
       var _loc7_ = (_loc6_ & 0x010000) != 0;
@@ -640,10 +636,6 @@ class ank.battlefield.MapHandler
       {
          nPermanentLevel = Number.POSITIVE_INFINITY;
       }
-      else
-      {
-         nPermanentLevel = Number(nPermanentLevel);
-      }
       var _loc3_ = this._oDatacenter.Map;
       if(_loc3_.savedBackgroundNum != undefined)
       {
@@ -670,13 +662,9 @@ class ank.battlefield.MapHandler
       {
          nPermanentLevel = Number.POSITIVE_INFINITY;
       }
-      else
-      {
-         nPermanentLevel = Number(nPermanentLevel);
-      }
       var _loc5_ = this._oDatacenter.Map;
       var _loc6_ = _loc5_.data;
-      var _loc7_ = _loc5_.originalsCellsBackup.getItemAt(String(nCellNum));
+      var _loc7_ = _loc5_.originalsCellsBackup.getItemAt(nCellNum);
       if(_loc7_ == undefined)
       {
          ank.utils.Logger.err("[MapHandler] (initializeCell) La case est déjà dans son état init");
@@ -696,20 +684,20 @@ class ank.battlefield.MapHandler
             }
             if(_loc8_)
             {
-               _loc9_.turnTactic(this,_loc5_);
+               _loc9_.turnTactic(this);
             }
             _loc6_[nCellNum] = _loc9_;
             this.build(_loc5_,nCellNum);
             if(!_loc8_)
             {
-               _loc5_.originalsCellsBackup.removeItemAt(String(nCellNum));
+               _loc5_.originalsCellsBackup.removeItemAt(nCellNum);
             }
          }
          else
          {
             _loc6_[nCellNum] = _loc7_;
             this.build(_loc5_,nCellNum);
-            _loc5_.originalsCellsBackup.removeItemAt(String(nCellNum));
+            _loc5_.originalsCellsBackup.removeItemAt(nCellNum);
          }
       }
    }
@@ -1061,7 +1049,7 @@ class ank.battlefield.MapHandler
    {
       var _loc2_ = this._mcContainer.createEmptyMovieClip("mcCellIds",this._mcContainer.getNextHighestDepth());
       _loc2_.cacheAsBitmap = true;
-      var _loc3_ = this.validCellsData;
+      var _loc3_ = this.getCellsData();
       var _loc4_ = 0;
       var _loc5_;
       var _loc6_;
@@ -1070,30 +1058,33 @@ class ank.battlefield.MapHandler
       while(_loc4_ < _loc3_.length)
       {
          _loc5_ = _loc3_[_loc4_];
-         _loc6_ = _loc2_.createTextField("cell" + _loc5_.num,_loc2_.getNextHighestDepth(),_loc5_.x,_loc5_.y,0,0);
-         _loc6_.selectable = false;
-         _loc6_.mouseWheelEnabled = false;
-         _loc6_.autoSize = true;
-         _loc7_ = new TextFormat();
-         _loc7_.align = "center";
-         _loc7_.size = 8;
-         if(_loc5_.isTrigger)
+         if(_loc5_.isTargetable)
          {
-            _loc7_.color = 16773939;
+            _loc6_ = _loc2_.createTextField("cell" + _loc5_.num,_loc2_.getNextHighestDepth(),_loc5_.x,_loc5_.y,0,0);
+            _loc6_.selectable = false;
+            _loc6_.mouseWheelEnabled = false;
+            _loc6_.autoSize = true;
+            _loc7_ = new TextFormat();
+            _loc7_.align = "center";
+            _loc7_.size = 8;
+            if(_loc5_.isTrigger)
+            {
+               _loc7_.color = 16773939;
+            }
+            else
+            {
+               _loc7_.color = 16777215;
+            }
+            _loc7_.bold = true;
+            _loc6_.setNewTextFormat(_loc7_);
+            _loc6_._alpha = 70;
+            _loc6_.text = String(_loc5_.num);
+            _loc6_._x -= _loc6_._width / 2;
+            _loc6_._y -= _loc6_._height / 2;
+            _loc8_ = [];
+            _loc8_.push(new flash.filters.GlowFilter(0,40,2,2,4,1,false,false));
+            _loc6_.filters = _loc8_;
          }
-         else
-         {
-            _loc7_.color = 16777215;
-         }
-         _loc7_.bold = true;
-         _loc6_.setNewTextFormat(_loc7_);
-         _loc6_._alpha = 70;
-         _loc6_.text = String(_loc5_.num);
-         _loc6_._x -= _loc6_._width / 2;
-         _loc6_._y -= _loc6_._height / 2;
-         _loc8_ = [];
-         _loc8_.push(new flash.filters.GlowFilter(0,40,2,2,4,1,false,false));
-         _loc6_.filters = _loc8_;
          _loc4_ = _loc4_ + 1;
       }
       return _loc2_;

@@ -3,8 +3,8 @@ class dofus.graphics.gapi.ui.MountViewer extends dofus.graphics.gapi.core.DofusA
    var _btnClose;
    var _mvMountViewer;
    var _oMount;
+   var _sCurrentTab;
    var addToQueue;
-   var api;
    var gapi;
    var initialized;
    var unloadThis;
@@ -24,6 +24,10 @@ class dofus.graphics.gapi.ui.MountViewer extends dofus.graphics.gapi.core.DofusA
    function get mount()
    {
       return this._oMount;
+   }
+   function set currentTab(sTab)
+   {
+      this._sCurrentTab = sTab;
    }
    function init()
    {
@@ -50,6 +54,10 @@ class dofus.graphics.gapi.ui.MountViewer extends dofus.graphics.gapi.core.DofusA
    }
    function updateData()
    {
+      if(this._sCurrentTab != undefined)
+      {
+         this._mvMountViewer.currentTab = this._sCurrentTab;
+      }
       this._mvMountViewer.mount = this._oMount;
    }
    function initTexts()

@@ -121,7 +121,7 @@ class dofus.managers.AchievementsManager extends dofus.utils.ApiElement
                this.api.sounds.events.onChatGameEvent();
             }
          }
-         this.api.electron.makeNotification(this.api.lang.getText("ACHIEVEMENT_COMPLETED",[oAchievement.name]));
+         this.api.electron.makeNotification(this.api.lang.getText("ACHIEVEMENT_COMPLETED",[oAchievement.name]),"achievement.png");
       }
    }
    function getAchievementsWithRewardsAvailable()

@@ -72,7 +72,7 @@ class dofus.aks.Party extends dofus.aks.Handler
                this.refuseInvitation();
                return undefined;
             }
-            this.api.electron.makeNotification(this.api.lang.getText("A_INVITE_YOU_IN_PARTY",[_loc5_]));
+            this.api.electron.makeActionNotification(this.api.lang.getText("A_INVITE_YOU_IN_PARTY",[_loc5_]),{buttons:[{action:"yes",label:this.api.lang.getText("YES"),focus:true},{action:"no",label:this.api.lang.getText("NO")},{action:"ignore",label:this.api.lang.getText("POPUP_ADD_IGNORE",[_loc5_])}],dialog:"AskYesNoIgnoreParty",icon:"party.png"});
             this.api.kernel.showMessage(undefined,this.api.lang.getText("CHAT_A_INVITE_YOU_IN_PARTY",[this.api.kernel.ChatManager.getLinkName(undefined,_loc5_)]),"INFO_CHAT");
             this.api.kernel.showMessage(this.api.lang.getText("PARTY"),this.api.lang.getText("A_INVITE_YOU_IN_PARTY",[_loc5_]),"CAUTION_YESNOIGNORE",{name:"Party",player:_loc5_,listener:this,params:{player:_loc5_}});
             this.api.sounds.events.onGameInvitation();

@@ -3,6 +3,7 @@ class ank.battlefield.mc.Sprite extends MovieClip
    var _ACTION;
    var _aFilters;
    var _bHidden;
+   var _bMousePassThrough;
    var _mcBattlefield;
    var _mcCarried;
    var _mcChevauchor;
@@ -10,6 +11,7 @@ class ank.battlefield.mc.Sprite extends MovieClip
    var _mcCurrentJobAnim;
    var _mcFooterText;
    var _mcGfx;
+   var _mcMouseBlocker;
    var _mcXtraBack;
    var _mcXtraTop;
    var _mvlLoader;
@@ -113,6 +115,10 @@ class ank.battlefield.mc.Sprite extends MovieClip
          this._mcFooterText = undefined;
       }
       this._oData.isClear = true;
+      if(this._bMousePassThrough)
+      {
+         this.drawFootCellHitArea();
+      }
    }
    function select(bool)
    {
@@ -214,6 +220,10 @@ class ank.battlefield.mc.Sprite extends MovieClip
       var _loc5_ = _loc4_ - Math.floor(_loc4_);
       this._x = _loc3_.x;
       this._y = _loc3_.y - _loc5_ * ank.battlefield.Constants.LEVEL_HEIGHT;
+      if(this._bMousePassThrough)
+      {
+         this.drawFootCellHitArea();
+      }
    }
    function setDepth(nCellNum)
    {
@@ -253,6 +263,64 @@ class ank.battlefield.mc.Sprite extends MovieClip
          this._mcGfx._x = this._mcGfx._y = 0;
          this._mcGfx._visible = true;
       }
+   }
+   function setMousePassThrough(bEnable)
+   {
+      this._bMousePassThrough = bEnable;
+      if(bEnable)
+      {
+         if(this._oData.hasCarriedParent())
+         {
+            this.clearMouseHitArea();
+         }
+         else
+         {
+            this.drawFootCellHitArea();
+            this.hitArea = this._mcMouseBlocker;
+         }
+      }
+      else
+      {
+         this.hitArea = undefined;
+      }
+   }
+   function drawFootCellHitArea()
+   {
+      if(this._mcMouseBlocker == undefined)
+      {
+         this.createEmptyMovieClip("_mcMouseBlocker",9999);
+      }
+      var _loc2_ = this._mcMouseBlocker;
+      _loc2_.clear();
+      _loc2_._visible = false;
+      if(this._oData.isClear)
+      {
+         return undefined;
+      }
+      _loc2_._xscale = this._xscale >= 0 ? 100 : -100;
+      var _loc3_ = this._mcBattlefield.mapHandler.getCellData(this._oData.cellNum);
+      var _loc4_ = _loc3_.groundSlope != undefined ? _loc3_.groundSlope : 1;
+      var _loc5_ = ank.battlefield.Constants.CELL_COORD[_loc4_];
+      var _loc6_ = this._mcBattlefield.mapHandler.getCellHeight(this._oData.cellNum);
+      var _loc7_ = _loc6_ - Math.floor(_loc6_);
+      var _loc8_ = _loc7_ * ank.battlefield.Constants.LEVEL_HEIGHT;
+      _loc2_.beginFill(0,100);
+      _loc2_.moveTo(_loc5_[0][0],_loc5_[0][1] + _loc8_);
+      _loc2_.lineTo(_loc5_[1][0],_loc5_[1][1] + _loc8_);
+      _loc2_.lineTo(_loc5_[2][0],_loc5_[2][1] + _loc8_);
+      _loc2_.lineTo(_loc5_[3][0],_loc5_[3][1] + _loc8_);
+      _loc2_.lineTo(_loc5_[0][0],_loc5_[0][1] + _loc8_);
+      _loc2_.endFill();
+   }
+   function clearMouseHitArea()
+   {
+      if(this._mcMouseBlocker == undefined)
+      {
+         this.createEmptyMovieClip("_mcMouseBlocker",9999);
+      }
+      this._mcMouseBlocker.clear();
+      this._mcMouseBlocker._visible = false;
+      this.hitArea = this._mcMouseBlocker;
    }
    function setGhostView(bool)
    {
@@ -418,6 +486,10 @@ class ank.battlefield.mc.Sprite extends MovieClip
       {
          this.setDepth(cellNum);
       }
+      if(this._bMousePassThrough)
+      {
+         this.drawFootCellHitArea();
+      }
       seq.onActionEnd();
    }
    function saveLastAnimation(sAnim)
@@ -469,11 +541,11 @@ class ank.battlefield.mc.Sprite extends MovieClip
    }
    function setAnim(anim, bLoop, bForced)
    {
-      var _loc4_;
+      var _loc5_;
       if(this.api.datacenter.Game.isRunning)
       {
-         _loc4_ = this._oData.sequencer.getCurrentAction();
-         if(_loc4_ != undefined && (_loc4_.object == this && (_loc4_.fn == this.setAnim && (_loc4_.waitEnd && (!_loc4_.forceTimeout && _loc4_.functionApplied)))))
+         _loc5_ = this._oData.sequencer.getCurrentAction();
+         if(_loc5_ != undefined && (_loc5_.object == this && (_loc5_.fn == this.setAnim && (_loc5_.waitEnd && (!_loc5_.forceTimeout && _loc5_.functionApplied)))))
          {
             return undefined;
          }
@@ -482,8 +554,8 @@ class ank.battlefield.mc.Sprite extends MovieClip
       {
          anim = this._oData.defaultAnimation;
       }
-      anim = anim.toLowerCase();
-      if(anim == "appear")
+      var sAnimLower = anim.toLowerCase();
+      if(sAnimLower == "appear")
       {
          dofus.datacenter.Creature(this._oData)._bHasAlreadyAppeared = true;
       }
@@ -495,78 +567,78 @@ class ank.battlefield.mc.Sprite extends MovieClip
       {
          bForced = false;
       }
-      var _loc5_ = this._oData.noFlip;
+      var _loc6_ = this._oData.noFlip;
       this._oData.bAnimLoop = bLoop;
-      if(this.api.datacenter.Game.isFight && (anim.indexOf("anim") != -1 || anim == "carringthrow"))
+      if(this.api.datacenter.Game.isFight && (anim.indexOf("anim") != -1 || sAnimLower == "carringthrow"))
       {
          this._oData.isInSpellAnimation = true;
          this._oData.animTimer = getTimer();
       }
       var mc = this._mcGfx;
-      var _loc6_ = "";
+      var _loc7_ = "";
       if(this._oData.hasCarriedChild())
       {
-         _loc6_ += "_C";
+         _loc7_ += "_C";
       }
       var sFullAnim;
       var sDir;
       var nScale;
-      var _loc7_;
+      var _loc8_;
       switch(this._oData.direction)
       {
          case 0:
             sDir = "S";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticR";
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticR";
             nScale = 100;
             break;
          case 1:
             sDir = "R";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticR";
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticR";
             nScale = 100;
             break;
          case 2:
             sDir = "F";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticR";
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticR";
             nScale = 100;
             break;
          case 3:
             sDir = "R";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticR";
-            if(!_loc5_)
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticR";
+            if(!_loc6_)
             {
                nScale = -100;
             }
             break;
          case 4:
             sDir = "S";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticL";
-            if(!_loc5_)
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticL";
+            if(!_loc6_)
             {
                nScale = -100;
             }
             break;
          case 5:
             sDir = "L";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticL";
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticL";
             nScale = 100;
             break;
          case 6:
             sDir = "B";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticL";
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticL";
             nScale = 100;
             break;
          case 7:
             sDir = "L";
-            sFullAnim = anim + _loc6_ + sDir;
-            _loc7_ = "staticL";
-            if(!_loc5_)
+            sFullAnim = anim + _loc7_ + sDir;
+            _loc8_ = "staticL";
+            if(!_loc6_)
             {
                nScale = -100;
             }
@@ -575,7 +647,8 @@ class ank.battlefield.mc.Sprite extends MovieClip
       {
          nScale = this._nForcedXScale;
       }
-      var _loc8_ = this._oData.fullAnimation;
+      this._mcMouseBlocker._xscale = nScale >= 0 ? 100 : -100;
+      var _loc9_ = this._oData.fullAnimation;
       var sOldAnim = this._oData.animation;
       this._oData.animation = anim;
       this._oData.fullAnimation = sFullAnim;
@@ -590,15 +663,15 @@ class ank.battlefield.mc.Sprite extends MovieClip
             this.removeExtraClip(true);
          }
       }
-      var _loc9_;
-      if(bForced || sFullAnim != _loc8_)
+      var _loc10_;
+      if(bForced || sFullAnim != _loc9_)
       {
          var ref = this;
-         _loc9_ = mc.createEmptyMovieClip("mcAnimLoad",31);
-         _loc9_._visible = false;
+         _loc10_ = mc.createEmptyMovieClip("mcAnimLoad",31);
+         _loc10_._visible = false;
          if(!this._oData.isMounting)
          {
-            _loc9_.onEnterFrame = function()
+            _loc10_.onEnterFrame = function()
             {
                ref._xscale = nScale;
                var _loc2_ = mc.attachMovie(sFullAnim,"mcAnim",10,{lastAnimation:sOldAnim});
@@ -608,7 +681,7 @@ class ank.battlefield.mc.Sprite extends MovieClip
                }
                if(_loc2_ != undefined && ank.battlefield.Battlefield.useCacheAsBitmapOnStaticAnim)
                {
-                  _loc2_.cacheAsBitmap = anim == "static";
+                  _loc2_.cacheAsBitmap = sAnimLower == "static";
                }
                this.removeMovieClip();
                delete this.onEnterFrame;
@@ -616,8 +689,8 @@ class ank.battlefield.mc.Sprite extends MovieClip
          }
          else
          {
-            _loc9_._visible = false;
-            _loc9_.onEnterFrame = function()
+            _loc10_._visible = false;
+            _loc10_.onEnterFrame = function()
             {
                ref._xscale = nScale;
                var _loc2_ = ref._mcChevauchor.attachMovie(sFullAnim,"mcAnim",1,{lastAnimation:sOldAnim});
@@ -631,7 +704,7 @@ class ank.battlefield.mc.Sprite extends MovieClip
                }
                else if(ank.battlefield.Battlefield.useCacheAsBitmapOnStaticAnim)
                {
-                  _loc2_.cacheAsBitmap = anim == "static";
+                  _loc2_.cacheAsBitmap = sAnimLower == "static";
                }
                _loc2_ = mc.attachMovie(sFullAnim + "_Front","mcAnimFront",30,{lastAnimation:sOldAnim});
                if(_loc2_ == undefined)
@@ -644,7 +717,7 @@ class ank.battlefield.mc.Sprite extends MovieClip
                }
                else if(ank.battlefield.Battlefield.useCacheAsBitmapOnStaticAnim)
                {
-                  _loc2_.cacheAsBitmap = anim == "static";
+                  _loc2_.cacheAsBitmap = sAnimLower == "static";
                }
                _loc2_ = mc.attachMovie(sFullAnim + "_Back","mcAnimBack",10,{lastAnimation:sOldAnim});
                if(_loc2_ == undefined)
@@ -657,7 +730,7 @@ class ank.battlefield.mc.Sprite extends MovieClip
                }
                else if(ank.battlefield.Battlefield.useCacheAsBitmapOnStaticAnim)
                {
-                  _loc2_.cacheAsBitmap = anim == "static";
+                  _loc2_.cacheAsBitmap = sAnimLower == "static";
                }
                if(ref._oData.isMounting)
                {

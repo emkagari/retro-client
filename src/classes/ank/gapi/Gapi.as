@@ -18,6 +18,7 @@ class ank.gapi.Gapi extends ank.utils.QueueEmbedMovieClip
    var nPopupMenuCnt;
    var pmPopupMenu;
    static var MAX_DELAY_CURSOR_SPELLS = 250;
+   static var CURSOR_PURGE_DELAY = 250;
    static var CURSOR_MAX_SIZE = 40;
    static var CURSOR_CENTER = [-20,-20];
    static var DBLCLICK_DELAY = 250;
@@ -444,5 +445,14 @@ class ank.gapi.Gapi extends ank.utils.QueueEmbedMovieClip
          return undefined;
       }
       this.hideCursor(true);
+      ank.utils.Timer.setTimer(this,"cursorpurge",this,this.purgeHiddenCursorData,ank.gapi.Gapi.CURSOR_PURGE_DELAY,[this._nLastSetCursorTimer]);
+   }
+   function purgeHiddenCursorData(nSetCursorTimer)
+   {
+      if(nSetCursorTimer != this._nLastSetCursorTimer || !this.isCursorHidden())
+      {
+         return undefined;
+      }
+      this._oCursorData = null;
    }
 }

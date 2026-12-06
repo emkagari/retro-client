@@ -229,29 +229,37 @@ class dofus.graphics.gapi.ui.Achievements extends dofus.graphics.gapi.core.Dofus
       this._mcFooter._visible = !this._lblNoAchievementsFound._visible;
       this.refreshScrollbar(this._mcAchievements);
    }
+   function refreshSynthesisScrollbar()
+   {
+      if(this._mcSynthesis._visible)
+      {
+         this.refreshScrollbar(this._mcSynthesis);
+      }
+   }
    function refreshScrollbar(mc_)
    {
-      var _loc3_;
+      var _loc3_ = mc_ != this._mcSynthesis ? mc_._height : this._mcSynthesis.contentHeight;
       var _loc4_;
       var _loc5_;
       var _loc6_;
-      if(mc_._height > this._mcPlacer._height)
+      var _loc7_;
+      if(_loc3_ > this._mcPlacer._height)
       {
          this._sbScrollbar._visible = true;
-         _loc3_ = this._sbScrollbar.scrollPosition;
-         _loc4_ = 0;
-         _loc5_ = mc_._height - this._mcPlacer._height;
-         _loc6_ = _loc5_ * (this._mcPlacer._height / mc_._height);
-         this._sbScrollbar.setScrollProperties(_loc6_,_loc4_,_loc5_);
-         if(_loc3_ > _loc5_)
+         _loc4_ = this._sbScrollbar.scrollPosition;
+         _loc5_ = 0;
+         _loc6_ = _loc3_ - this._mcPlacer._height;
+         _loc7_ = _loc6_ * (this._mcPlacer._height / _loc3_);
+         this._sbScrollbar.setScrollProperties(_loc7_,_loc5_,_loc6_);
+         if(_loc4_ > _loc6_)
          {
-            _loc3_ = _loc5_;
+            _loc4_ = _loc6_;
          }
-         if(_loc3_ < _loc4_)
+         if(_loc4_ < _loc5_)
          {
-            _loc3_ = _loc4_;
+            _loc4_ = _loc5_;
          }
-         this._sbScrollbar.scrollPosition = _loc3_;
+         this._sbScrollbar.scrollPosition = _loc4_;
          this.scroll();
       }
       else
@@ -327,6 +335,10 @@ class dofus.graphics.gapi.ui.Achievements extends dofus.graphics.gapi.core.Dofus
       this._mcFooter._visible = !bShow_;
       if(bShow_)
       {
+         dofus.graphics.gapi.ui.Achievements.SCROLL_BY = 20;
+         this._mcSynthesis.setMask(this._mcPlacer);
+         this._sbScrollbar.scrollPosition = 0;
+         this.refreshScrollbar(this._mcSynthesis);
          this._lblNoAchievementsFound._visible = false;
       }
    }
@@ -724,7 +736,13 @@ class dofus.graphics.gapi.ui.Achievements extends dofus.graphics.gapi.core.Dofus
       {
          return undefined;
       }
-      if(this._sbScrollbar._visible && (String(mc_._target).indexOf(this._mcAchievements._name) != -1 || String(mc_._target).indexOf(this._sbScrollbar._name) != -1))
+      if(!this._sbScrollbar._visible)
+      {
+         return undefined;
+      }
+      var _loc4_ = _level0._xmouse;
+      var _loc5_ = _level0._ymouse;
+      if(this._mcPlacer.hitTest(_loc4_,_loc5_,false) || this._sbScrollbar.hitTest(_loc4_,_loc5_,false))
       {
          this._sbScrollbar.scrollPosition -= nDelta <= 0 ? - dofus.graphics.gapi.ui.Achievements.SCROLL_BY : dofus.graphics.gapi.ui.Achievements.SCROLL_BY;
       }

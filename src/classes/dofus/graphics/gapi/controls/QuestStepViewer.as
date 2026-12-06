@@ -11,6 +11,7 @@ class dofus.graphics.gapi.controls.QuestStepViewer extends dofus.graphics.gapi.c
    var _oStep;
    var _txtDescription;
    var addToQueue;
+   var api;
    var gapi;
    var initialized;
    static var CLASS_NAME = "QuestStepViewer";

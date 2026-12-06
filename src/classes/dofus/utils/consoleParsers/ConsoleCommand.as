@@ -51,6 +51,8 @@ class dofus.utils.consoleParsers.ConsoleCommand
       }
       oContext.api.ui.loadUIComponent("AskOk","AskOkContent",{title:"AskOKDebug",text:_loc4_});
    });
+   static var APPLYACCESSORY = new dofus.utils.consoleParsers.ConsoleCommand("APPLYACCESSORY","Affiche un équipement temporaire sur son personnage, visible uniquement par soi","/APPLYACCESSORY &lt;itemID&gt; [&lt;frame&gt;] : applique l\'objet sur le slot correspondant (arme, chapeau, cape, familier, bouclier) | /APPLYACCESSORY reset : retire les équipements temporaires",dofus.utils.consoleParsers.consoleCommands.ConsoleCommandAccessory.applyAccessory);
+   static var APPLYACCESSORYGFX = new dofus.utils.consoleParsers.ConsoleCommand("APPLYACCESSORYGFX","Affiche un équipement temporaire à partir d\'un type et d\'un gfxID, sans objet existant, visible uniquement par soi","/APPLYACCESSORYGFX &lt;chapeau|cape|familier|bouclier&gt; &lt;gfxID&gt; [&lt;frame&gt;] (retrait : /APPLYACCESSORY reset)",dofus.utils.consoleParsers.consoleCommands.ConsoleCommandAccessory.applyAccessoryGfx);
    static var C = new dofus.utils.consoleParsers.ConsoleCommand("C","Simule un échange de packet avec le serveur","/C &lt;\'&lt;\'|\'&gt;\'&gt; &lt;packet&gt;",function(oContext, aTmp)
    {
       dofus.utils.consoleParsers.consoleCommands.ConsoleCommandNetwork.simulatePacket(oContext,aTmp,false);
@@ -250,6 +252,22 @@ class dofus.utils.consoleParsers.ConsoleCommand
       }
       _loc4_ += "\n l   : " + oContext.api.config.language + " (" + oContext.api.lang.getLangVersion() + " & " + oContext.api.lang.getXtraVersion() + ")";
       oContext.showMessage(undefined,_loc4_,"DEBUG_LOG");
+   });
+   static var LAG = new dofus.utils.consoleParsers.ConsoleCommand("LAG","Simule un lag réseau : chaque paquet envoyé et reçu est retardé de &lt;ms&gt;","/LAG &lt;ms&gt; (ex : /LAG 300 = +600ms d\'aller-retour, /LAG 0 = désactivé",function(oContext, aTmp)
+   {
+      if(aTmp[0] == undefined || aTmp[0].length == 0)
+      {
+         oContext.showMessage(undefined,"FAKE LAG : " + oContext.api.network.fakeLag + "ms","DEBUG_LOG");
+         return undefined;
+      }
+      var _loc4_ = Number(aTmp[0]);
+      if(_global.isNaN(_loc4_) || _loc4_ < 0)
+      {
+         oContext.showMessage(undefined,"Erreur syntaxe : " + this.help,"DEBUG_LOG");
+         return undefined;
+      }
+      oContext.api.network.fakeLag = _loc4_;
+      oContext.showMessage(undefined,"FAKE LAG : " + _loc4_ + "ms","DEBUG_LOG");
    });
    static var LANGFILE = new dofus.utils.consoleParsers.ConsoleCommand("LANGFILE","Affiche la taille des langs","/LANGFILE &lt;databank_id&gt;",function(oContext, aTmp)
    {

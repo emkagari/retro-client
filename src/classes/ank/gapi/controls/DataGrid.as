@@ -9,6 +9,7 @@ class ank.gapi.controls.DataGrid extends ank.gapi.core.UIBasicComponent
    var _aColumnsWidths;
    var _lstList;
    var _mcTitle;
+   var _oSort;
    var attachMovie;
    var createEmptyMovieClip;
    var dispatchEvent;
@@ -98,11 +99,33 @@ class ank.gapi.controls.DataGrid extends ank.gapi.core.UIBasicComponent
    }
    function set dataProvider(eaDataProvider)
    {
+      var _loc3_;
+      if(this._oSort != undefined)
+      {
+         this._oSort = undefined;
+         _loc3_ = 0;
+         while(_loc3_ < this._aColumnsButtons.length)
+         {
+            if(this._aColumnsButtons[_loc3_] != undefined)
+            {
+               this._aColumnsButtons[_loc3_].selected = false;
+            }
+            _loc3_ = _loc3_ + 1;
+         }
+      }
       this._lstList.dataProvider = eaDataProvider;
    }
    function get dataProvider()
    {
       return this._lstList.dataProvider;
+   }
+   function set dataProviderKeepSort(eaDataProvider)
+   {
+      this._lstList.dataProvider = eaDataProvider;
+      if(this._oSort != undefined)
+      {
+         this._lstList.sortOn(this._oSort.prop,this._oSort.option);
+      }
    }
    function set selectedIndex(nIndex)
    {
@@ -136,10 +159,11 @@ class ank.gapi.controls.DataGrid extends ank.gapi.core.UIBasicComponent
    {
       this._lstList.setVPosition(nPosition);
    }
-   function sortOn(sPropName, nOption)
+   function sortOn(oPropName, oOption)
    {
       this._lstList.selectedIndex = -1;
-      this._lstList.sortOn(sPropName,nOption);
+      this._oSort = {prop:oPropName,option:oOption};
+      this._lstList.sortOn(oPropName,oOption);
    }
    function init()
    {

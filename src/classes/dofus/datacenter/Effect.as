@@ -123,6 +123,10 @@ class dofus.datacenter.Effect extends Object
       var _loc23_;
       var _loc24_;
       var _loc25_;
+      var _loc26_;
+      var _loc27_;
+      var _loc28_;
+      var _loc29_;
       switch(this._nType)
       {
          case 5:
@@ -362,29 +366,48 @@ class dofus.datacenter.Effect extends Object
             _loc21_ = this._nParam1 * Math.pow(32,6) + this._nParam2 * Math.pow(32,3) + this._nParam3;
             _loc4_[0] = new ank.utils.ExtendedString(_loc21_).addMiddleChar(this.api.lang.getConfigText("THOUSAND_SEPARATOR"),3);
             break;
+         case 2199:
+            _loc22_ = this.param3;
+            _loc4_[0] = this.api.lang.getMountCapacity(_loc22_).n;
+            break;
+         case 2200:
+            _loc23_ = this._sParam4 == undefined || this._sParam4.length == 0;
+            if(_loc23_)
+            {
+               _loc4_[3] = this.api.lang.getText("NO_NAME");
+            }
+            break;
+         case 2201:
+            _loc24_ = this.param1 == 1;
+            _loc4_[0] = !_loc24_ ? this.api.lang.getText("ANIMAL_MEN") : this.api.lang.getText("ANIMAL_WOMEN");
+            break;
+         case 2202:
+            _loc25_ = this.param3 == 1;
+            _loc4_[2] = !_loc25_ ? this.api.lang.getText("NO") : this.api.lang.getText("YES");
+            break;
          case 2196:
-            _loc22_ = this.param2 * 32768 + this.param3;
-            _loc23_ = _loc22_ * 60000;
-            _loc24_ = _loc23_ - new Date().getTime();
-            _loc25_ = Math.max(0,Math.floor(_loc24_ / 60000));
-            _loc4_[0] = _loc25_;
-            _loc5_ = _loc25_ > 1;
+            _loc26_ = this.param2 * 32768 + this.param3;
+            _loc27_ = _loc26_ * 60000;
+            _loc28_ = _loc27_ - new Date().getTime();
+            _loc29_ = Math.max(0,Math.floor(_loc28_ / 60000));
+            _loc4_[0] = _loc29_;
+            _loc5_ = _loc29_ > 1;
             break;
          case 300:
       }
-      var _loc26_;
-      var _loc27_;
+      var _loc30_;
+      var _loc31_;
       var _loc0_;
       if(this.api.lang.getEffectText(this._nType).j && this.api.kernel.OptionsManager.getOption("ViewDicesDammages"))
       {
-         _loc26_ = this._sParam4.toLowerCase().split("d");
-         _loc26_[1] = _loc26_[1].split("+");
-         if(!(_loc26_[0] == undefined || (_loc26_[1] == undefined || (_loc26_[1][0] == undefined || _loc26_[1][0] == undefined))))
+         _loc30_ = this._sParam4.toLowerCase().split("d");
+         _loc30_[1] = _loc30_[1].split("+");
+         if(!(_loc30_[0] == undefined || (_loc30_[1] == undefined || (_loc30_[1][0] == undefined || _loc30_[1][0] == undefined))))
          {
-            _loc27_ = "";
-            _loc27_ += !(_loc26_[0] != "0" && _loc26_[1][0] != "0") ? "" : _loc26_[0] + "d" + _loc26_[1][0];
-            _loc27_ += _loc26_[1][1] == "0" ? "" : (_loc27_ == "" ? "" : "+") + _loc26_[1][1];
-            _loc4_[0] = _loc27_;
+            _loc31_ = "";
+            _loc31_ += !(_loc30_[0] != "0" && _loc30_[1][0] != "0") ? "" : _loc30_[0] + "d" + _loc30_[1][0];
+            _loc31_ += _loc30_[1][1] == "0" ? "" : (_loc31_ == "" ? "" : "+") + _loc30_[1][1];
+            _loc4_[0] = _loc31_;
             var _temp_4 = _loc4_;
             var _temp_3 = 1;
             var _temp_2 = _loc4_;
@@ -394,36 +417,36 @@ class dofus.datacenter.Effect extends Object
             _temp_4[_temp_3] = _loc0_;
          }
       }
-      var _loc28_ = "";
+      var _loc32_ = "";
       if(this._nPropability > 0 && this._nPropability != undefined)
       {
-         _loc28_ += " - " + this.api.lang.getText("IN_CASE_PERCENT",[this._nPropability]) + ": ";
+         _loc32_ += " - " + this.api.lang.getText("IN_CASE_PERCENT",[this._nPropability]) + ": ";
       }
-      var _loc29_;
+      var _loc33_;
       if(this._nType == 666)
       {
-         _loc28_ += this.api.lang.getText("DO_NOTHING");
+         _loc32_ += this.api.lang.getText("DO_NOTHING");
       }
       else
       {
-         _loc29_ = ank.utils.PatternDecoder.getDescription(_loc3_,_loc4_);
-         _loc28_ += _loc29_;
+         _loc33_ = ank.utils.PatternDecoder.getDescription(_loc3_,_loc4_);
+         _loc32_ += _loc33_;
       }
       if(this._nModificator > 0 && this.api.kernel.SpellsBoostsManager.isBoostedHealingOrDamagingEffect(this._nType))
       {
-         _loc28_ += " " + this.api.lang.getText("BOOSTED_SPELLS_EFFECT_COMPLEMENT",[this._nModificator]);
+         _loc32_ += " " + this.api.lang.getText("BOOSTED_SPELLS_EFFECT_COMPLEMENT",[this._nModificator]);
       }
-      _loc28_ = ank.utils.PatternDecoder.combine(_loc28_,"n",!_loc5_);
+      _loc32_ = ank.utils.PatternDecoder.combine(_loc32_,"n",!_loc5_);
       if(!bShowRemainingTurns)
       {
-         return _loc28_;
+         return _loc32_;
       }
-      var _loc30_ = this.getTurnCountStr(false);
-      if(_loc30_.length == 0)
+      var _loc34_ = this.getTurnCountStr(false);
+      if(_loc34_.length == 0)
       {
-         return _loc28_;
+         return _loc32_;
       }
-      return _loc28_ + " (" + _loc30_ + ")";
+      return _loc32_ + " (" + _loc34_ + ")";
    }
    function get characteristic()
    {

@@ -62,6 +62,7 @@ class dofus.graphics.gapi.controls.LivingItemsViewer extends dofus.graphics.gapi
             break;
          }
       }
+      this._ctrItem.highlightRenderer = !dofus.Constants.TRIPLEFRAMERATE ? "UI_InventoryContainerHighlight" : "UI_InventoryContainerHighlight_TripleFramerate";
    }
    function updateData()
    {

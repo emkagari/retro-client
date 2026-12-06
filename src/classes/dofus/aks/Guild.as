@@ -332,10 +332,11 @@ class dofus.aks.Guild extends dofus.aks.Handler
             {
                _loc16_ = new dofus.datacenter.Mount(Number(_loc14_[_loc15_]));
                _loc16_.name = _loc14_[_loc15_ + 1] != "" ? _loc14_[_loc15_ + 1] : this.api.lang.getText("NO_NAME");
-               _loc16_.ownerName = _loc14_[_loc15_ + 2];
-               _loc16_.sex = Number(_loc14_[_loc15_ + 3]);
+               _loc16_.isMine = _loc14_[_loc15_ + 2] == "1";
+               _loc16_.ownerName = _loc14_[_loc15_ + 3];
+               _loc16_.sex = Number(_loc14_[_loc15_ + 4]);
                _loc13_.mounts.push(_loc16_);
-               _loc15_ += 4;
+               _loc15_ += 5;
             }
          }
          _loc13_.sortArea = _loc13_.areaName + _loc13_.subareaName;
@@ -664,7 +665,7 @@ class dofus.aks.Guild extends dofus.aks.Handler
          this.refuseInvitation(Number(_loc4_));
          return undefined;
       }
-      this.api.electron.makeNotification(this.api.lang.getText("A_INVIT_YOU_IN_GUILD",[_loc5_,_loc6_]));
+      this.api.electron.makeActionNotification(this.api.lang.getText("A_INVIT_YOU_IN_GUILD",[_loc5_,_loc6_]),{buttons:[{action:"yes",label:this.api.lang.getText("YES"),focus:true},{action:"no",label:this.api.lang.getText("NO")},{action:"ignore",label:this.api.lang.getText("POPUP_ADD_IGNORE",[_loc5_])}],dialog:"AskYesNoIgnoreGuild",icon:"guild.png"});
       this.api.kernel.showMessage(undefined,this.api.lang.getText("CHAT_A_INVIT_YOU_IN_GUILD",[this.api.kernel.ChatManager.getLinkName(_loc4_,_loc5_),_loc6_]),"INFO_CHAT");
       this.api.kernel.showMessage(this.api.lang.getText("GUILD"),this.api.lang.getText("A_INVIT_YOU_IN_GUILD",[_loc5_,_loc6_]),"CAUTION_YESNOIGNORE",{name:"Guild",player:_loc5_,listener:this,params:{spriteID:_loc4_,player:_loc5_}});
    }
@@ -816,7 +817,7 @@ class dofus.aks.Guild extends dofus.aks.Handler
       switch(_loc4_)
       {
          case "A":
-            this.api.electron.makeNotification(this.api.lang.getText("TAX_ATTACKED",[_loc5_,_loc9_]));
+            this.api.electron.makeActionNotification(this.api.lang.getText("TAX_ATTACKED",[_loc5_,_loc9_]),{buttons:[{action:"defendTax",label:this.api.lang.getText("GUILD_RIGHTS_DEFENDTAX"),focus:true}],listener:this,icon:"taxcollector.png"});
             this.api.kernel.showMessage(undefined,this.api.electron.getCautionIcon() + "<a href=\"asfunction:onHref,OpenGuildTaxCollectors\">" + this.api.lang.getText("TAX_ATTACKED",[_loc5_,_loc9_]) + "</a>","GUILD_CHAT");
             this.api.sounds.events.onTaxcollectorAttack();
             break;
@@ -956,6 +957,18 @@ class dofus.aks.Guild extends dofus.aks.Handler
          this.api.kernel.ChatManager.addToBlacklist(oEvent.params.player);
          this.api.kernel.showMessage(undefined,this.api.lang.getText("TEMPORARY_BLACKLISTED",[oEvent.params.player]),"INFO_CHAT");
          this.refuseInvitation(oEvent.params.spriteID);
+      }
+   }
+   function defendTax(oEvent_)
+   {
+      var _loc3_ = this.api.ui.getUIComponent("Guild");
+      if(_loc3_ == undefined)
+      {
+         this.api.ui.loadUIAutoHideComponent("Guild","Guild",{currentTab:"TaxCollectors"},{bStayIfPresent:true});
+      }
+      else
+      {
+         _loc3_.setCurrentTab("TaxCollectors");
       }
    }
 }

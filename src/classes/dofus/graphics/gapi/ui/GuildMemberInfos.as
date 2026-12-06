@@ -116,7 +116,7 @@ class dofus.graphics.gapi.ui.GuildMemberInfos extends dofus.graphics.gapi.core.D
       this._eaRights.push({name:"GUILD_RIGHTS_DEFEND_TAX_PRIORITY",hasRight:_loc3_.canPriorityDefendTaxCollector,canSetRight:_loc4_,rightValue:_loc3_.canPriorityDefendTaxCollectorValue});
       this._eaRights.push({name:"GUILD_RIGHTS_MOUNT_PARK_USE",hasRight:_loc3_.canUseMountPark,canSetRight:_loc4_,rightValue:_loc3_.canUseMountParkValue});
       this._eaRights.push({name:"GUILD_RIGHTS_MOUNT_PARK_ARRANGE",hasRight:_loc3_.canArrangeMountPark,canSetRight:_loc4_,rightValue:_loc3_.canArrangeMountParkValue});
-      this._eaRights.push({name:"GUILD_RIGHTS_MANAGE_OTHER_MOUNT",hasRight:_loc3_.canManageOtherMount,canSetRight:_loc4_,rightValue:_loc3_.canManageOtherMountValue});
+      this._eaRights.push({name:"GUILD_RIGHTS_GIVE_BACK_MEMBER_MOUNT",hasRight:_loc3_.canGiveBackMemberMount,canSetRight:_loc4_,rightValue:_loc3_.canGiveBackMemberMountValue});
       this._eaRights.push({name:"GUILD_RIGHTS_EDIT_GUILD_NOTES",hasRight:_loc3_.canEditGuildNotes,canSetRight:_loc4_,rightValue:_loc3_.canEditGuildNotesValue});
       this._eaRights.push({name:"GUILD_RIGHTS_EDIT_GUILD_INFOS",hasRight:_loc3_.canEditGuildInformations,canSetRight:_loc4_,rightValue:_loc3_.canEditGuildInformationsValue});
       this._dgRights.dataProvider = this._eaRights;

@@ -8,6 +8,7 @@ class dofus.graphics.gapi.ui.achievements.AchievementSynthesisItem extends dofus
    var _oAchievementCategory;
    var _pb;
    var addToQueue;
+   var api;
    function AchievementSynthesisItem()
    {
       super();
@@ -46,8 +47,8 @@ class dofus.graphics.gapi.ui.achievements.AchievementSynthesisItem extends dofus
    }
    function initData()
    {
-      this._pb.styleName = "AchievementProgressBarCategory" + this._oAchievementCategory.ID;
-      this._ldrIcon.contentPath = dofus.Constants.ACHIEVEMENTS_ARTWORK_PATH + this._oAchievementCategory.ID + ".swf";
+      this._pb.styleName = "AchievementProgressBarCategory" + this._oAchievementCategory.iconID;
+      this._ldrIcon.contentPath = dofus.Constants.ACHIEVEMENTS_ARTWORK_PATH + this._oAchievementCategory.iconID + ".swf";
       this._pb.value = this._oAchievementCategory.completionPercent;
       this._lblName.filters = [new flash.filters.GlowFilter(5327422,1,4,4,1,2)];
       this._mcMask.filters = [new flash.filters.DropShadowFilter(2,90,5327422,1,4,4,0.7,2,true,false,true)];

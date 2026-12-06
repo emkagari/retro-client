@@ -1,0 +1,11 @@
+{
+ "frames": [
+  {
+    "place": [
+      { "depth": 1, "export": "BackgroundHidder", "x": 0, "y": 0, "scaleX": 0.677, "scaleY": 0.57962, "actions": true },
+      { "depth": 2, "export": "Rectangle", "x": -1, "y": 0, "scaleX": 0.35854, "scaleY": 0.29504, "name": "_mcMask", "mask": 5 },
+      { "depth": 4, "shape": 21221, "x": 0, "y": 0 }
+    ]
+  }
+ ]
+}

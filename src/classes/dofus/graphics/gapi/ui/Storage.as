@@ -187,13 +187,18 @@ class dofus.graphics.gapi.ui.Storage extends dofus.graphics.gapi.core.DofusAdvan
          return undefined;
       }
       var _loc4_ = [];
-      var _loc5_ = 0;
-      var _loc6_;
-      while(_loc5_ < aItems.length)
+      var _loc5_ = !this.itemViewer._visible;
+      var _loc6_ = 0;
+      var _loc7_;
+      while(_loc6_ < aItems.length)
       {
-         _loc6_ = aItems[_loc5_];
-         _loc4_.push({Add:bAdd,ID:_loc6_.ID,Quantity:_loc6_.Quantity});
-         _loc5_ = _loc5_ + 1;
+         _loc7_ = aItems[_loc6_];
+         _loc4_.push({Add:bAdd,ID:_loc7_.ID,Quantity:_loc7_.Quantity});
+         if(!_loc5_)
+         {
+            this.hideItemViewerForDynamicEffects(_loc7_);
+         }
+         _loc6_ = _loc6_ + 1;
       }
       this.api.network.Exchange.movementItems(_loc4_);
    }
@@ -215,6 +220,16 @@ class dofus.graphics.gapi.ui.Storage extends dofus.graphics.gapi.core.DofusAdvan
          _loc6_ = _loc5_;
       }
       this.api.network.Exchange.movementItem(bAdd,oItem,_loc6_);
+      this.hideItemViewerForDynamicEffects(oItem);
+   }
+   function hideItemViewerForDynamicEffects(oItem_)
+   {
+      if(oItem_.dynamicIDEffect && oItem_.ID == this.itemViewer.itemData.ID)
+      {
+         this.hideItemViewer(true);
+         return true;
+      }
+      return false;
    }
    function modelChanged(oEvent)
    {
@@ -238,9 +253,8 @@ class dofus.graphics.gapi.ui.Storage extends dofus.graphics.gapi.core.DofusAdvan
             break;
          case "_ivInventoryViewer2":
             this.api.network.Exchange.movementItem(true,_loc3_,oEvent.quantity);
-         default:
-            return;
       }
+      this.hideItemViewerForDynamicEffects(_loc3_);
    }
    function dragKama(oEvent)
    {

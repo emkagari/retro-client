@@ -35,6 +35,7 @@ class dofus.graphics.gapi.ui.MakeReport extends dofus.graphics.gapi.core.DofusAd
    var _winBackground;
    var _winBackgroundSmall;
    var addToQueue;
+   var api;
    var unloadThis;
    static var CLASS_NAME = "MakeReport";
    static var FIRST_VIEW = 0;

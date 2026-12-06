@@ -206,23 +206,52 @@ class dofus.utils.DofusTranslator extends dofus.utils.ApiElement
    {
       return this.getValueFromSOXtra("DU")[nID];
    }
-   function getDungeonTextFromSubarea(nSubareaID)
+   function getDungeonTextsFromSubarea(nSubareaID)
    {
       if(nSubareaID == undefined)
       {
          return undefined;
       }
       var _loc3_ = this.getValueFromSOXtra("DU");
-      var _loc4_;
+      var _loc4_ = [];
+      var _loc5_;
       for(var nDungeonID in _loc3_)
       {
-         _loc4_ = _loc3_[nDungeonID];
-         if(Number(_loc4_.sba) == nSubareaID)
+         _loc5_ = _loc3_[nDungeonID];
+         if(Number(_loc5_.sba) == nSubareaID)
          {
-            return _loc4_;
+            _loc4_.unshift(_loc5_);
          }
       }
-      return undefined;
+      return _loc4_;
+   }
+   function getDungeonFirstAchievementFromMap(nSubareaID, nMapID_)
+   {
+      var _loc4_ = this.getDungeonTextsFromSubarea(nSubareaID);
+      if(_loc4_ == undefined || _loc4_.length == 0)
+      {
+         return undefined;
+      }
+      var _loc5_ = 0;
+      var _loc6_;
+      var _loc7_;
+      var _loc8_;
+      while(_loc5_ < _loc4_.length)
+      {
+         _loc6_ = _loc4_[_loc5_];
+         _loc7_ = _loc6_.bm;
+         _loc8_ = 0;
+         while(_loc8_ < _loc7_.length)
+         {
+            if(nMapID_ == _loc7_[_loc8_])
+            {
+               return _loc6_.a[0];
+            }
+            _loc8_ = _loc8_ + 1;
+         }
+         _loc5_ = _loc5_ + 1;
+      }
+      return _loc4_[0].a[0];
    }
    function getSpellText(nSpellID)
    {

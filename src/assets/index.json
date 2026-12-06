@@ -22,6 +22,7 @@
   "AlignmentViewerOrder",
   "AlignmentViewerTree",
   "AlignmentViewerTreeItem",
+  "BannerButtons",
   "BannerSpriteInfos",
   "BottomArrow",
   "BtnDeleteCharacterDown",
@@ -157,6 +158,7 @@
   "EncyclopediaRessourceDetails",
   "EncyclopediaRessourcesViewer",
   "EncyclopediaRessourcesViewerRessource",
+  "EquippedMountViewer",
   "EvolvingItemsViewer",
   "FightChallengeViewer",
   "FilterCategoryViewer",
@@ -197,8 +199,11 @@
   "MapNavigator",
   "MaskRect",
   "MiniMap",
+  "MoreButtonBackground",
   "MountParksViewerItem",
   "MountViewer",
+  "MountViewerGeneral",
+  "MountViewerStats",
   "MountWeight",
   "MouseShortcuts",
   "OptionsDisplayContent",
@@ -513,6 +518,7 @@
   "ArtworkRotation",
   "ArtworkRotationItem",
   "BackgroundHidder",
+  "BannerButtons",
   "BannerSpriteInfos",
   "BookPageIndex",
   "BookPageIndexChapterItem",
@@ -572,6 +578,7 @@
   "EncyclopediaRessourceDetails",
   "EncyclopediaRessourcesViewer",
   "EncyclopediaRessourcesViewerRessource",
+  "EquippedMountViewer",
   "EvolvingItemsViewer",
   "FightChallengeIcon",
   "FightChallengeViewer",
@@ -613,9 +620,14 @@
   "LivingItemsViewer",
   "MapNavigator",
   "MiniMap",
+  "MoreButtonBackground",
   "MountParksViewerItem",
   "MountStorageMountItem",
   "MountViewer",
+  "MountViewerCapacities",
+  "MountViewerEffects",
+  "MountViewerGeneral",
+  "MountViewerStats",
   "MountWeight",
   "MouseShortcuts",
   "OptionsDisplayContent",
@@ -885,6 +897,7 @@
   "AchievementSynthesisBigItem",
   "AchievementSynthesisItem",
   "AlignmentViewer",
+  "BannerButtons",
   "Button",
   "ButtonComboBoxDown",
   "ButtonComboBoxUp",
@@ -920,6 +933,7 @@
   "EncyclopediaRessourceDetails",
   "EncyclopediaRessourcesViewer",
   "EncyclopediaRessourcesViewerRessource",
+  "EquippedMountViewer",
   "EvolvingItemsViewer",
   "FightChallengeViewer",
   "FilterCategoryViewer",
@@ -946,6 +960,7 @@
   "MapNavigator",
   "MountParksViewerItem",
   "MountViewer",
+  "MountViewerStats",
   "MountWeight",
   "MouseShortcuts",
   "OptionsDisplayContent",
@@ -1129,6 +1144,7 @@
   "AchievementItemRewards",
   "AchievementObjectiveCheckboxItem",
   "AchievementRewardItem",
+  "BannerButtons",
   "Button",
   "ButtonComboBoxDown",
   "ButtonComboBoxUp",
@@ -1161,6 +1177,7 @@
   "EncyclopediaRessourceDetails",
   "EncyclopediaRessourcesViewer",
   "EncyclopediaRessourcesViewerRessource",
+  "EquippedMountViewer",
   "EvolvingItemsViewer",
   "FightChallengeViewer",
   "FilterCategoryViewer",
@@ -1361,6 +1378,7 @@
   "AchievementItemRewards",
   "AchievementObjectiveCheckboxItem",
   "AchievementRewardItem",
+  "BannerButtons",
   "Button",
   "ButtonComboBoxDown",
   "ButtonComboBoxUp",
@@ -1394,6 +1412,7 @@
   "EncyclopediaRessourceDetails",
   "EncyclopediaRessourcesViewer",
   "EncyclopediaRessourcesViewerRessource",
+  "EquippedMountViewer",
   "EvolvingItemsViewer",
   "FightChallengeViewer",
   "FilterCategoryViewer",
@@ -1716,8 +1735,12 @@
  "shapes/124": [
   "EncyclopediaBestiaryMonsterDetails",
   "ListInventoryViewerItemNoPrice",
+  "MountViewer",
   "SpriteLoader",
-  "UI_Login"
+  "UI_Login",
+  "UI_Mount",
+  "UI_MountStorage",
+  "UI_MountViewer"
  ],
  "shapes/127": [
   "FilterTagViewer"
@@ -1809,12 +1832,14 @@
   "AlignmentViewer",
   "CardFamily",
   "ConquestStatsViewer",
+  "EquippedMountViewer",
   "ItemViewer",
   "ItemViewerBigDescription",
   "ItemViewerBigLite",
   "ItemViewerLite",
   "LivingItemsViewer",
   "MountViewer",
+  "MountViewerStats",
   "MountWeight",
   "PlayerWeight",
   "ProgressBar",
@@ -1869,12 +1894,14 @@
   "AlignmentViewer",
   "CardFamily",
   "ConquestStatsViewer",
+  "EquippedMountViewer",
   "ItemViewer",
   "ItemViewerBigDescription",
   "ItemViewerBigLite",
   "ItemViewerLite",
   "LivingItemsViewer",
   "MountViewer",
+  "MountViewerStats",
   "MountWeight",
   "PlayerWeight",
   "ProgressBar",
@@ -1929,12 +1956,14 @@
   "AlignmentViewer",
   "CardFamily",
   "ConquestStatsViewer",
+  "EquippedMountViewer",
   "ItemViewer",
   "ItemViewerBigDescription",
   "ItemViewerBigLite",
   "ItemViewerLite",
   "LivingItemsViewer",
   "MountViewer",
+  "MountViewerStats",
   "MountWeight",
   "PlayerWeight",
   "ProgressBar",
@@ -1989,12 +2018,14 @@
   "AlignmentViewer",
   "CardFamily",
   "ConquestStatsViewer",
+  "EquippedMountViewer",
   "ItemViewer",
   "ItemViewerBigDescription",
   "ItemViewerBigLite",
   "ItemViewerLite",
   "LivingItemsViewer",
   "MountViewer",
+  "MountViewerStats",
   "MountWeight",
   "PlayerWeight",
   "ProgressBar",
@@ -2084,7 +2115,6 @@
   "UI_JobViewer",
   "UI_MakeMimibiote",
   "UI_MountParkSale",
-  "UI_MountStorage",
   "UI_NpcShop",
   "UI_PlayerShop",
   "UI_PlayerShopModifier",
@@ -2119,7 +2149,6 @@
   "UI_ItemSummoner",
   "UI_ItemViewer",
   "UI_JobViewer",
-  "UI_MountStorage",
   "UI_NpcShop",
   "UI_PlayerShop",
   "UI_PlayerShopModifier",
@@ -2259,12 +2288,10 @@
   "UI_WaypointsItem"
  ],
  "images/268": [
-  "EmeraldDofus",
   "Helper",
   "Helper_TripleFramerate",
   "UI_AskGameBegin",
-  "UI_AskGameBegin_TripleFramerate",
-  "UI_Login"
+  "UI_AskGameBegin_TripleFramerate"
  ],
  "shapes/269": [
   "Helper",
@@ -2963,9 +2990,6 @@
   "UI_Party",
   "UI_PartyItem"
  ],
- "shapes/798": [
-  "UI_MountStorage"
- ],
  "shapes/800": [
   "UI_MountStorage"
  ],
@@ -2976,9 +3000,6 @@
   "UI_MountStorage"
  ],
  "shapes/804": [
-  "UI_MountStorage"
- ],
- "shapes/808": [
   "UI_MountStorage"
  ],
  "shapes/811": [
@@ -3719,6 +3740,8 @@
   "UI_ChooseServer"
  ],
  "images/1261": [
+  "UI_AutomaticServer",
+  "UI_AutomaticServer_TripleFramerate",
   "UI_ChooseCharacter"
  ],
  "shapes/1262": [
@@ -3909,9 +3932,6 @@
  "shapes/1407": [
   "Chat",
   "TemporaryEventButton",
-  "UI_Banner"
- ],
- "shapes/1411": [
   "UI_Banner"
  ],
  "shapes/1413": [
@@ -4711,7 +4731,6 @@
   "UI_HideAchievementDown"
  ],
  "shapes/1994": [
-  "UI_FightOptionToggleSpritesDown",
   "UI_FightOptionToggleSpritesUp"
  ],
  "shapes/1995": [
@@ -5783,22 +5802,28 @@
   "Ghost"
  ],
  "shapes/2580": [
-  "GetMount"
+  "GetMount",
+  "UI_MountStorage"
  ],
  "shapes/2581": [
-  "GetMount"
+  "GetMount",
+  "UI_MountStorage"
  ],
  "shapes/2583": [
-  "GetMount"
+  "GetMount",
+  "UI_MountStorage"
  ],
  "shapes/2584": [
-  "GetMount"
+  "GetMount",
+  "UI_MountStorage"
  ],
  "shapes/2586": [
-  "GetMount"
+  "GetMount",
+  "UI_MountStorage"
  ],
  "shapes/2587": [
-  "GetMount"
+  "GetMount",
+  "UI_MountStorage"
  ],
  "shapes/2590": [
   "Get"
@@ -5862,9 +5887,6 @@
  ],
  "shapes/2635": [
   "Favorite"
- ],
- "shapes/2637": [
-  "FarmIcon"
  ],
  "shapes/2640": [
   "Eye2"
@@ -6111,5 +6133,25 @@
  "shapes/2988": [
   "ButtonArchMonsterDown",
   "ButtonArchMonsterUp"
+ ],
+ "shapes/21211": [
+  "Helper",
+  "Helper_TripleFramerate",
+  "UI_AskGameBegin",
+  "UI_AskGameBegin_TripleFramerate"
+ ],
+ "shapes/21215": [
+  "FarmIcon",
+  "UI_MountStorage"
+ ],
+ "shapes/21217": [
+  "BannerButtons",
+  "UI_Banner"
+ ],
+ "shapes/21220": [
+  "UI_FightOptionToggleSpritesDown"
+ ],
+ "shapes/21221": [
+  "MoreButtonBackground"
  ]
 }

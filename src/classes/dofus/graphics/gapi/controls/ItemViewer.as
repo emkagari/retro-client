@@ -536,13 +536,30 @@ class dofus.graphics.gapi.controls.ItemViewer extends dofus.graphics.gapi.core.D
             _loc3_.addItem(this.api.lang.getText("RESET_PET"),this,this.dispatchEvent,[{type:"reinitializeItem",item:oItem}]);
          }
       }
-      if(oItem.isMountCertificate)
+      var _loc4_;
+      var _loc5_;
+      if(oItem.type == dofus.datacenter.Item.TYPE_MOUNT && oItem.dynamicIDEffect)
       {
-         _loc3_.addItem(this.api.lang.getText("VIEW_MOUNT_DETAILS"),this.api.network.Mount,this.api.network.Mount.data,oItem.mountCertificateDetails);
+         _loc4_ = Number(oItem.dynamicIDEffect[1]);
+         _loc5_ = Number(oItem.dynamicIDEffect[2]);
+         _loc3_.addItem(this.api.lang.getText("VIEW_MOUNT_DETAILS"),this.api.network.Mount,this.api.network.Mount.data,[_loc4_,_loc5_]);
       }
       if(this.api.datacenter.Player.isAuthorized && dofus.Constants.DEBUG)
       {
          _loc3_.addItem("[Debug] Voir JSON",this.api.network.Basics,this.api.network.Basics.autorisedCommand,["view-json " + oItem.unicID]);
+      }
+      _loc3_.show(_root._xmouse,_root._ymouse);
+   }
+   function createMountPopupMenu(oMount)
+   {
+      var _loc3_ = this.api.ui.createPopupMenu();
+      var _loc4_ = oMount.harnessItem;
+      _loc3_.addStaticItem(oMount.modelName);
+      _loc3_.addItem(this.api.lang.getText("MOUNT_INVENTORY_ACCES"),this.api.network.Exchange,this.api.network.Exchange.request,[15]);
+      _loc3_.addItem(this.api.lang.getText("REMOVE_HARNESS"),this.api.network.Items,this.api.network.Items.movement,[_loc4_.ID,-1],oMount.hasHarness);
+      if(_loc4_.isSearchableInEncyclopedia)
+      {
+         _loc3_.addItem(this.api.lang.getText("VIEW_IN_ENCYCLOPEDIA"),dofus.graphics.gapi.ui.Encyclopedia,dofus.graphics.gapi.ui.Encyclopedia.openEncyclopediaForItem,[_loc4_]);
       }
       _loc3_.show(_root._xmouse,_root._ymouse);
    }

@@ -8,6 +8,7 @@ class dofus.graphics.gapi.ui.TitleAndOrnament extends dofus.graphics.gapi.core.D
    var _lblTitle;
    var _lstTitle;
    var _mcPreview;
+   var _nGfxHeight;
    var _nSelectedId;
    var _previewCenter;
    var _sCurrentEntityNameSearch;
@@ -31,6 +32,7 @@ class dofus.graphics.gapi.ui.TitleAndOrnament extends dofus.graphics.gapi.core.D
    static var HEIGHT_SPACER = 4;
    static var TEXT_HEIGHT = 16;
    static var EMBLEM_WIDTH = 30;
+   static var GFX_REFERENCE_HEIGHT = 51.5;
    static var CLASS_NAME = "TitleAndOrnament";
    function TitleAndOrnament()
    {
@@ -216,8 +218,10 @@ class dofus.graphics.gapi.ui.TitleAndOrnament extends dofus.graphics.gapi.core.D
       var _loc15_;
       if(_loc13_ != 0 && this._btnShowWings.selected)
       {
+         this._nGfxHeight = _loc11_;
          this._mcPreview.createEmptyMovieClip("_alignGFX",10);
          this._mcPreview._alignGFX.attachClassMovie(ank.utils.SWFLoader,"_mcSwfLoader",10);
+         this._mcPreview._alignGFX._mcSwfLoader.addListener(this);
          _loc14_ = dofus.Constants.DEMON_ANGEL_FILE;
          if(this.api.datacenter.Player.alignment.fallenAngelDemon)
          {
@@ -238,6 +242,10 @@ class dofus.graphics.gapi.ui.TitleAndOrnament extends dofus.graphics.gapi.core.D
          }
          this._mcPreview._alignGFX._mcSwfLoader.loadSWF(_loc14_,_loc15_);
       }
+   }
+   function onLoadInit(mc_)
+   {
+      mc_.bottom._y += this._nGfxHeight - dofus.graphics.gapi.ui.TitleAndOrnament.GFX_REFERENCE_HEIGHT;
    }
    function click(oEvent_)
    {

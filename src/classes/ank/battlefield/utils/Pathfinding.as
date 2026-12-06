@@ -97,6 +97,7 @@ class ank.battlefield.utils.Pathfinding
       var _loc41_;
       var _loc42_;
       var _loc43_;
+      var _loc44_;
       while(!_loc20_)
       {
          _loc26_ = null;
@@ -151,68 +152,73 @@ class ank.battlefield.utils.Pathfinding
             if(Math.abs(_loc17_[_loc32_].x - _loc17_[_loc28_.num].x) <= 53)
             {
                _loc33_ = _loc17_[_loc32_];
+               _loc34_ = _loc33_.movement;
+               if(_loc7_ && _loc34_ > 1)
+               {
+                  _loc34_ = 2;
+               }
                _loc30_ = !(_loc32_ == nCellEnd && _loc33_.movement == 1) ? false : true;
-               _loc34_ = _loc33_.groundLevel;
-               _loc35_ = _loc28_.l == undefined || Math.abs(_loc34_ - _loc28_.l) < 2;
-               if(!_loc35_ || (!_loc33_.active || _loc33_.movement == 1 && !_loc30_))
+               _loc35_ = _loc33_.groundLevel;
+               _loc36_ = _loc28_.l == undefined || Math.abs(_loc35_ - _loc28_.l) < 2;
+               if(!_loc36_ || (!_loc33_.active || _loc34_ == 1 && !_loc30_))
                {
                   continue;
                }
-               _loc36_ = true;
+               _loc37_ = true;
                if(!_loc10_)
                {
-                  _loc37_ = _loc33_.spriteOnID;
+                  _loc38_ = _loc33_.spriteOnID;
                   if(_loc7_)
                   {
-                     _loc36_ = _loc37_ == undefined ? true : false;
+                     _loc37_ = _loc38_ == undefined ? true : false;
                   }
                   else
                   {
-                     _loc38_ = api.gfx.spriteHandler.getSprite(_loc37_);
-                     _loc36_ = !(_loc38_ != undefined && (_loc38_ instanceof dofus.datacenter.Character && _loc32_ != nCellEnd)) ? true : false;
+                     _loc39_ = api.gfx.spriteHandler.getSprite(_loc38_);
+                     _loc37_ = !(_loc39_ != undefined && (_loc39_ instanceof dofus.datacenter.Character && _loc32_ != nCellEnd)) ? true : false;
                   }
-                  if(_loc36_ && (_loc32_ != nCellEnd && _loc24_[_loc32_] == true))
+                  if(_loc37_ && (_loc32_ != nCellEnd && _loc24_[_loc32_] == true))
                   {
-                     _loc36_ = false;
+                     _loc37_ = false;
                   }
                }
-               if(_loc36_ && (_loc32_ != nCellEnd && _loc22_[_loc32_] == true))
+               if(_loc37_ && (_loc32_ != nCellEnd && _loc22_[_loc32_] == true))
                {
-                  _loc36_ = false;
+                  _loc37_ = false;
                }
-               if(!_loc36_)
+               if(!_loc37_)
                {
                   continue;
                }
-               _loc39_ = "oCell" + _loc32_;
-               _loc40_ = _loc28_.v + _loc16_[_loc31_] + (!(_loc33_.movement == 0 || _loc33_.movement == 1) ? 0 : 1000 + (_loc31_ % 2 != 0 ? 0 : 3)) + (!(_loc33_.movement == 1 && _loc30_) ? (_loc31_ == _loc28_.d ? 0 : 0.5) + (5 - _loc33_.movement) / 3 : -1000);
-               _loc41_ = _loc28_.g + _loc16_[_loc31_];
-               _loc42_ = null;
-               if(_loc18_[_loc39_])
+               _loc40_ = "oCell" + _loc32_;
+               _loc41_ = _loc28_.v + _loc16_[_loc31_] + (!(_loc34_ == 0 || _loc34_ == 1) ? 0 : 1000 + (_loc31_ % 2 != 0 ? 0 : 3)) + (!(_loc34_ == 1 && _loc30_) ? (_loc31_ == _loc28_.d ? 0 : 0.5) + (5 - _loc34_) / 3 : -1000);
+               _loc42_ = _loc28_.g + _loc16_[_loc31_];
+               _loc43_ = null;
+               if(_loc18_[_loc40_])
                {
-                  _loc42_ = _loc18_[_loc39_].v;
+                  _loc43_ = _loc18_[_loc40_].v;
                }
-               else if(_loc19_[_loc39_])
+               else if(_loc19_[_loc40_])
                {
-                  _loc42_ = _loc19_[_loc39_].v;
+                  _loc43_ = _loc19_[_loc40_].v;
                }
-               if((_loc42_ == null || _loc42_ > _loc40_) && _loc41_ <= _loc9_)
+               if((_loc43_ == null || _loc43_ > _loc41_) && _loc42_ <= _loc9_)
                {
-                  if(_loc19_[_loc39_])
+                  if(_loc19_[_loc40_])
                   {
-                     delete _loc19_[_loc39_];
+                     delete _loc19_[_loc40_];
                   }
-                  _loc43_ = {};
-                  _loc43_.num = _loc32_;
-                  _loc43_.g = _loc41_;
-                  _loc43_.v = _loc40_;
-                  _loc43_.h = ank.battlefield.utils.Pathfinding.goalDistEstimate(mapHandler,_loc32_,nCellEnd);
-                  _loc43_.f = _loc43_.v + _loc43_.h;
-                  _loc43_.d = _loc31_;
-                  _loc43_.l = _loc34_;
-                  _loc43_.m = _loc33_.movement;
-                  _loc43_.parentNode_ = _loc28_;
-                  _loc18_[_loc39_] = _loc43_;
+                  _loc44_ = {};
+                  _loc44_.num = _loc32_;
+                  _loc44_.g = _loc42_;
+                  _loc44_.v = _loc41_;
+                  _loc44_.h = ank.battlefield.utils.Pathfinding.goalDistEstimate(mapHandler,_loc32_,nCellEnd);
+                  _loc44_.f = _loc44_.v + _loc44_.h;
+                  _loc44_.d = _loc31_;
+                  _loc44_.l = _loc35_;
+                  _loc44_.m = _loc34_;
+                  _loc44_.parentNode_ = _loc28_;
+                  _loc18_[_loc40_] = _loc44_;
                }
             }
          }

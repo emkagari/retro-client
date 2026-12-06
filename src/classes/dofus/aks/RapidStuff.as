@@ -34,29 +34,35 @@ class dofus.aks.RapidStuff extends dofus.aks.Handler
       var _loc10_;
       var _loc11_;
       var _loc12_;
+      var _loc13_;
       if(_loc7_ != undefined)
       {
          _loc10_ = _loc7_.split(";");
          _loc11_ = 0;
          while(_loc11_ < _loc10_.length)
          {
-            _loc12_ = this.api.kernel.CharactersManager.getItemObjectFromData(_loc10_[_loc11_]);
-            _loc9_.push(_loc12_);
+            _loc12_ = _loc10_[_loc11_];
+            if(_loc12_.length > 0)
+            {
+               _loc12_ = "0" + _loc12_.substr(_loc12_.indexOf("~"));
+            }
+            _loc13_ = this.api.kernel.CharactersManager.getItemObjectFromData(_loc12_);
+            _loc9_.push(_loc13_);
             _loc11_ = _loc11_ + 1;
          }
       }
-      var _loc13_ = new dofus.datacenter.RapidStuff(_loc5_,_loc4_,_loc6_,_loc9_,_loc8_);
-      this.api.datacenter.Player.putRapidStuff(_loc4_,_loc13_);
-      var _loc14_ = this.api.datacenter.Player.InventoryShortcuts.getItems();
-      var _loc15_;
-      for(var k in _loc14_)
+      var _loc14_ = new dofus.datacenter.RapidStuff(_loc5_,_loc4_,_loc6_,_loc9_,_loc8_);
+      this.api.datacenter.Player.putRapidStuff(_loc4_,_loc14_);
+      var _loc15_ = this.api.datacenter.Player.InventoryShortcuts.getItems();
+      var _loc16_;
+      for(var k in _loc15_)
       {
-         _loc15_ = _loc14_[k];
-         if(_loc15_.isCustomSet)
+         _loc16_ = _loc15_[k];
+         if(_loc16_.isCustomSet)
          {
-            if(_loc15_.genericID == _loc4_)
+            if(_loc16_.genericID == _loc4_)
             {
-               _loc15_.updateCustomSet();
+               _loc16_.updateCustomSet();
                this.api.datacenter.Player.InventoryShortcuts.dispatchEvent({type:"modelChanged"});
             }
          }

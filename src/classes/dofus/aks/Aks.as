@@ -61,6 +61,7 @@ class dofus.aks.Aks extends dofus.utils.ApiElement
    static var EVALUATE_AVERAGE_PING_ON_COMMANDS = 50;
    var _bConnected = false;
    var _bConnecting = false;
+   var _nFakeLagDelay = 0;
    static var HEX_CHARS = ["0","1","2","3","4","5","6","7","8","9","A","B","C","D","E","F"];
    static var CURRENT_IDENTITY_VERSION = 10;
    var bMachineStateSent = false;
@@ -72,6 +73,10 @@ class dofus.aks.Aks extends dofus.utils.ApiElement
    function get isConnected()
    {
       return this._bConnected;
+   }
+   function set fakeLag(nFakeLagDelay)
+   {
+      this._nFakeLagDelay = nFakeLagDelay;
    }
    function initialize(oAPI)
    {
@@ -252,7 +257,14 @@ class dofus.aks.Aks extends dofus.utils.ApiElement
       {
          sData += "\n";
       }
-      this._xSocket.send(sData);
+      if(this._nFakeLagDelay > 0)
+      {
+         ank.utils.Timer.setTimer({},"fakeLag",this._xSocket,this._xSocket.send,this._nFakeLagDelay,[sData]);
+      }
+      else
+      {
+         this._xSocket.send(sData);
+      }
       if(bWaiting || bWaiting == undefined)
       {
          this._nLastWaitingSend = getTimer();
@@ -539,6 +551,17 @@ class dofus.aks.Aks extends dofus.utils.ApiElement
       }
    }
    function onData(sData)
+   {
+      if(this._nFakeLagDelay > 0)
+      {
+         ank.utils.Timer.setTimer({},"fakeLag",this,this.processData,this._nFakeLagDelay,[sData]);
+      }
+      else
+      {
+         this.processData(sData);
+      }
+   }
+   function processData(sData)
    {
       ank.utils.Timer.removeTimer(this.Lag,"lag");
       if(this._bLag)

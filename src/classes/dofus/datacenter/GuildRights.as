@@ -110,13 +110,13 @@ class dofus.datacenter.GuildRights extends Object
    {
       return this.isBoss || (this._nRights & this.canArrangeMountParkValue) == this.canArrangeMountParkValue;
    }
-   function get canManageOtherMountValue()
+   function get canGiveBackMemberMountValue()
    {
       return 16384;
    }
-   function get canManageOtherMount()
+   function get canGiveBackMemberMount()
    {
-      return this.isBoss || (this._nRights & this.canManageOtherMountValue) == this.canManageOtherMountValue;
+      return this.isBoss || (this._nRights & this.canGiveBackMemberMountValue) == this.canGiveBackMemberMountValue;
    }
    function get canPriorityDefendTaxCollectorValue()
    {

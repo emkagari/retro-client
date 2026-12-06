@@ -15,10 +15,12 @@ class ank.utils.TweenAnimation
    static function vertical(mc, easeType, nInitialValue, nFinalValue, nDuration, bUseSeconds)
    {
       var _loc8_ = new mx.transitions.Tween(mc,"_y",easeType,nInitialValue,nFinalValue,nDuration,bUseSeconds);
+      return _loc8_;
    }
    static function horizontal(mc, easeType, nInitialValue, nFinalValue, nDuration, bUseSeconds)
    {
       var _loc8_ = new mx.transitions.Tween(mc,"_x",easeType,nInitialValue,nFinalValue,nDuration,bUseSeconds);
+      return _loc8_;
    }
    static function width(mc, easeType, nInitialValue, nFinalValue, nDuration, bUseSeconds)
    {

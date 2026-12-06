@@ -327,7 +327,19 @@ class dofus.managers.OptionsManager extends dofus.utils.ApiElement
             }
             break;
          case "BannerLayoutLocked":
-            this.api.ui.getUIComponent("Banner").lockBannerButtons(mValue);
+            this.api.ui.getUIComponent("Banner").bannerButtons.lockBannerButtons(mValue);
+            break;
+         case "TargetCellOnly":
+            if(this.api.datacenter.Game.isRunning)
+            {
+               this.api.gfx.refreshTargetCellOnly();
+            }
+            break;
+         case "TargetCellOnly":
+            if(this.api.datacenter.Game.isRunning)
+            {
+               this.api.gfx.refreshTargetCellOnly();
+            }
       }
       return true;
    }
@@ -353,7 +365,7 @@ class dofus.managers.OptionsManager extends dofus.utils.ApiElement
       this._so.data.BannerLayout = dofus.managers.OptionsManager.DEFAULT_VALUES.BannerLayout;
       if(bUpdateBanner)
       {
-         this.api.ui.getUIComponent("Banner").initBannerLayout();
+         this.api.ui.getUIComponent("Banner").bannerButtons.reloadBannerButtons();
       }
    }
 }

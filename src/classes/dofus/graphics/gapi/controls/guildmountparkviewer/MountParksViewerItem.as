@@ -40,7 +40,7 @@ class dofus.graphics.gapi.controls.guildmountparkviewer.MountParksViewerItem ext
             _loc6_ = this["_ctr" + _loc5_];
             if(_loc5_ < oItem.size)
             {
-               _loc6_.backgroundRenderer = !oItem.mounts[_loc5_].isMine(this.api) ? "UI_MountGridBackground" : "UI_MyMountGridBackground";
+               _loc6_.backgroundRenderer = !oItem.mounts[_loc5_].isMine ? "UI_MountGridBackground" : "UI_MyMountGridBackground";
                _loc6_.contentData = oItem.mounts[_loc5_];
                _loc6_.addEventListener("onContentLoaded",this);
                _loc6_.addEventListener("over",this);
@@ -136,27 +136,11 @@ class dofus.graphics.gapi.controls.guildmountparkviewer.MountParksViewerItem ext
       var _loc3_ = this._mcList._parent._parent.api;
       _loc3_.ui.hideTooltip();
    }
-   function applyRideColor(mc, zone, oEvent)
-   {
-      var _loc5_ = oEvent.target.contentData["color" + zone];
-      if(_loc5_ == -1 || _loc5_ == undefined)
-      {
-         return undefined;
-      }
-      var _loc6_ = (_loc5_ & 0xFF0000) >> 16;
-      var _loc7_ = (_loc5_ & 0xFF00) >> 8;
-      var _loc8_ = _loc5_ & 0xFF;
-      var _loc9_ = new Color(mc);
-      var _loc10_ = {};
-      _loc10_ = {ra:0,ga:0,ba:0,rb:_loc6_,gb:_loc7_,bb:_loc8_};
-      _loc9_.setTransform(_loc10_);
-   }
    function onContentLoaded(oEvent)
    {
-      var ref = this;
-      oEvent.content.applyRideColor = function(mc, zone, oEvent)
+      oEvent.content.applyRideColor = function(mc_, nStringCourseColor)
       {
-         ref.applyRideColor(mc,zone,oEvent);
+         dofus.managers.ColorsManager.getInstance().applyColorFromObject(mc_,nStringCourseColor,oEvent.target.contentData);
       };
    }
 }

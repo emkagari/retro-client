@@ -270,17 +270,17 @@ class dofus.graphics.gapi.ui.CardsCollection extends dofus.graphics.gapi.core.Do
          this.resetCardsView();
       }
       var _loc2_ = this.getFilterFunction();
-      var _loc3_ = function(a_, b_)
+      var _loc3_ = function(a__, b_)
       {
-         return a_.rarity - b_.rarity || a_.cardID - b_.cardID;
+         return a__.rarity - b_.rarity || a__.cardID - b_.cardID;
       };
       switch(this._sCurrentFilter)
       {
          case dofus.graphics.gapi.ui.CardsCollection.FILTER_SHOW_ALL:
             this._lblCardsPageTitle.text = this.api.lang.getText("TTG_EQUIP_COLLECTION_COMPLETED");
-            _loc3_ = function(a_, b_)
+            _loc3_ = function(a__, b_)
             {
-               return a_.cardID - b_.cardID;
+               return a__.cardID - b_.cardID;
             };
             break;
          case dofus.graphics.gapi.ui.CardsCollection.FILTER_FAMILY_ID:
@@ -297,9 +297,9 @@ class dofus.graphics.gapi.ui.CardsCollection extends dofus.graphics.gapi.core.Do
             break;
          case dofus.graphics.gapi.ui.CardsCollection.FILTER_OWNED_FOILS:
             this._lblCardsPageTitle.text = this.api.lang.getText("TTG_EQUIP_FOIL_COLLECTION_COMPLETED");
-            _loc3_ = function(a_, b_)
+            _loc3_ = function(a__, b_)
             {
-               return a_.cardID - b_.cardID;
+               return a__.cardID - b_.cardID;
             };
       }
       this._ldrCurrentFamilyIcon._visible = this._sCurrentFilter == dofus.graphics.gapi.ui.CardsCollection.FILTER_FAMILY_ID;

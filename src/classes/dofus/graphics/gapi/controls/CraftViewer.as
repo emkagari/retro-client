@@ -159,17 +159,17 @@ class dofus.graphics.gapi.controls.CraftViewer extends dofus.graphics.gapi.core.
       if(_loc6_.length != 0)
       {
          this._lstCrafts._visible = true;
-         _loc9_ = function(a_, b_)
+         _loc9_ = function(a__, b_)
          {
-            if(b_.itemsCount != a_.itemsCount)
+            if(b_.itemsCount != a__.itemsCount)
             {
-               return b_.itemsCount - a_.itemsCount;
+               return b_.itemsCount - a__.itemsCount;
             }
-            if(b_.craftItem.type != a_.craftItem.type)
+            if(b_.craftItem.type != a__.craftItem.type)
             {
-               return b_.craftItem.type - a_.craftItem.type;
+               return b_.craftItem.type - a__.craftItem.type;
             }
-            return ank.utils.ExtendedString.compare(a_.craftItem.name,b_.craftItem.name);
+            return ank.utils.ExtendedString.compare(a__.craftItem.name,b_.craftItem.name);
          };
          _loc6_.sort(_loc9_);
          this._lstCrafts.dataProvider = _loc6_;

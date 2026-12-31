@@ -34,6 +34,7 @@ class dofus.datacenter.achievements.AchievementObjective extends dofus.utils.Api
    static function initTypesDetails()
    {
       dofus.datacenter.achievements.AchievementObjective.OBJECTIVES_TYPE_NEEDS_DETAILS = {};
+      dofus.datacenter.achievements.AchievementObjective.OBJECTIVES_TYPE_NEEDS_DETAILS[2] = true;
       dofus.datacenter.achievements.AchievementObjective.OBJECTIVES_TYPE_NEEDS_DETAILS[10] = true;
       dofus.datacenter.achievements.AchievementObjective.OBJECTIVES_TYPE_NEEDS_DETAILS[12] = true;
       dofus.datacenter.achievements.AchievementObjective.OBJECTIVES_TYPE_NEEDS_DETAILS[16] = true;

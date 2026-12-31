@@ -562,10 +562,10 @@ class dofus.graphics.gapi.ui.SpellsCollection extends dofus.graphics.gapi.core.D
       var _loc3_ = new ank.utils.ExtendedArray();
       var _loc4_ = this._eoSpellFilters.getItems();
       var _loc5_ = 0;
-      var _loc6_ = function(a_, b_)
+      var _loc6_ = function(a__, b_)
       {
-         var _loc4_ = a_.spell.name >= b_.spell.name ? 1 : -1;
-         return a_.spell.rarity - b_.spell.rarity || _loc4_;
+         var _loc4_ = a__.spell.name >= b_.spell.name ? 1 : -1;
+         return a__.spell.rarity - b_.spell.rarity || _loc4_;
       };
       var _loc7_ = 0;
       var _loc8_;

@@ -115,9 +115,9 @@ class dofus.graphics.gapi.ui.TitleAndOrnament extends dofus.graphics.gapi.core.D
             _loc2_.push(_loc3_[i]);
          }
       }
-      var _loc5_ = function(a_, b_)
+      var _loc5_ = function(a__, b_)
       {
-         return ank.utils.ExtendedString.compare(a_.text,b_.text);
+         return ank.utils.ExtendedString.compare(a__.text,b_.text);
       };
       _loc2_.sort(_loc5_);
       _loc2_.unshift({id:-1,text:this.api.lang.getText("NONE")});

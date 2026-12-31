@@ -322,9 +322,9 @@ class dofus.utils.consoleParsers.ConsoleCommand
                _loc13_.push({sID:sID,qty:_loc12_[sID]});
             }
          }
-         _loc13_.sort(function(a_, b_)
+         _loc13_.sort(function(a__, b_)
          {
-            return b_.qty - a_.qty;
+            return b_.qty - a__.qty;
          }
          );
          oContext.showMessage(undefined,"=== " + _loc12_.name + " ===","DEBUG_LOG");

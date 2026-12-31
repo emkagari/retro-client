@@ -351,9 +351,9 @@ class dofus.graphics.gapi.controls.ItemViewer extends dofus.graphics.gapi.core.D
       var _loc9_;
       if(this._oItem.unicID == dofus.graphics.gapi.controls.ItemViewer.KEYCHAIN_ITEM_ID && this._sCurrentTab == "Effects")
       {
-         _loc9_ = function(a_, b_)
+         _loc9_ = function(a__, b_)
          {
-            return a_.level - b_.level;
+            return a__.level - b_.level;
          };
          _loc2_.sort(_loc9_);
          this._cgInfos.dataProvider = _loc2_;

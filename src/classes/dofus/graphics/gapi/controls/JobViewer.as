@@ -152,13 +152,13 @@ class dofus.graphics.gapi.controls.JobViewer extends dofus.graphics.gapi.core.Do
             }
          }
       }
-      var _loc9_ = function(a_, b_)
+      var _loc9_ = function(a__, b_)
       {
-         if(a_.level == undefined && b_.level == undefined)
+         if(a__.level == undefined && b_.level == undefined)
          {
-            return ank.utils.ExtendedString.compare(a_.name,b_.name);
+            return ank.utils.ExtendedString.compare(a__.name,b_.name);
          }
-         if(a_.level == undefined)
+         if(a__.level == undefined)
          {
             return 1;
          }
@@ -166,15 +166,15 @@ class dofus.graphics.gapi.controls.JobViewer extends dofus.graphics.gapi.core.Do
          {
             return -1;
          }
-         if(b_.level != a_.level)
+         if(b_.level != a__.level)
          {
-            return b_.level - a_.level;
+            return b_.level - a__.level;
          }
-         if(b_.xp != a_.xp)
+         if(b_.xp != a__.xp)
          {
-            return b_.xp - a_.xp;
+            return b_.xp - a__.xp;
          }
-         return ank.utils.ExtendedString.compare(a_.name,b_.name);
+         return ank.utils.ExtendedString.compare(a__.name,b_.name);
       };
       _loc2_.sort(_loc9_);
       this._lstJobs.dataProvider = _loc2_;

@@ -18,10 +18,10 @@ class dofus.Constants extends Object
    static var SAVING_THE_WORLD = false;
    static var VERSION = 1;
    static var SUBVERSION = 50;
-   static var SUBSUBVERSION = 1;
+   static var SUBSUBVERSION = 2;
    static var BETAVERSION = 0;
    static var ALPHA = false;
-   static var VERSIONDATE = "07/12/2026 17:30 UTC+1";
+   static var VERSIONDATE = "11/12/2026 15:00 UTC+1";
    static var LANG_SHAREDOBJECT_NAME = "ANKLANGSO";
    static var XTRA_SHAREDOBJECT_NAME = "ANKXTRASO";
    static var OPTIONS_SHAREDOBJECT_NAME = "ANKOPTIONSSO";

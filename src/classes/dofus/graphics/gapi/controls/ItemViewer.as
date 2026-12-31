@@ -109,6 +109,10 @@ class dofus.graphics.gapi.controls.ItemViewer extends dofus.graphics.gapi.core.D
       {
          return "Ceremonial";
       }
+      if(this._oItem.isItemAccountWide)
+      {
+         return "Shared";
+      }
       if(!this._oItem.canBeExchange)
       {
          return "Chaine_Lock";
@@ -434,6 +438,8 @@ class dofus.graphics.gapi.controls.ItemViewer extends dofus.graphics.gapi.core.D
             return "CEREMONIAL_INFORMATIONS";
          case "Chaine_Lock":
             return "ITEM_LOCK_INFORMATIONS";
+         case "Shared":
+            return "ITEM_ACCOUNTWIDE_INFORMATIONS";
          default:
             return;
       }

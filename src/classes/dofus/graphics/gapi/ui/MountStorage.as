@@ -469,7 +469,7 @@ class dofus.graphics.gapi.ui.MountStorage extends dofus.graphics.gapi.core.Dofus
          case dofus.graphics.gapi.ui.MountStorage.FILTER_TIRED:
             return oMount.tired == oMount.tiredMax;
          case dofus.graphics.gapi.ui.MountStorage.FILTER_STERILE:
-            return oMount.reprod == oMount.reprodMax;
+            return oMount.reprod >= oMount.reprodMax;
          case dofus.graphics.gapi.ui.MountStorage.FILTER_MOUNTABLE:
             return oMount.mountable;
          case dofus.graphics.gapi.ui.MountStorage.FILTER_SPECIAL:

@@ -1,5 +1,5 @@
 {
- "base": "1.50.0",
+ "base": "1.50.1",
  "tolerance": 8,
  "close": 0.01,
  "extraImages": 37,
@@ -92,15 +92,15 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 2"
   },
-  "shapes/394.svg": {
-   "status": "close",
-   "detail": "0.00 % of pixels, delta up to 3"
-  },
   "shapes/403.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
   "shapes/412.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/434.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
@@ -540,10 +540,6 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
-  "shapes/1321.svg": {
-   "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
-  },
   "shapes/1327.svg": {
    "status": "close",
    "detail": "0.06 % of pixels, delta up to 255"
@@ -914,7 +910,7 @@
   },
   "shapes/1819.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 2"
+   "detail": "0.00 % of pixels, delta up to 3"
   },
   "shapes/1821.svg": {
    "status": "close",
@@ -938,7 +934,7 @@
   },
   "shapes/1831.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 5"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1833.svg": {
    "status": "close",
@@ -950,7 +946,7 @@
   },
   "shapes/1837.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1839.svg": {
    "status": "close",
@@ -1138,7 +1134,7 @@
   },
   "shapes/2502.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/2550.svg": {
    "status": "close",
@@ -1178,7 +1174,7 @@
   },
   "shapes/2629.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 2"
+   "detail": "0.00 % of pixels, delta up to 1"
   },
   "shapes/2635.svg": {
    "status": "close",
@@ -1202,7 +1198,7 @@
   },
   "shapes/2699.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 18"
+   "detail": "0.01 % of pixels, delta up to 38"
   },
   "shapes/2702.svg": {
    "status": "close",
@@ -1283,6 +1279,10 @@
   "shapes/21215.svg": {
    "status": "close",
    "detail": "0.32 % of pixels, delta up to 255"
+  },
+  "shapes/21234.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   }
  }
 }

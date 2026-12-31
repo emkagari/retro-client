@@ -74,6 +74,10 @@ class dofus.aks.Aks extends dofus.utils.ApiElement
    {
       return this._bConnected;
    }
+   function get fakeLag()
+   {
+      return this._nFakeLagDelay;
+   }
    function set fakeLag(nFakeLagDelay)
    {
       this._nFakeLagDelay = nFakeLagDelay;

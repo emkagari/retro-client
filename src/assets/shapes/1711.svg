@@ -4,8 +4,8 @@
     <path d="M16.0 226.5 L18.05 226.5 M16.0 326.0 L18.0 326.0" fill="none" stroke="#514a3c" stroke-linecap="butt" stroke-linejoin="miter-clip" stroke-miterlimit="3.0" stroke-width="1.0"/>
     <path d="M39.0 493.0 L16.0 493.0 M18.0 513.0 L16.0 513.0" fill="none" stroke="#514a3c" stroke-linecap="butt" stroke-linejoin="bevel" stroke-width="1.0"/>
     <path d="M16.0 314.0 L16.0 326.0" fill="none" stroke="#514a3c" stroke-linecap="square" stroke-linejoin="miter-clip" stroke-miterlimit="3.0" stroke-width="1.0"/>
-    <path d="M16.0 206.0 L16.0 226.5" fill="none" stroke="#514a3c" stroke-linecap="round" stroke-linejoin="miter-clip" stroke-miterlimit="3.0" stroke-width="1.0"/>
     <path d="M16.0 206.0 L18.0 206.0" fill="none" stroke="#514a3c" stroke-linecap="round" stroke-linejoin="miter-clip" stroke-miterlimit="3.0" stroke-width="1.0"/>
+    <path d="M16.0 206.0 L16.0 226.5" fill="none" stroke="#514a3c" stroke-linecap="round" stroke-linejoin="miter-clip" stroke-miterlimit="3.0" stroke-width="1.0"/>
     <path d="M16.0 194.75 L16.0 206.0" fill="none" stroke="#514a3c" stroke-linecap="square" stroke-linejoin="miter-clip" stroke-miterlimit="3.0" stroke-width="1.0"/>
   </g>
 </svg>

@@ -294,12 +294,7 @@ class dofus.datacenter.Item extends Object
    }
    function get isFoodForMount()
    {
-      var _loc2_ = this.type;
-      if(_loc2_ == 41 || (_loc2_ == 62 || (_loc2_ == 63 || _loc2_ == 64)))
-      {
-         return true;
-      }
-      return this._nUnicID == 7903 || this._nUnicID == 7904;
+      return this._oUnicInfos.rf;
    }
    function get isCeremonial()
    {
@@ -432,6 +427,10 @@ class dofus.datacenter.Item extends Object
       if(this.hasCeremonialSkinItem || (this.hasCustomSkinItem || this.isAssociateWithLivingItem))
       {
          return "Ceremonial";
+      }
+      if(this.isItemAccountWide)
+      {
+         return "Shared";
       }
       if(!this.canBeExchange)
       {

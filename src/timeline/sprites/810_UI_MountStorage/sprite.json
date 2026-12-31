@@ -44,7 +44,7 @@
       { "depth": 81, "export": "Button", "x": 541, "y": 132, "scaleX": 1.66019, "scaleY": 1.11182, "name": "_btnInventoryInfos", "actions": true },
       { "depth": 82, "export": "Button", "x": 250, "y": 213, "scaleX": 0.19995, "scaleY": 1.11089, "name": "_btnAction", "actions": true },
       { "depth": 83, "sprite": 725, "x": 370, "y": 373.05, "scaleX": 0.99866, "scaleY": 1, "rotation": -90, "name": "_mcArrowGiveBack" },
-      { "depth": 86, "export": "Button", "x": 258, "y": 398.05, "scaleX": 2.24983, "scaleY": 1.33334, "name": "_btnGiveBack", "actions": true },
+      { "depth": 86, "export": "Button", "x": 258, "y": 398.05, "scaleX": 2.24982, "scaleY": 1.33334, "name": "_btnGiveBack", "actions": true },
       { "depth": 87, "sprite": 21214, "x": 187.05, "y": 38.8, "scale": 0.36424 },
       { "depth": 89, "export": "FarmIcon", "x": 183.6, "y": 265, "scaleX": 0.63937, "scaleY": 0.63815 },
       { "depth": 96, "export": "Inventory", "x": 703.7, "y": 160.05, "scaleX": -1.53845, "scaleY": 1.53433 },

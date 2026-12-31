@@ -3174,7 +3174,6 @@
   "UI_Login"
  ],
  "images/900": [
-  "TurquoiseDofus",
   "UI_Login"
  ],
  "shapes/901": [
@@ -3650,7 +3649,6 @@
   "UI_DocumentRoadSignRight"
  ],
  "images/1169": [
-  "Link",
   "UI_DocumentRoadSignLeft",
   "UI_DocumentRoadSignRight"
  ],
@@ -3740,8 +3738,6 @@
   "UI_ChooseServer"
  ],
  "images/1261": [
-  "UI_AutomaticServer",
-  "UI_AutomaticServer_TripleFramerate",
   "UI_ChooseCharacter"
  ],
  "shapes/1262": [
@@ -4205,7 +4201,8 @@
  ],
  "images/1550": [
   "UI_AskGameBegin",
-  "UI_AskGameBegin_TripleFramerate"
+  "UI_AskGameBegin_TripleFramerate",
+  "UI_ChooseServer"
  ],
  "shapes/1551": [
   "UI_AskGameBegin",
@@ -6153,5 +6150,8 @@
  ],
  "shapes/21221": [
   "MoreButtonBackground"
+ ],
+ "shapes/21234": [
+  "Shared"
  ]
 }

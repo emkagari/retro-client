@@ -171,6 +171,7 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
       var _loc41_;
       var _loc42_;
       var _loc43_;
+      var _loc44_;
       switch(oBloc.type)
       {
          case dofus.datacenter.TutorialBloc.TYPE_ACTION:
@@ -292,21 +293,25 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
                   _loc22_ = this.getSpriteIDFromData(oBloc.params[0]);
                   this._oSequencer.addAction(146,false,this.api.gfx,this.api.gfx.setSpriteAnim,[_loc22_,oBloc.params[1]]);
                   break;
-               case "GFX_SPRITE_EXEC_FUNCTION":
+               case "GFX_SPRITE_SCALE":
                   _loc23_ = this.getSpriteIDFromData(oBloc.params[0]);
-                  _loc24_ = this.api.datacenter.Sprites.getItemAt(_loc23_);
-                  _loc25_ = _loc24_[oBloc.params[1]];
-                  if(typeof _loc25_ != "function")
+                  this._oSequencer.addAction(172,false,this.api.gfx,this.api.gfx.setSpriteScale,[_loc23_,oBloc.params[1],oBloc.params[2]]);
+                  break;
+               case "GFX_SPRITE_EXEC_FUNCTION":
+                  _loc24_ = this.getSpriteIDFromData(oBloc.params[0]);
+                  _loc25_ = this.api.datacenter.Sprites.getItemAt(_loc24_);
+                  _loc26_ = _loc25_[oBloc.params[1]];
+                  if(typeof _loc26_ != "function")
                   {
                      ank.utils.Logger.err("[GFX_SPRITE_EXEC_FUNCTION] la fonction n\'existe pas");
                      break;
                   }
-                  this._oSequencer.addAction(147,false,_loc24_,_loc25_,oBloc.params[2]);
+                  this._oSequencer.addAction(147,false,_loc25_,_loc26_,oBloc.params[2]);
                   break;
                case "GFX_SPRITE_SET_PROPERTY":
-                  _loc26_ = this.getSpriteIDFromData(oBloc.params[0]);
-                  _loc27_ = this.api.datacenter.Sprites.getItemAt(_loc26_);
-                  this._oSequencer.addAction(148,false,this,this.setObjectPropertyValue,[_loc27_,oBloc.params[1],oBloc.params[2]]);
+                  _loc27_ = this.getSpriteIDFromData(oBloc.params[0]);
+                  _loc28_ = this.api.datacenter.Sprites.getItemAt(_loc27_);
+                  this._oSequencer.addAction(148,false,this,this.setObjectPropertyValue,[_loc28_,oBloc.params[1],oBloc.params[2]]);
                   break;
                case "GFX_DRAW_ZONE":
                   this._oSequencer.addAction(149,false,this.api.gfx,this.api.gfx.drawZone,oBloc.params);
@@ -339,28 +344,28 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
                   this._oSequencer.addAction(157,false,this.api.gfx,this.api.gfx.setInteractionOnCells,[oBloc.params[0],ank.battlefield.Constants[oBloc.params[1]]]);
                   break;
                case "UI_ADD_INDICATOR":
-                  _loc28_ = this.api.ui.getUIComponent(oBloc.params[0]);
-                  _loc29_ = eval(_loc28_ + "." + oBloc.params[1]);
-                  _loc30_ = _loc29_.getBounds();
-                  _loc31_ = _loc30_.xMax - _loc30_.xMin;
-                  _loc32_ = _loc30_.yMax - _loc30_.yMin;
-                  _loc33_ = _loc31_ / 2 + _loc29_._x + _loc30_.xMin;
-                  _loc34_ = _loc32_ / 2 + _loc29_._y + _loc30_.yMin;
-                  _loc35_ = {x:_loc33_,y:_loc34_};
-                  _loc29_._parent.localToGlobal(_loc35_);
-                  _loc33_ = _loc35_.x;
-                  _loc34_ = _loc35_.y;
-                  _loc36_ = Math.sqrt(Math.pow(_loc31_,2) + Math.pow(_loc32_,2)) / 2;
-                  if(_loc28_._name == "Banner")
+                  _loc29_ = this.api.ui.getUIComponent(oBloc.params[0]);
+                  _loc30_ = eval(_loc29_ + "." + oBloc.params[1]);
+                  _loc31_ = _loc30_.getBounds();
+                  _loc32_ = _loc31_.xMax - _loc31_.xMin;
+                  _loc33_ = _loc31_.yMax - _loc31_.yMin;
+                  _loc34_ = _loc32_ / 2 + _loc30_._x + _loc31_.xMin;
+                  _loc35_ = _loc33_ / 2 + _loc30_._y + _loc31_.yMin;
+                  _loc36_ = {x:_loc34_,y:_loc35_};
+                  _loc30_._parent.localToGlobal(_loc36_);
+                  _loc34_ = _loc36_.x;
+                  _loc35_ = _loc36_.y;
+                  _loc37_ = Math.sqrt(Math.pow(_loc32_,2) + Math.pow(_loc33_,2)) / 2;
+                  if(_loc29_._name == "Banner")
                   {
-                     _loc37_ = dofus.graphics.gapi.ui.Banner(this.api.ui.getUIComponent("Banner"));
-                     if(_loc37_.bannerButtons.isButtonInMorePanel(oBloc.params[1]))
+                     _loc38_ = dofus.graphics.gapi.ui.Banner(this.api.ui.getUIComponent("Banner"));
+                     if(_loc38_.bannerButtons.isButtonInMorePanel(oBloc.params[1]))
                      {
-                        _loc37_.bannerButtons.showMoreButtons();
+                        _loc38_.bannerButtons.showMoreButtons();
                      }
                   }
                   this._oSequencer.addAction(158,false,this.api.ui,this.api.ui.unloadUIComponent,["Indicator"]);
-                  this._oSequencer.addAction(159,false,this.api.ui,this.api.ui.loadUIComponent,["Indicator","Indicator",{coordinates:[_loc33_,_loc34_],offset:_loc36_},{bAlwaysOnTop:true}]);
+                  this._oSequencer.addAction(159,false,this.api.ui,this.api.ui.loadUIComponent,["Indicator","Indicator",{coordinates:[_loc34_,_loc35_],offset:_loc37_},{bAlwaysOnTop:true}]);
                   break;
                case "UI_REMOVE_INDICATOR":
                   this._oSequencer.addAction(160,false,this.api.ui,this.api.ui.unloadUIComponent,["Indicator"]);
@@ -377,18 +382,18 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
                   this._oSequencer.addAction(163,false,this.api.ui,this.api.ui.unloadUIComponent,[oBloc.params[0]]);
                   break;
                case "UI_EXEC_FUNCTION":
-                  _loc38_ = this.api.ui.getUIComponent(oBloc.params[0]);
-                  _loc39_ = _loc38_[oBloc.params[1]];
-                  if(typeof _loc39_ != "function")
+                  _loc39_ = this.api.ui.getUIComponent(oBloc.params[0]);
+                  _loc40_ = _loc39_[oBloc.params[1]];
+                  if(typeof _loc40_ != "function")
                   {
                      ank.utils.Logger.err("[UI_EXEC_FUNCTION] la fonction n\'existe pas");
                      break;
                   }
-                  this._oSequencer.addAction(164,false,_loc38_,_loc39_,oBloc.params[2]);
+                  this._oSequencer.addAction(164,false,_loc39_,_loc40_,oBloc.params[2]);
                   break;
                case "ADD_SPELL":
-                  _loc40_ = new dofus.datacenter.Spell(oBloc.params[0],oBloc.params[1],oBloc.params[2]);
-                  this._oSequencer.addAction(165,false,this.api.datacenter.Player,this.api.datacenter.Player.updateSpellPosition,[_loc40_]);
+                  _loc41_ = new dofus.datacenter.Spell(oBloc.params[0],oBloc.params[1],oBloc.params[2]);
+                  this._oSequencer.addAction(165,false,this.api.datacenter.Player,this.api.datacenter.Player.updateSpellPosition,[_loc41_]);
                   break;
                case "SET_SPELLS":
                   this._oSequencer.addAction(166,false,this.api.network.Spells,this.api.network.Spells.onList,[oBloc.params.join(";")]);
@@ -434,21 +439,21 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
                ank.utils.Logger.log("[executeBloc] le type ne correspond pas");
                return undefined;
             }
-            _loc41_ = this.extractValue(oBloc.left);
-            _loc42_ = this.extractValue(oBloc.right);
-            _loc43_ = false;
+            _loc42_ = this.extractValue(oBloc.left);
+            _loc43_ = this.extractValue(oBloc.right);
+            _loc44_ = false;
             switch(oBloc.operator)
             {
                case "=":
-                  _loc43_ = _loc41_ == _loc42_;
+                  _loc44_ = _loc42_ == _loc43_;
                   break;
                case "<":
-                  _loc43_ = _loc41_ < _loc42_;
+                  _loc44_ = _loc42_ < _loc43_;
                   break;
                case ">":
-                  _loc43_ = _loc41_ > _loc42_;
+                  _loc44_ = _loc42_ > _loc43_;
             }
-            if(_loc43_)
+            if(_loc44_)
             {
                this._oSequencer.addAction(170,false,this,this.callNextBloc,[oBloc.right_]);
             }

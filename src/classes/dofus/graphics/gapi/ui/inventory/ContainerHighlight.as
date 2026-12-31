@@ -1,13 +1,10 @@
 class dofus.graphics.gapi.ui.inventory.ContainerHighlight extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _mcB;
    var _mcBg;
    var _mcL;
    var _mcR;
    var _mcT;
-   var createEmptyMovieClip;
    static var CLASS_NAME = "ContainerHighlight";
    function ContainerHighlight()
    {

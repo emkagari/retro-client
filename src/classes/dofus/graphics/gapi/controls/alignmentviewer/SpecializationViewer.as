@@ -7,7 +7,6 @@ class dofus.graphics.gapi.controls.alignmentviewer.SpecializationViewer extends 
    var _mcOrderPlacer;
    var _mcTree;
    var _mcTreePlacer;
-   var addToQueue;
    var attachMovie;
    var getNextHighestDepth;
    static var CLASS_NAME = "SpecializationViewer";

@@ -6,8 +6,6 @@ class dofus.datacenter.NonPlayableCharacter extends ank.battlefield.datacenter.S
    var _nExtraClipID;
    var _nUnicID;
    var _oNpcText;
-   var api;
-   var id;
    function NonPlayableCharacter(sID, clipClass, sGfxFile, cellNum, dir, gfxID, customArtwork)
    {
       super();

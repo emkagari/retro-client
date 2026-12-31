@@ -1,7 +1,5 @@
 class dofus.graphics.gapi.controls.ClassSelector extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var addToQueue;
-   var createEmptyMovieClip;
    var dispatchEvent;
    var onEnterFrame;
    var slideIter;

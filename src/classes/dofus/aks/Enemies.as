@@ -1,7 +1,5 @@
 class dofus.aks.Enemies extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Enemies(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

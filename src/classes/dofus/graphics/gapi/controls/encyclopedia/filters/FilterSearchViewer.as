@@ -2,8 +2,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterSearchViewer exten
 {
    var _oData;
    var _tiSearch;
-   var addToQueue;
-   var api;
    var dispatchEvent;
    function FilterSearchViewer()
    {

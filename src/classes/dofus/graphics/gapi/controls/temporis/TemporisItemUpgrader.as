@@ -15,7 +15,6 @@ class dofus.graphics.gapi.controls.temporis.TemporisItemUpgrader extends dofus.g
    var _ctr4;
    var _ctr5;
    var _currentOverContainer;
-   var _eaDataProvider;
    var _fusionAnim;
    var _itemUpgrader;
    var _lblCost;
@@ -32,14 +31,7 @@ class dofus.graphics.gapi.controls.temporis.TemporisItemUpgrader extends dofus.g
    var _mcMaskCtr5;
    var _mcMaskSucceed;
    var _mcRight;
-   var _nCurrentFilterID;
-   var _oDataViewer;
    var _srcCtr;
-   var addToQueue;
-   var api;
-   var dataProvider;
-   var dispatchEvent;
-   var gapi;
    static var CLASS_NAME = "TemporisItemUpgrader";
    function TemporisItemUpgrader()
    {

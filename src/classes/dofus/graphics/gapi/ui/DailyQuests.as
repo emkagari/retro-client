@@ -10,8 +10,6 @@ class dofus.graphics.gapi.ui.DailyQuests extends dofus.graphics.gapi.core.DofusA
    var _txtMissionDescription;
    var _winBgMission;
    var _winBgQuest;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "DailyQuests";
    static var NB_CHECK = 7;
    function DailyQuests()

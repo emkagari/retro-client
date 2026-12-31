@@ -1,7 +1,5 @@
 class ank.gapi.controls.DataGrid extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _aColumnsButtons;
    var _aColumnsButtonsState;
    var _aColumnsNames;
@@ -11,13 +9,8 @@ class ank.gapi.controls.DataGrid extends ank.gapi.core.UIBasicComponent
    var _mcTitle;
    var _oSort;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var enabled;
    var getNextHighestDepth;
-   var getStyle;
-   var initialized;
    static var CLASS_NAME = "DataGrid";
    var _nRowHeight = 20;
    var _nTitleHeight = 20;

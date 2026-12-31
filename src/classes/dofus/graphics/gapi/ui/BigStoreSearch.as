@@ -13,9 +13,6 @@ class dofus.graphics.gapi.ui.BigStoreSearch extends dofus.graphics.gapi.core.Dof
    var _oParent;
    var _tiSearch;
    var _winBackground;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "BigStoreSearch";
    var _sDefaultText = "";
    function BigStoreSearch()

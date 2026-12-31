@@ -2,8 +2,6 @@ class dofus.datacenter.ParkMount extends dofus.datacenter.PlayableCharacter
 {
    var _bOwnedByPlayerAccount;
    var _lang;
-   var api;
-   var initialize;
    var modelID;
    var _sOwnerName = "-1";
    function ParkMount(sID, clipClass, sGfxFile, cellNum, dir, gfxID, nModelID)

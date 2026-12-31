@@ -19,7 +19,9 @@
  *   node tools/ids.mjs <previous base loader> <loader> --out <renumbered.swf> [--map ids.json]
  *
  * ids.json: each id of <loader> (the runnable, the official client's) that
- * changed, and its id in the renumbered one.
+ * changed, and its id in the renumbered one; consecutive ids shifted alike
+ * on one line ("252-260": 248 is 252 → 248 … 260 → 256), so that one id
+ * added by Ankama doesn't rewrite thousands of lines.
  */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -359,8 +361,17 @@ export function keepIds(previous, swf) {
   return { map, found, added, removed };
 }
 
-/** ids.json: the ids that changed, the loader's → the base's. */
-export const idsJson = (map) => JSON.stringify(Object.fromEntries([...map].filter(([a, b]) => a !== b).sort((x, y) => x[0] - y[0])), null, 1) + "\n";
+/** ids.json: the ids that changed, the loader's → the base's, in runs ("from-to": the base's id of from). */
+export function idsJson(map) {
+  const changed = [...map].filter(([a, b]) => a !== b).sort((x, y) => x[0] - y[0]);
+  const runs = [];
+  for (const [from, to] of changed) {
+    const last = runs.at(-1);
+    if (last && from === last.end + 1 && to - from === last.to - last.from) last.end = from;
+    else runs.push({ from, end: from, to });
+  }
+  return JSON.stringify(Object.fromEntries(runs.map((r) => [r.end > r.from ? `${r.from}-${r.end}` : `${r.from}`, r.to])), null, 1) + "\n";
+}
 
 /** What keepIds found, in a line. */
 export const describe = (r) =>

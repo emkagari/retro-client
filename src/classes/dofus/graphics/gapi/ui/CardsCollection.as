@@ -41,9 +41,6 @@ class dofus.graphics.gapi.ui.CardsCollection extends dofus.graphics.gapi.core.Do
    var _tiSearch;
    var _ttgCollection;
    var _ttgCollectionStats;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var lastSelectedIndex;
    static var CLASS_NAME = "CardsCollection";
    static var FILTER_FAMILY_ID = "familyid";

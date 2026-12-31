@@ -1,8 +1,6 @@
 class dofus.aks.GameActions extends dofus.aks.Handler
 {
    var _ex;
-   var aks;
-   var api;
    function GameActions(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

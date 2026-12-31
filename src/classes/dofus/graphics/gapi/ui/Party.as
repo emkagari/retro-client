@@ -15,8 +15,6 @@ class dofus.graphics.gapi.ui.Party extends dofus.graphics.gapi.core.DofusAdvance
    var _piMember5;
    var _piMember6;
    var _piMember7;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "Party";
    var _sLeaderID = "0";
    var _sFollowID = "0";

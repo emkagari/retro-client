@@ -1,9 +1,7 @@
 class ank.gapi.core.UIAdvancedComponent extends ank.gapi.core.UIBasicComponent
 {
    var _oAPI;
-   var _parent;
    var _sInstanceName;
-   var gapi;
    function UIAdvancedComponent()
    {
       super();

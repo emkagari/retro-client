@@ -3,7 +3,6 @@ class dofus.graphics.gapi.controls.GuildMountParkViewer extends dofus.graphics.g
    var _dgMountParks;
    var _lblCount;
    var _lblDescription;
-   var addToQueue;
    static var CLASS_NAME = "GuildMountParkViewer";
    function GuildMountParkViewer()
    {

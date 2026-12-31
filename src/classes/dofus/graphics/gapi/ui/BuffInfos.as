@@ -4,9 +4,6 @@ class dofus.graphics.gapi.ui.BuffInfos extends dofus.graphics.gapi.core.DofusAdv
    var _btnClose2;
    var _bvBuffViewer;
    var _oData;
-   var addToQueue;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "BuffInfos";
    function BuffInfos()
    {

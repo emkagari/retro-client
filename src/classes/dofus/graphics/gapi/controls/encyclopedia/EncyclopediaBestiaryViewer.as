@@ -9,7 +9,6 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaBestiaryViewer exten
    var _nAreaFilterIndex;
    var _nSubareaInitialFilter;
    var _oFilterTag;
-   var addToQueue;
    var attachMovie;
    var getNextHighestDepth;
    static var _eaData;

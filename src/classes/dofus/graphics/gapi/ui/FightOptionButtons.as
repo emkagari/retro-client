@@ -7,8 +7,6 @@ class dofus.graphics.gapi.ui.FightOptionButtons extends dofus.graphics.gapi.core
    var _btnHelp;
    var _btnTactic;
    var _btnToggleSprites;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "FightOptionButtons";
    function FightOptionButtons()
    {

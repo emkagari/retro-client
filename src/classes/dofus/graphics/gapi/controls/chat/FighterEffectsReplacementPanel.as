@@ -3,7 +3,6 @@ class dofus.graphics.gapi.controls.chat.FighterEffectsReplacementPanel extends d
    var _lblName;
    var _lstEffects;
    var _oSpriteData;
-   var addToQueue;
    static var CLASS_NAME = "FighterEffectsReplacementPanel";
    function FighterEffectsReplacementPanel()
    {

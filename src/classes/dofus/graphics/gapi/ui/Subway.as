@@ -11,10 +11,8 @@ class dofus.graphics.gapi.ui.Subway extends dofus.graphics.gapi.core.DofusAdvanc
    var _mcTabPlacer;
    var _tiSearch;
    var _winBg;
-   var addToQueue;
    var attachMovie;
    var getNextHighestDepth;
-   var initialized;
    static var CLASS_NAME = "Subway";
    var _nCurrentCategory = 0;
    var _sCurrentEntityNameSearch = "";

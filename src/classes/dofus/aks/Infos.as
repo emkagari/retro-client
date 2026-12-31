@@ -1,7 +1,5 @@
 class dofus.aks.Infos extends dofus.aks.Handler
 {
-   var addToQueue;
-   var api;
    function Infos(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

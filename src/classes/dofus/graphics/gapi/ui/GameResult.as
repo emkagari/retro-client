@@ -10,11 +10,8 @@ class dofus.graphics.gapi.ui.GameResult extends dofus.graphics.gapi.core.DofusAd
    var _oData;
    var _sdStars;
    var _winBackground;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "GameResult";
    static var MAX_PLAYERS = 11;
    static var MAX_VISIBLE_PLAYERS_IN_TEAM = 6;

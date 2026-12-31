@@ -14,8 +14,6 @@ class dofus.graphics.gapi.ui.TaxCollectorStorage extends dofus.graphics.gapi.cor
    var _winInventory;
    var _winInventory2;
    var _winItemViewer;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "TaxCollectorStorage";
    function TaxCollectorStorage()
    {

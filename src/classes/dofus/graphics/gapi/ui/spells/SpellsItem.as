@@ -9,7 +9,6 @@ class dofus.graphics.gapi.ui.spells.SpellsItem extends ank.gapi.core.UIBasicComp
    var _ldrIcon;
    var _mcList;
    var _oItem;
-   var addToQueue;
    function SpellsItem()
    {
       super();

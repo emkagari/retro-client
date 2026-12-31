@@ -3,7 +3,6 @@ class dofus.graphics.gapi.controls.TemporaryEventButton extends dofus.graphics.g
    var _nEventID;
    var _txtTitle;
    var _visible;
-   var addToQueue;
    var gotoAndStop;
    static var CLASS_NAME = "TemporaryEventButton";
    function TemporaryEventButton()

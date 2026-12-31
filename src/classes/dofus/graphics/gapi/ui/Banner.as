@@ -26,14 +26,11 @@ class dofus.graphics.gapi.ui.Banner extends dofus.graphics.gapi.core.DofusAdvanc
    var _msShortcuts;
    var _nAutoCompleteTimeout;
    var _oData;
-   var _parent;
    var _pvAP;
    var _pvMP;
    var _sCurrentCircleXtra;
    var _txtConsole;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
    var parentNode_;
    static var CHECK_MOUSE_POSITION_REFRESH_RATE = 250;

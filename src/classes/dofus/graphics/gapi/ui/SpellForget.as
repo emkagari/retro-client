@@ -7,8 +7,6 @@ class dofus.graphics.gapi.ui.SpellForget extends dofus.graphics.gapi.core.DofusA
    var _lblName;
    var _lstSpells;
    var _winBg;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "SpellForget";
    function SpellForget()
    {

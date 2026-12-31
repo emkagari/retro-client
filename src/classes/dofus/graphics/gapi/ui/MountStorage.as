@@ -40,7 +40,6 @@ class dofus.graphics.gapi.ui.MountStorage extends dofus.graphics.gapi.core.Dofus
    var _nSelectFrom;
    var _oActionMount;
    var _oOverMount;
-   var _parent;
    var _sCurrentTab;
    var _tiSearchInventory;
    var _tiSearchPark;
@@ -49,8 +48,6 @@ class dofus.graphics.gapi.ui.MountStorage extends dofus.graphics.gapi.core.Dofus
    var _winInventory;
    var _winMountViewer;
    var _winShed;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "MountStorage";
    static var INVENTORY = 0;
    static var SHED = 1;

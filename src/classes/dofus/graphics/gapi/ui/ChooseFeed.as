@@ -13,10 +13,6 @@ class dofus.graphics.gapi.ui.ChooseFeed extends dofus.graphics.gapi.core.DofusAd
    var _sStorageRideID;
    var _visible;
    var _winBg;
-   var addToQueue;
-   var api;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "ChooseFeed";
    static var INVENTORY_POSITION_RIDE = 16;
    var _nStorageInterface = -1;

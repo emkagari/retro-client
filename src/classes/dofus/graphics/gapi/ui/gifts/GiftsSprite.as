@@ -1,16 +1,12 @@
 class dofus.graphics.gapi.ui.gifts.GiftsSprite extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var _bEnabled;
    var _btnBack;
    var _lblLevel;
    var _lblName;
    var _ldrSprite;
    var _mcSelect;
    var _oData;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var initialized;
    static var CLASS_NAME = "Gifts";
    function GiftsSprite()
    {

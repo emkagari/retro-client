@@ -1,14 +1,10 @@
 class dofus.graphics.gapi.ui.PopupHexa extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _bgHidder;
-   var _oParams;
    var _winBackground;
    var _xmouse;
    var _ymouse;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "PopupHexa";
    var _nValue = "000000";
    var _bUseAllStage = false;

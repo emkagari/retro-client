@@ -6,7 +6,6 @@ class dofus.graphics.gapi.ui.title.TitleItem extends ank.gapi.core.UIBasicCompon
    var _mcList;
    var _nType;
    var _oItem;
-   var addToQueue;
    function TitleItem()
    {
       super();

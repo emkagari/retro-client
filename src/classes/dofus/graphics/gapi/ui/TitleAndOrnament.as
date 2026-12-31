@@ -15,12 +15,7 @@ class dofus.graphics.gapi.ui.TitleAndOrnament extends dofus.graphics.gapi.core.D
    var _svCharacterViewer;
    var _tiSearch;
    var _winBg;
-   var addToQueue;
-   var createEmptyMovieClip;
-   var drawRoundRect;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var BACKGROUND_ALPHA = 70;
    static var BACKGROUND_COLOR = 0;
    static var TEXT_SMALL_FORMAT = new TextFormat("Verdana",10,16777215,false,false,false,null,null,"left");

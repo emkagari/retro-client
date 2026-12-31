@@ -3,12 +3,8 @@ class dofus.datacenter.TaxCollector extends dofus.datacenter.PlayableCharacter
    var _aResistances;
    var _bIsMine;
    var _oEmblem;
-   var _sCreatureGfxFile;
-   var _sCreatureGfxFileName;
    var _sGuildName;
    var _sName;
-   var api;
-   var refreshGfxFileName;
    function TaxCollector(sID, clipClass, sGfxFile, cellNum, dir, gfxID, isMine)
    {
       super();

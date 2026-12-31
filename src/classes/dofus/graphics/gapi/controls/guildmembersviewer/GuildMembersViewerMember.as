@@ -17,8 +17,6 @@ class dofus.graphics.gapi.controls.guildmembersviewer.GuildMembersViewerMember e
    var _mcOver;
    var _nOriginalLblX;
    var _oItem;
-   var _parent;
-   var addToQueue;
    var attachMovie;
    var _nIconOffset = 15;
    var ftgt = 150;

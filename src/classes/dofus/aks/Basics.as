@@ -1,7 +1,5 @@
 class dofus.aks.Basics extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    var nReferenceTime;
    static var MULTIPLE_ADMIN_COMMANDS_SPLIT_STR = " ; ";
    function Basics(oAKS, oAPI)

@@ -3,11 +3,6 @@ class dofus.graphics.gapi.controls.PlayerWeight extends dofus.graphics.gapi.core
    var _nCurrentOverWeight;
    var _nCurrentWeight;
    var _pbWeight;
-   var _sStyleName;
-   var addToQueue;
-   var api;
-   var gapi;
-   var initialized;
    static var CLASS_NAME = "PlayerWeight";
    function PlayerWeight()
    {

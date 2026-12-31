@@ -7,8 +7,6 @@ class dofus.datacenter.OfflineCharacter extends ank.battlefield.datacenter.Sprit
    var _sGuildName;
    var _sName;
    var _sOfflineType;
-   var api;
-   var id;
    var xtraClipTopAnimations = {staticL:true,staticF:true,staticR:true};
    function OfflineCharacter(sID, clipClass, sGfxFile, cellNum, dir, gfxID)
    {

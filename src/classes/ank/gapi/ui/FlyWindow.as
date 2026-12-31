@@ -1,7 +1,6 @@
 class ank.gapi.ui.FlyWindow extends ank.gapi.core.UIAdvancedComponent
 {
    var _winBackground;
-   var addToQueue;
    var initWindowContent;
    static var CLASS_NAME = "FlyWindow";
    function FlyWindow()

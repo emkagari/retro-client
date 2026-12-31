@@ -1,20 +1,13 @@
 class ank.gapi.controls.list.SelectableRow extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bEnabled;
    var _bUsed;
    var _nIndex;
    var _nItemIndex;
    var _oItem;
-   var _parent;
    var attachMovie;
    var bg_mc;
    var cellRenderer_mc;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var getStyle;
    var over_mc;
    var selected_mc;
    var _bDblClickEnabled = false;

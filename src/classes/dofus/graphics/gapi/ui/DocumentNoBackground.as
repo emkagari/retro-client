@@ -4,7 +4,6 @@ class dofus.graphics.gapi.ui.DocumentNoBackground extends dofus.graphics.gapi.co
    var _lblTitle;
    var _ldrIcon;
    var _oDoc;
-   var addToQueue;
    static var CLASS_NAME = "DocumentNoBackground";
    function DocumentNoBackground()
    {

@@ -1,7 +1,5 @@
 class dofus.aks.Conquest extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Conquest(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

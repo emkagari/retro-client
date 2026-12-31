@@ -17,9 +17,7 @@ class dofus.graphics.gapi.ui.ItemSelector extends dofus.graphics.gapi.core.Dofus
    var _txtQuantity;
    var _winBg;
    var _winItemViewer;
-   var addToQueue;
    var dispatchEvent;
-   var unloadThis;
    static var CLASS_NAME = "ItemSelector";
    function ItemSelector()
    {

@@ -3,12 +3,6 @@ class dofus.graphics.gapi.ui.AchievementRewards extends dofus.graphics.gapi.core
    var _btnAchievementRewards;
    var _btnClose;
    var _srDrag;
-   var _x;
-   var _y;
-   var addToQueue;
-   var api;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "AchievementRewards";
    function AchievementRewards()
    {

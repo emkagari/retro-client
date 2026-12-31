@@ -21,7 +21,6 @@ class dofus.graphics.gapi.controls.taxcollectorsviewer.TaxCollectorsViewerItem e
    var _mcList;
    var _oItem;
    var _vcTimer;
-   var addToQueue;
    function TaxCollectorsViewerItem()
    {
       super();

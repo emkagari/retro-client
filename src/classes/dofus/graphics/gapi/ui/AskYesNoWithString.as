@@ -1,12 +1,8 @@
 class dofus.graphics.gapi.ui.AskYesNoWithString extends ank.gapi.ui.FlyWindow
 {
    var _nInputMaxChars;
-   var _oParams;
    var _sHelp;
-   var _winBackground;
-   var api;
    var dispatchEvent;
-   var unloadThis;
    static var CLASS_NAME = "AskYesNoWithString";
    function AskYesNoWithString()
    {

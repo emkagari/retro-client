@@ -3,12 +3,8 @@ class dofus.graphics.gapi.controls.QuestionViewer extends ank.gapi.core.UIBasicC
    var _bFirstQuestion;
    var _lstResponses;
    var _oQuestion;
-   var _parent;
    var _txtQuestion;
-   var addToQueue;
    var dispatchEvent;
-   var getStyle;
-   var setSize;
    static var CLASS_NAME = "QuestionViewer";
    static var RESPONSE_HEIGHT = 30;
    static var QUESTION_RESPONSE_SPACE = 20;

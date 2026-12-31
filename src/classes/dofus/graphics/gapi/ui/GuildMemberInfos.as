@@ -20,12 +20,8 @@ class dofus.graphics.gapi.ui.GuildMemberInfos extends dofus.graphics.gapi.core.D
    var _oMember;
    var _oMemberClone;
    var _oRankNames;
-   var _parent;
    var _svCharacterViewer;
    var _winBg;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "GuildMemberInfos";
    static var SIZE = 70;
    function GuildMemberInfos()

@@ -1,22 +1,14 @@
 class ank.gapi.controls.ContainerGrid extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _aSelectedIndexes;
-   var _bEnabled;
-   var _bInitialized;
    var _eaDataProvider;
    var _eaVisibleContainers;
    var _mcMask;
    var _mcScrollContent;
    var _sbVertical;
    var _target;
-   var addToQueue;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var getStyle;
    static var CLASS_NAME = "ContainerGrid";
    var _nVisibleRowCount = 3;
    var _nVisibleColumnCount = 3;

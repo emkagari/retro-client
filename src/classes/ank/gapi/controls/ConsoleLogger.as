@@ -1,14 +1,10 @@
 class ank.gapi.controls.ConsoleLogger extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _aLogs;
    var _bShadowy;
-   var _parent;
    var _tText;
    var createTextField;
    var dispatchEvent;
-   var getStyle;
    static var CLASS_NAME = "ConsoleLogger";
    function ConsoleLogger()
    {

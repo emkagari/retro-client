@@ -5,8 +5,6 @@ class dofus.graphics.gapi.controls.season.SeasonGameplay extends dofus.graphics.
    var _txtSeasonGameplay;
    var _txtSeasonIntro;
    var _txtSeasonReward;
-   var addToQueue;
-   var api;
    static var CLASS_NAME = "SeasonProgress";
    function SeasonGameplay()
    {

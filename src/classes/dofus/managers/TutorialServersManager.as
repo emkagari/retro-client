@@ -1,7 +1,5 @@
 class dofus.managers.TutorialServersManager extends dofus.managers.ServersManager
 {
-   var addToQueue;
-   var api;
    static var _sSelf = null;
    function TutorialServersManager()
    {

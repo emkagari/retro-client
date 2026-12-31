@@ -1,7 +1,5 @@
 class dofus.aks.Ttg extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Ttg(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

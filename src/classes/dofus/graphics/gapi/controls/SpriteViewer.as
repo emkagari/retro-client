@@ -13,9 +13,6 @@ class dofus.graphics.gapi.controls.SpriteViewer extends dofus.graphics.gapi.core
    var _nInterval;
    var _oSourceSpriteData;
    var _oSpriteData;
-   var _parent;
-   var addToQueue;
-   var initialized;
    var mcOther;
    var onEnterFrame;
    static var CLASS_NAME = "SpriteViewer";

@@ -3,8 +3,6 @@ class dofus.graphics.gapi.ui.CenterText extends dofus.graphics.gapi.core.DofusAd
    var _lblWhite;
    var _mcBackground;
    var _prgbGfxLoad;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "CenterText";
    var _sText = "";
    var _bBackground = false;

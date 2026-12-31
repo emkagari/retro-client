@@ -9,10 +9,11 @@ The loader's graphics live in `src/assets/` as plain files, like its code:
 | `new/<Name>.svg` / `.png` | a graphic of ours, exported by its path in lower case: `new/ui/<Name>.svg` → `ui/<name>` |
 | `index.json` | for each shape / image: the exported symbols showing it |
 
-A shape's SVG is FFDec's, its filled paths rechained in a fixed order
-(`canonical_svg` in `tools/assets.mjs`): Ankama's compiler writes a shape's
-edges in another order at each version, and the same drawing then gives the
-same file.
+A shape's SVG is FFDec's, its filled paths and its strokes with round caps
+and joins rechained in a fixed order (`canonical_svg` in `tools/assets.mjs`):
+Ankama's compiler writes a shape's edges in another order at each version,
+and the same drawing then gives the same file. (Rechained, a stroke imports
+back as other Flash edges: a pixel of antialiasing may differ.)
 
 ## Editing a graphic
 

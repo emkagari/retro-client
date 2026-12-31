@@ -6,8 +6,6 @@ class dofus.graphics.gapi.ui.HouseIndoor extends dofus.graphics.gapi.core.DofusA
    var _mcForSale;
    var _mcHouse;
    var _mcLock;
-   var _parent;
-   var unloadThis;
    static var CLASS_NAME = "HouseIndoor";
    function HouseIndoor()
    {

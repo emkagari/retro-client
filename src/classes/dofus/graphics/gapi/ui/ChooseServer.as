@@ -17,11 +17,7 @@ class dofus.graphics.gapi.ui.ChooseServer extends dofus.graphics.gapi.core.Dofus
    var _nRemainingTime;
    var _nServerID;
    var _nServerStartIndex;
-   var _parent;
    var _txtWhy;
-   var addToQueue;
-   var api;
-   var gapi;
    var getURL;
    var gotoAndStop;
    static var CLASS_NAME = "ChooseServer";

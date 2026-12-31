@@ -2,8 +2,6 @@ class dofus.graphics.gapi.ui.PopupQuantityWithDescription extends dofus.graphics
 {
    var _aDescriptionLangKeyParams;
    var _sDescriptionLangKey;
-   var _winBackground;
-   var api;
    static var CLASS_NAME = "PopupQuantityWithDescription";
    function PopupQuantityWithDescription()
    {

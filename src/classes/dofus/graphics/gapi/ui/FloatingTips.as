@@ -8,12 +8,7 @@ class dofus.graphics.gapi.ui.FloatingTips extends dofus.graphics.gapi.core.Dofus
    var _oBounds;
    var _taTipsContent;
    var _winBackground;
-   var _x;
-   var _y;
-   var addToQueue;
-   var gapi;
    var getBounds;
-   var unloadThis;
    static var CLASS_NAME = "FloatingTips";
    static var MINIMUM_ALPHA_VALUE = 40;
    var _bDraggin = false;

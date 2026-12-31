@@ -16,8 +16,6 @@ class dofus.graphics.gapi.ui.PlayerShop extends dofus.graphics.gapi.core.DofusAd
    var _winInventory;
    var _winInventory2;
    var _winItemViewer;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "PlayerShop";
    static var DELAY_BEFORE_CAN_SWITCH_MERCHANT = 500;
    function PlayerShop()

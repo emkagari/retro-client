@@ -23,11 +23,8 @@ class dofus.graphics.gapi.controls.ConquestStatsViewer extends dofus.graphics.ga
    var _mcHuntShield;
    var _mcMalusInteractivity;
    var _oRank;
-   var _parent;
    var _pbDishonour;
    var _pbHonour;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "ConquestStatsViewer";
    function ConquestStatsViewer()
    {

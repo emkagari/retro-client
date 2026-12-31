@@ -7,7 +7,6 @@ class dofus.graphics.gapi.ui.achievements.AchievementsCategoryItem extends ank.g
    var _ldrIcon;
    var _mcList;
    var _oItem;
-   var addToQueue;
    static var X_OFFSET = 16;
    function AchievementsCategoryItem()
    {

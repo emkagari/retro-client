@@ -6,7 +6,6 @@ class dofus.graphics.gapi.controls.EvolvingItemsViewer extends dofus.graphics.ga
    var _lblLevel;
    var _lblXplTitle;
    var _oItemData;
-   var addToQueue;
    static var CLASS_NAME = "EvolvingItemsViewer";
    function EvolvingItemsViewer()
    {

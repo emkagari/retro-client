@@ -1,15 +1,11 @@
 class dofus.graphics.gapi.ui.PopupText extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _bgHidder;
-   var _oParams;
    var _sValue;
    var _winBackground;
    var _xmouse;
    var _ymouse;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "PopupText";
    var _bUseAllStage = false;
    var _nMaxChars = 20;

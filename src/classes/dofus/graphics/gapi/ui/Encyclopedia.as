@@ -16,11 +16,8 @@ class dofus.graphics.gapi.ui.Encyclopedia extends dofus.graphics.gapi.core.Dofus
    var _mcTabViewer;
    var _nSubareaInitialFilter;
    var _winBg;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "Encyclopedia";
    var _sCurrentTab = "Bestiary";
    function Encyclopedia()

@@ -9,7 +9,8 @@
  *    runnable's ids that changed), so src/assets/ and src/timeline/ keep their
  *    files and only what Ankama changed differs (and names/ ← --names dir);
  * 2. FFDec export of it, line endings LF, accessors made recompilable
- *    (tools/deob/src/source-accessors.ts);
+ *    (tools/deob/src/source-accessors.ts), the declarations FFDec adds or not
+ *    from one export to the next dropped (lib.mjs: drop_inherited_declarations);
  * 3. the previous base's hand fixes carried over: the previous base is
  *    exported the same way, and wherever src/ differs from that export (a
  *    decompiler artifact fixed by hand), the change is merged into the new
@@ -22,7 +23,9 @@
  * 7. src/timeline/… ← the new base's sprites, buttons and texts as JSON
  *    (tools/sprites.mjs); the edits of one edited for the previous base are
  *    merged into it (git merge-file); conflicts and sprites gone are listed;
- * 8. retro.json → this version.
+ * 8. retro.json → this version; base/<previous>/ removed: in the commit, git
+ *    pairs its files with base/<version>/'s (renames) and shows only what
+ *    changed, not every line of a new folder.
  *
  * The current version again (a rule added to the deobfuscator, the base
  * cleaned again: tools/deob/src/reclean.ts) is a new base like another: the
@@ -33,9 +36,9 @@
  * `node tools/manifest.mjs <version> --upstream <official loader.swf>`.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { ROOT, SRC, base, compileErrors, config, ffdec, fromFfdec, sourceFiles } from "./lib.mjs";
+import { ROOT, SRC, compileErrors, config, drop_inherited_declarations, ffdec, fromFfdec, sourceFiles } from "./lib.mjs";
 import { ASSETS, assetFiles, assetHash, changedAssets, exportGraphics, extract } from "./assets.mjs";
 import { carrySprites, changedSprites, extractSprites } from "./sprites.mjs";
 import { describe, idsJson, keepIds, renumber } from "./ids.mjs";
@@ -53,11 +56,14 @@ const cfg = config();
 const dir = join(ROOT, "base", version);
 // The previous base: retro.json's, the one src/ was exported from (the same version installed again: put aside first).
 const previous = cfg.version;
-let previousLoader = join(ROOT, "base", previous, "loader.swf");
-if (previous === version && existsSync(previousLoader)) {
+const previous_dir = join(ROOT, "base", previous);
+const previous_manifest = existsSync(join(previous_dir, "manifest.json")) ? JSON.parse(readFileSync(join(previous_dir, "manifest.json"), "utf8")) : undefined;
+// Put aside: base/<previous>/ is replaced (the same version) or removed at the end.
+let previousLoader = join(previous_dir, "loader.swf");
+if (existsSync(previousLoader)) {
   mkdirSync(join(ROOT, ".tmp"), { recursive: true });
-  copyFileSync(previousLoader, join(ROOT, ".tmp", "base-replaced.swf"));
-  previousLoader = join(ROOT, ".tmp", "base-replaced.swf");
+  copyFileSync(previousLoader, join(ROOT, ".tmp", "base-previous.swf"));
+  previousLoader = join(ROOT, ".tmp", "base-previous.swf");
 }
 mkdirSync(dir, { recursive: true });
 if (existsSync(previousLoader)) {
@@ -68,7 +74,16 @@ if (existsSync(previousLoader)) {
   writeFileSync(join(dir, "ids.json"), idsJson(ids.map));
   console.log(describe(ids));
 } else copyFileSync(runnable, join(dir, "loader.swf"));
-if (opt("--names") && resolve(opt("--names")) !== join(dir, "names")) cpSync(opt("--names"), join(dir, "names"), { recursive: true });
+// Names, keys sorted: the same ids at the same lines from one base to the next (deob.ts sorts them by votes).
+if (opt("--names") && resolve(opt("--names")) !== join(dir, "names")) {
+  mkdirSync(join(dir, "names"), { recursive: true });
+  for (const f of readdirSync(opt("--names"))) {
+    const from = join(opt("--names"), f), to = join(dir, "names", f);
+    if (!f.endsWith(".json")) { copyFileSync(from, to); continue; }
+    const json = JSON.parse(readFileSync(from, "utf8"));
+    writeFileSync(to, JSON.stringify(Object.fromEntries(Object.entries(json).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))), null, 1) + "\n");
+  }
+}
 console.log(`base/${version}/loader.swf installed`);
 
 /** FFDec export of a base (its layout), LF, accessors made recompilable: what src/ starts from. */
@@ -83,6 +98,7 @@ function exportSources(loader, tmp) {
     if (s.includes("\r\n")) writeFileSync(p, s.replace(/\r\n/g, "\n"));
   }
   execFileSync(process.execPath, [join(ROOT, "tools/deob/src/source-accessors.ts"), loader, join(exported, "__Packages")], { stdio: "inherit" });
+  drop_inherited_declarations(join(exported, "__Packages"));
   return exported;
 }
 
@@ -124,8 +140,8 @@ rmSync(out, { force: true });
 const keptAssets = join(ROOT, ".tmp", "assets-kept");
 rmSync(keptAssets, { recursive: true, force: true });
 const editedAssets = [];
-if (existsSync(ASSETS) && existsSync(join(ROOT, "base", previous, "manifest.json"))) {
-  for (const f of changedAssets(base(previous).manifest)) {
+if (existsSync(ASSETS) && previous_manifest) {
+  for (const f of changedAssets(previous_manifest)) {
     mkdirSync(dirname(join(keptAssets, f)), { recursive: true });
     copyFileSync(join(ASSETS, f), join(keptAssets, f));
     if (!f.startsWith("new/")) editedAssets.push(f);
@@ -133,8 +149,8 @@ if (existsSync(ASSETS) && existsSync(join(ROOT, "base", previous, "manifest.json
 }
 
 // Sprites, buttons and texts edited for the previous base: kept aside too.
-const editedSprites = existsSync(join(ROOT, "base", previous, "manifest.json"))
-  ? changedSprites(base(previous).manifest).map((f) => ({ file: f, text: readFileSync(join(SRC, f), "utf8") }))
+const editedSprites = previous_manifest
+  ? changedSprites(previous_manifest).map((f) => ({ file: f, text: readFileSync(join(SRC, f), "utf8") }))
   : [];
 if (editedSprites.length) {
   const keptSprites = join(ROOT, ".tmp", "sprites-kept");
@@ -188,6 +204,10 @@ rmSync(original, { recursive: true, force: true, maxRetries: 5 });
 
 const retro = JSON.parse(readFileSync(join(ROOT, "retro.json"), "utf8"));
 writeFileSync(join(ROOT, "retro.json"), JSON.stringify({ ...retro, version }, null, 2) + "\n");
+if (previous !== version && existsSync(previous_dir)) {
+  rmSync(previous_dir, { recursive: true, force: true, maxRetries: 5 });
+  console.log(`base/${previous}/ removed: base/${version}/ follows it`);
+}
 
 if (conflicts.length) console.log(`\n${conflicts.length} carried-over fix(es) in conflict: resolve the <<<<<<< markers in ${conflicts.map((f) => `src/${f}`).join(", ")}`);
 if (spriteConflicts.length) console.log(`\n${spriteConflicts.length} carried-over sprite(s) in conflict: resolve the <<<<<<< markers in ${spriteConflicts.map((c) => `src/${c.to}`).join(", ")}`);

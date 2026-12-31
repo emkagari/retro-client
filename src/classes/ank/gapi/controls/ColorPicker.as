@@ -1,7 +1,5 @@
 class ank.gapi.controls.ColorPicker extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _cSliderUpColor;
    var _mcColorsCross;
    var _mcColorsH;
@@ -12,13 +10,10 @@ class ank.gapi.controls.ColorPicker extends ank.gapi.core.UIBasicComponent
    var _nColorsWidth;
    var _nLastGradiantColor;
    var _nSliderCenterX;
-   var _parent;
    var _xmouse;
    var _ymouse;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
    static var CLASS_NAME = "ColorPicker";
    static var MATRIX_V = {matrixType:"box",x:0,y:0,w:1,h:1,r:0};
    static var MATRIX_H = {matrixType:"box",x:0,y:0,w:1,h:1,r:Math.PI / 2};

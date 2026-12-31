@@ -1,24 +1,13 @@
 class ank.gapi.controls.Window extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bInitialized;
    var _lblTitle;
    var _ldrContent;
    var _mcBackground;
    var _mcBorder;
    var _mcTitle;
-   var _x;
-   var _y;
-   var addToQueue;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var gapi;
-   var getStyle;
    var onRelease;
-   var setSize;
    var useHandCursor;
    static var CLASS_NAME = "Window";
    static var LBL_TITLE_HEIGHT = 25;

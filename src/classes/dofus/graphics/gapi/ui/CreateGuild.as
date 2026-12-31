@@ -1,6 +1,5 @@
 class dofus.graphics.gapi.ui.CreateGuild extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var _bEnabled;
    var _btnCancel;
    var _btnClose;
    var _btnCreate;
@@ -20,9 +19,6 @@ class dofus.graphics.gapi.ui.CreateGuild extends dofus.graphics.gapi.core.DofusA
    var _nUpColor;
    var _nUpID;
    var _winBg;
-   var addToQueue;
-   var enabled;
-   var gapi;
    static var CLASS_NAME = "CreateGuild";
    var _nBackDefaultColor = 14933949;
    var _nUpDefaultColor = 0;

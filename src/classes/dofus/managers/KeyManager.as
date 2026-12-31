@@ -7,8 +7,6 @@ class dofus.managers.KeyManager extends dofus.utils.ApiElement
    var _lastCtrlState;
    var _nCurrentSet;
    var _so;
-   var addToQueue;
-   var api;
    var _bIsBroadcasting = true;
    var _bPressedKeys = [];
    var _bShiftDown = false;

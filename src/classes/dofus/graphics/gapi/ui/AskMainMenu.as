@@ -1,8 +1,5 @@
 class dofus.graphics.gapi.ui.AskMainMenu extends ank.gapi.ui.FlyWindow
 {
-   var _winBackground;
-   var api;
-   var unloadThis;
    static var CLASS_NAME = "AskMainMenu";
    function AskMainMenu()
    {

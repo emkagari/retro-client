@@ -12,15 +12,8 @@ class dofus.graphics.gapi.ui.SpellViewerOnCreate extends dofus.graphics.gapi.cor
    var _nBreed;
    var _nSpellID;
    var _name;
-   var _parent;
-   var _x;
-   var _y;
-   var addToQueue;
-   var gapi;
-   var initialized;
    var onEnterFrame;
    var onRelease;
-   var unloadThis;
    static var CLASS_NAME = "SpellViewerOnCreate";
    static var SPELLS_DISPLAYED = 20;
    var _bExpanded = false;

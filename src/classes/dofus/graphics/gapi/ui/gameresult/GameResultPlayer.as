@@ -15,7 +15,6 @@ class dofus.graphics.gapi.ui.gameresult.GameResultPlayer extends ank.gapi.core.U
    var _oItems;
    var _pbXP;
    var _sXP;
-   var addToQueue;
    var api;
    static var MAX_DROPS_DISPLAYED = 10;
    function GameResultPlayer()

@@ -1,7 +1,6 @@
 class dofus.graphics.gapi.controls.AchievementScore extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _txtScore;
-   var addToQueue;
    static var CLASS_NAME = "AchievementScore";
    function AchievementScore()
    {

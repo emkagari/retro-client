@@ -1,10 +1,7 @@
 class dofus.graphics.gapi.ui.AskOk extends ank.gapi.ui.FlyWindow
 {
    var _sText;
-   var _winBackground;
-   var api;
    var dispatchEvent;
-   var unloadThis;
    static var CLASS_NAME = "AskOk";
    function AskOk()
    {

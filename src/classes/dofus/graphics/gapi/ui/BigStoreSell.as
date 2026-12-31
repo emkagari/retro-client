@@ -40,8 +40,6 @@ class dofus.graphics.gapi.ui.BigStoreSell extends dofus.graphics.gapi.core.Dofus
    var _winInventory;
    var _winInventory2;
    var _winItemViewer;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "BigStoreSell";
    function BigStoreSell()
    {

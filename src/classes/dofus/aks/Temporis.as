@@ -2,8 +2,6 @@ class dofus.aks.Temporis extends dofus.aks.Handler
 {
    var _temporisEpisodeThree;
    var _temporisEpisodeTwo;
-   var aks;
-   var api;
    function Temporis(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

@@ -1,7 +1,5 @@
 class dofus.aks.SecureForgemagusCraft extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    var CONTAINER_IDX_CRAFTER_INVENTORY = 1;
    var CONTAINER_IDX_CUSTOMER_INVENTORY = 2;
    var CONTAINER_IDX_BAG = 3;

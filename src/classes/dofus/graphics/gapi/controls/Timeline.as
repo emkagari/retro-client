@@ -2,11 +2,7 @@ class dofus.graphics.gapi.controls.Timeline extends dofus.graphics.gapi.core.Dof
 {
    var _aTs;
    var _btnOpenClose;
-   var _parent;
    var _vcChrono;
-   var addToQueue;
-   var createEmptyMovieClip;
-   var gapi;
    var layout_mc;
    static var CLASS_NAME = "Timeline";
    static var ITEM_WIDTH = 34;

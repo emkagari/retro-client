@@ -2,8 +2,6 @@ class dofus.graphics.gapi.ui.PayZone extends dofus.graphics.gapi.core.DofusAdvan
 {
    var _btnInfos;
    var _nDialogID;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "PayZone";
    function PayZone()
    {

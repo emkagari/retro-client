@@ -5,9 +5,7 @@ class dofus.graphics.gapi.ui.bigstore.BigStorePricesGrid extends ank.gapi.core.U
    var _dgPrices;
    var _nSelectedPriceIndex;
    var _nSelectedPriceItemID;
-   var _parent;
    var _sLastMonsterID;
-   var addToQueue;
    var api;
    static var CLASS_NAME = "BigStorePricesGrid";
    function BigStorePricesGrid()

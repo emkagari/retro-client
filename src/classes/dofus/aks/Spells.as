@@ -1,7 +1,5 @@
 class dofus.aks.Spells extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Spells(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

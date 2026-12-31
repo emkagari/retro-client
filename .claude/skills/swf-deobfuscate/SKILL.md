@@ -179,6 +179,9 @@ changes nothing but ids:
    means characters weren't found again, say so) and what it lists as not
    carried over or in conflict; after the baseline, `test-assets.mjs
    --update` and `test-sprites.mjs` must pass (docs/ASSETS.md, docs/SPRITES.md).
+   It removes `base/<previous>/`: the commit shows the base's files as
+   renamed with only what changed (`git show --stat -M` to check). A commit
+   adding tens of thousands of lines of identical content is a bug to fix.
 4. If it breaks, have the user try `clean.swf` too: clean works → a renaming
    trap (find the new kind of named place, extend `renameTimeline` /
    `check-runnable.ts`); clean fails → cleaning (§ 6). Ask how far it gets

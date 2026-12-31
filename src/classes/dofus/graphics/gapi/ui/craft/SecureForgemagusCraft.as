@@ -50,10 +50,6 @@ class dofus.graphics.gapi.ui.craft.SecureForgemagusCraft extends dofus.graphics.
    var _winHistory;
    var _winInventory;
    var _winItemViewer;
-   var addToQueue;
-   var api;
-   var gapi;
-   var setMovieClipTransform;
    static var CLASS_NAME = "ForgemagusCraft";
    static var GRID_CONTAINER_WIDTH = 38;
    static var READY_COLOR = {ra:70,rb:0,ga:70,gb:0,ba:70,bb:0};

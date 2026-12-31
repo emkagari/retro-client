@@ -10,9 +10,6 @@ class dofus.graphics.gapi.ui.Tips extends dofus.graphics.gapi.core.DofusAdvanced
    var _parentRef;
    var _txtTip;
    var _winBg;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "Tips";
    var _bSOEnabled = true;
    var _nCurrentID = 0;

@@ -7,7 +7,6 @@ class dofus.graphics.gapi.controls.chat.ShortcutsChatReplacementPanel extends do
    var _mcMiniMapMask;
    var _mouseShortcuts;
    var _oSpriteData;
-   var addToQueue;
    var attachMovie;
    var getNextHighestDepth;
    static var CLASS_NAME = "ShortcutsChatReplacementPanel";

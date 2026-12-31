@@ -1,10 +1,6 @@
 class ank.gapi.controls.DraggableButton extends ank.gapi.controls.Button
 {
    var _alpha;
-   var _sIcon;
-   var addToQueue;
-   var dispatchEvent;
-   var gapi;
    var trackAsMenu;
    var _bHighlightFront = true;
    var _bDragging = false;

@@ -9,7 +9,6 @@ class dofus.graphics.gapi.controls.Heart extends ank.gapi.core.UIBasicComponent
    var _txtMax;
    var _txtPercent;
    var _txtValue;
-   var addToQueue;
    var gotoAndStop;
    var stop;
    static var CLASS_NAME = "Heart";

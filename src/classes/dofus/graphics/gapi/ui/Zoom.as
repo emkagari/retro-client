@@ -5,8 +5,6 @@ class dofus.graphics.gapi.ui.Zoom extends dofus.graphics.gapi.core.DofusAdvanced
    var _nYScreenPos;
    var _visible;
    var _vsZoom;
-   var addToQueue;
-   var createEmptyMovieClip;
    var getNextHighestDepth;
    static var CLASS_NAME = "Zoom";
    function Zoom()

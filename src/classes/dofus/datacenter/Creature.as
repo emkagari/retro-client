@@ -1,15 +1,8 @@
 class dofus.datacenter.Creature extends dofus.datacenter.PlayableCharacter
 {
-   var CharacteristicsManager;
    var _aResistances;
-   var _gfxID;
    var _nNameID;
    var _nPowerLevel;
-   var _sCreatureGfxFile;
-   var _sCreatureGfxFileName;
-   var api;
-   var dispatchEvent;
-   var refreshGfxFileName;
    var _bHasAlreadyAppeared = false;
    function Creature(sID, clipClass, sGfxFile, cellNum, dir, gfxID)
    {

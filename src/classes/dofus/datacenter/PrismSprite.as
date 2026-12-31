@@ -2,10 +2,6 @@ class dofus.datacenter.PrismSprite extends dofus.datacenter.PlayableCharacter
 {
    var _aAlignment;
    var _nLinkedMonsterId;
-   var _sCreatureGfxFile;
-   var _sCreatureGfxFileName;
-   var api;
-   var refreshGfxFileName;
    function PrismSprite(sID, clipClass, sGfxFile, cellNum, dir, gfxID)
    {
       super();

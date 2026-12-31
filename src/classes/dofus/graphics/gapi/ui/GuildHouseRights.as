@@ -30,8 +30,6 @@ class dofus.graphics.gapi.ui.GuildHouseRights extends dofus.graphics.gapi.core.D
    var _lblSafesAccessTitle;
    var _mcMask;
    var _winBackground;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "GuildHouseRights";
    function GuildHouseRights()
    {

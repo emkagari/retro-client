@@ -9,7 +9,6 @@ class dofus.graphics.gapi.ui.achievements.AchievementItem extends dofus.graphics
    var _ldrIcon;
    var _mcUI;
    var _oData;
-   var addToQueue;
    var gotoAndStop;
    function AchievementItem()
    {

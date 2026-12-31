@@ -4,9 +4,6 @@ class dofus.graphics.battlefield.EffectsOverHead extends dofus.graphics.gapi.cor
    var _aEffectsQty;
    var _mcEffects;
    var _oSprite;
-   var _x;
-   var addToQueue;
-   var createEmptyMovieClip;
    static var ICON_WIDTH = 20;
    function EffectsOverHead(oSprite)
    {

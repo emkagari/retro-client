@@ -8,7 +8,6 @@ class dofus.graphics.gapi.ui.mountstorage.MountStorageMountItem extends ank.gapi
    var _mcSexMan;
    var _mcSexWoman;
    var _oItem;
-   var addToQueue;
    function MountStorageMountItem()
    {
       super();

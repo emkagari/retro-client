@@ -2,9 +2,6 @@ class dofus.graphics.gapi.controls.mountviewer.MountViewerEffects extends dofus.
 {
    var _lstList;
    var _oMount;
-   var addToQueue;
-   var api;
-   var initialized;
    function MountViewerEffects()
    {
       super();

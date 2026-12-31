@@ -1,8 +1,6 @@
 class dofus.graphics.gapi.ui.SurveyNotification extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _btn;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "SurveyNotification";
    function SurveyNotification()
    {

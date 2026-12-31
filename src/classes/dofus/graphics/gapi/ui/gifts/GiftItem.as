@@ -7,8 +7,6 @@ class dofus.graphics.gapi.ui.gifts.GiftItem extends ank.gapi.core.UIBasicCompone
    var _mcList;
    var _oItem;
    var _txtDescription;
-   var addToQueue;
-   var gapi;
    function GiftItem()
    {
       super();

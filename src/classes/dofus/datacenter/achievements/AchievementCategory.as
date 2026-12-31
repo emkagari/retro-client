@@ -8,7 +8,6 @@ class dofus.datacenter.achievements.AchievementCategory extends dofus.utils.ApiE
    var _nIconID;
    var _nParentCategory;
    var _sName;
-   var api;
    var dispatchEvent;
    function AchievementCategory(nID)
    {

@@ -101,14 +101,15 @@ its final name (an accessor `__set__x` those of `function set x`). Look-alike
 members — setters of one line, `this._x = v` — would otherwise be paired by
 chance, each named after another's parameters (1.49.9: 59 setters).
 
-`--ref` is the previous version's sources: once step 3 has replaced `src/`,
-redoing this step needs them from git —
-`git archive HEAD src/classes | tar -x -C .tmp/ref` then `--ref .tmp/ref/src/classes`.
+`--ref` is the previous version's sources: once step 3 has replaced `src/`
+and removed `base/<previous>/`, redoing this step needs both from git —
+`git archive HEAD src/classes base/1.49.8/names | tar -x -C .tmp/ref`, then
+`--ref .tmp/ref/src/classes` and `PREV=.tmp/ref/base/1.49.8/names/applied.json`.
 
 ## 3. Install the base and its sources
 
 ```bash
-mkdir -p .tmp/names && cp .tmp/deob-1.50.0/{names,accessors,by-role}.json .tmp/names/
+mkdir -p .tmp/names && cp .tmp/deob-1.50.0/{accessors,by-role}.json .tmp/names/
 cp .tmp/deob-1.50.0/runnable.names.json .tmp/names/applied.json     # the next upgrade's $PREV
 node tools/new-base.mjs 1.50.0 .tmp/deob-1.50.0/runnable.swf --upstream $OFFICIAL --names .tmp/names
 ```
@@ -131,10 +132,11 @@ button's record, a text's font, a shape's bitmap), then by its content, then
 by its place among the definitions; a new one takes an id above any used. It
 prints how many it found each way (1.49.7 → 1.49.8: 3 696 kept, 1 new, 2
 gone). `base/1.50.0/ids.json` lists the runnable's ids that changed (to find
-a character of the official client in the base). The diff then shows what
-Ankama changed. When Ankama's compiler re-encodes its shapes, more than
-half come back as the same SVG (docs/ASSETS.md; 1.49.10: 229 of 402); the
-rest differ by a twip here and there, or in the order of their paths: that's
+a character of the official client in the base), in runs: `"252-260": 248`
+is 252 → 248 … 260 → 256. The diff then shows what
+Ankama changed. When Ankama's compiler re-encodes its shapes, most
+come back as the same SVG (docs/ASSETS.md; 1.50.1: 149 of 183); the rest
+differ by a twip here and there, or in the order of their paths: that's
 theirs.
 
 It also extracts the new base's graphics (`src/assets/`, docs/ASSETS.md) and
@@ -153,15 +155,21 @@ node tools/package.mjs --run            # the base alone: must play like the off
 git add -A && git commit -m "Upstream 1.50.0"
 ```
 
-Keep `base/<previous>/` until main is merged and tested; remove it after.
+`new-base.mjs` removes `base/<previous>/` (set aside in `.tmp/` while it
+runs): git pairs its files with `base/1.50.0/`'s, so the commit shows the
+base's renames and what changed in them — not 60 000 lines of a new folder.
+For that, the base's files keep a stable order: `names/*.json` sorted by id
+(`deob.ts` writes them by votes), `ids.json` in runs; the matcher's
+`names.json` (votes that move at each version) stays in `.tmp/deob-<v>/`.
+The previous base stays in git history (`git show HEAD~1:base/<previous>/…`).
 
 **The deobfuscator improved** (a cleaning rule added in `tools/deob/src/clean.ts`):
 the current base can take it without a new deobfuscation — cleaned again,
 then installed again like a new base (its hand fixes carried over):
 
 ```bash
-node tools/deob/src/reclean.ts base/1.49.7/loader.swf .tmp/reclean.swf
-node tools/new-base.mjs 1.49.7 .tmp/reclean.swf --upstream $OFFICIAL
+node tools/deob/src/reclean.ts base/1.50.0/loader.swf .tmp/reclean.swf
+node tools/new-base.mjs 1.50.0 .tmp/reclean.swf --upstream $OFFICIAL
 ```
 
 then the rest of this section, from `git add`. Do it on the oldest base the

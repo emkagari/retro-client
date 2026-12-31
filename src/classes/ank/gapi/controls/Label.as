@@ -1,26 +1,16 @@
 class ank.gapi.controls.Label extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _bEnableOverEvents;
    var _bHTML;
    var _bSettingNewText;
    var _mcDot;
    var _mcOverEvent;
-   var _parent;
    var _sText;
    var _tDotText;
    var _tText;
    var _tfFormatter;
-   var createEmptyMovieClip;
    var createTextField;
    var dispatchEvent;
-   var drawRoundRect;
-   var gapi;
-   var getStyle;
-   var height;
-   var setSize;
-   var width;
    static var CLASS_NAME = "Label";
    var _sTextfiledType = "dynamic";
    var _bMultiline = false;

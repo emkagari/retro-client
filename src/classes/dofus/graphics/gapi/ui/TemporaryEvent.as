@@ -7,10 +7,7 @@ class dofus.graphics.gapi.ui.TemporaryEvent extends dofus.graphics.gapi.core.Dof
    var _txtEndDate;
    var _txtProgression;
    var _txtTitle;
-   var addToQueue;
-   var gapi;
    var gotoAndStop;
-   var unloadThis;
    static var CLASS_NAME = "TemporaryEvent";
    static var REWARDS_MAX_INDEX = 6;
    function TemporaryEvent()

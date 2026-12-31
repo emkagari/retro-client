@@ -10,8 +10,6 @@ class dofus.graphics.gapi.ui.ChallengeMenu extends dofus.graphics.gapi.core.Dofu
    var _mcTick;
    var _sLabelCancel;
    var _sLabelReady;
-   var addToQueue;
-   var api;
    static var CLASS_NAME = "ChallengeMenu";
    static var X_OFFSET = 90;
    function ChallengeMenu()

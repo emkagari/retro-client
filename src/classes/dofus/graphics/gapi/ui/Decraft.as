@@ -18,8 +18,6 @@ class dofus.graphics.gapi.ui.Decraft extends dofus.graphics.gapi.core.DofusAdvan
    var _winInventory;
    var _winInventory2;
    var _winItemViewer;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "Decraft";
    function Decraft()
    {

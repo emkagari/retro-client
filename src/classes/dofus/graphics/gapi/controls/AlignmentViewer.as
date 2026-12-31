@@ -7,9 +7,7 @@ class dofus.graphics.gapi.controls.AlignmentViewer extends dofus.graphics.gapi.c
    var _mcAlignment;
    var _mcTab;
    var _mcTabPlacer;
-   var _parent;
    var _pbAlignment;
-   var addToQueue;
    var attachMovie;
    var getNextHighestDepth;
    static var CLASS_NAME = "AlignmentViewer";

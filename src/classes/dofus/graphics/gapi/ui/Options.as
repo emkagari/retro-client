@@ -20,16 +20,12 @@ class dofus.graphics.gapi.ui.Options extends dofus.graphics.gapi.core.DofusAdvan
    var _mcMask;
    var _mcPlacer;
    var _mcTabViewer;
-   var _parent;
    var _sCurrentTab;
    var _sbOptions;
    var _target;
    var _winBackground;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "Options";
    static var SCROLL_BY = 20;
    function Options()

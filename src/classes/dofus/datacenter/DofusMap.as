@@ -1,9 +1,7 @@
 class dofus.datacenter.DofusMap extends ank.battlefield.datacenter.Map
 {
    var aTacticColorsRGB;
-   var api;
    var eaMountParks;
-   var id;
    function DofusMap(nID)
    {
       super(nID);

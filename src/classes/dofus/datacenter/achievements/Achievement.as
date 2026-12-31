@@ -14,7 +14,6 @@ class dofus.datacenter.achievements.Achievement extends dofus.utils.ApiElement
    var _sCustomDescription;
    var _sDescription;
    var _sName;
-   var api;
    var dispatchEvent;
    static var MONSTER_TYPES;
    var _bRewardsClaimed = true;

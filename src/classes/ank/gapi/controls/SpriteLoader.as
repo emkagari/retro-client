@@ -5,11 +5,7 @@ class ank.gapi.controls.SpriteLoader extends ank.gapi.controls.Loader
    var _bFlip;
    var _oSpriteData;
    var _sAnimation;
-   var _visible;
-   var addToQueue;
    var api;
-   var dispatchEvent;
-   var holder_mc;
    static var CLASS_NAME = "SpriteLoader";
    static var BASE_SIZE = 100;
    var _bLoaded = false;

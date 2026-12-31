@@ -1,19 +1,10 @@
 class dofus.graphics.gapi.controls.ListInventoryViewer extends dofus.graphics.gapi.controls.InventoryViewerWithAllFilter
 {
-   var _cbTypes;
    var _currentOverRow;
-   var _lblKama;
    var _lstInventory;
    var _mcKamaSymbol;
    var _mcLstPlacer;
-   var _oDataViewer;
-   var _oKamasProvider;
-   var addToQueue;
-   var api;
    var attachMovie;
-   var dispatchEvent;
-   var initialized;
-   var kamaChanged;
    static var CLASS_NAME = "ListInventoryViewer";
    var _bDisplayKama = true;
    var _bDisplayPrices = true;

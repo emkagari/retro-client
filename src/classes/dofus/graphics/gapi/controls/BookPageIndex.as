@@ -3,9 +3,7 @@ class dofus.graphics.gapi.controls.BookPageIndex extends dofus.graphics.gapi.cor
    var _lblIndex;
    var _lstChapters;
    var _oPage;
-   var addToQueue;
    var dispatchEvent;
-   var initialized;
    static var CLASS_NAME = "BookPageIndex";
    function BookPageIndex()
    {

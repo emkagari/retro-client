@@ -1,8 +1,5 @@
 class dofus.aks.extend.GameIn extends dofus.aks.Handler
 {
-   var addToQueue;
-   var aks;
-   var api;
    var _aGameSpriteLeftHistory = [];
    function GameIn(oAKS, oAPI)
    {

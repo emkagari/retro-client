@@ -7,12 +7,9 @@ class dofus.graphics.gapi.ui.HouseSale extends dofus.graphics.gapi.core.DofusAdv
    var _lblPrice;
    var _mcPrice;
    var _oHouse;
-   var _parent;
    var _txtDescription;
    var _txtPrice;
    var _winBackground;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "HouseSale";
    function HouseSale()
    {

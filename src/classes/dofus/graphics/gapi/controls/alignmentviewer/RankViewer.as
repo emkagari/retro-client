@@ -14,12 +14,9 @@ class dofus.graphics.gapi.controls.alignmentviewer.RankViewer extends dofus.grap
    var _mcPvpActive;
    var _mcPvpInactive;
    var _oRank;
-   var _parent;
    var _pbDisgrace;
    var _pbHonour;
    var _txtInfos;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "RankViewer";
    function RankViewer()
    {

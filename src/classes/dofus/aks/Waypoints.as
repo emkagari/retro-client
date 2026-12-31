@@ -1,7 +1,5 @@
 class dofus.aks.Waypoints extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Waypoints(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

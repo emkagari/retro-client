@@ -1,17 +1,12 @@
 class ank.gapi.controls.CircleChrono extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _mcLeft;
    var _mcRight;
    var _nIntervalID;
    var _nMaxTime;
    var _nTimerValue;
-   var addToQueue;
    var attachMovie;
    var dispatchEvent;
-   var getStyle;
-   var setMovieClipColor;
    static var CLASS_NAME = "CircleChrono";
    var _sBackgroundLink = "CircleChronoHalfDefault";
    var _nFinalCountDownTrigger = 5;

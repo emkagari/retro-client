@@ -10,10 +10,7 @@ class dofus.graphics.gapi.controls.FightChallengeViewer extends ank.gapi.core.UI
    var _mcState;
    var _taDesc;
    var _winBg;
-   var addToQueue;
-   var api;
    var challenge;
-   var gapi;
    var unloadMovie;
    var _lastShowAsk = 0;
    function FightChallengeViewer()

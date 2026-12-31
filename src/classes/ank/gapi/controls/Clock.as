@@ -1,7 +1,5 @@
 class ank.gapi.controls.Clock extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _bHoursLoaded;
    var _bMinutesLoaded;
    var _ldrArrowHours;
@@ -11,10 +9,8 @@ class ank.gapi.controls.Clock extends ank.gapi.core.UIBasicComponent
    var _nMinutes;
    var _oUpdateFunction;
    var _sBackground;
-   var addToQueue;
    var attachMovie;
    var dispatchEvent;
-   var initialized;
    static var CLASS_NAME = "Clock";
    var _sArrowMinutes = false;
    var _sArrowHours = false;

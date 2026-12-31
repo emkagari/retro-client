@@ -1,7 +1,5 @@
 class dofus.aks.TemporaryEvent extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function TemporaryEvent(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

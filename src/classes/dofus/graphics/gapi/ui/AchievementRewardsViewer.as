@@ -5,9 +5,6 @@ class dofus.graphics.gapi.ui.AchievementRewardsViewer extends dofus.graphics.gap
    var _btnGetAll;
    var _lblRemaining;
    var _lstAchievements;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "AchievementRewardsViewer";
    function AchievementRewardsViewer()
    {

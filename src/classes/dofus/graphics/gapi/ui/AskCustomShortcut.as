@@ -6,9 +6,6 @@ class dofus.graphics.gapi.ui.AskCustomShortcut extends ank.gapi.ui.FlyWindow
    var _sAscii;
    var _sDescription;
    var _sShortcutCode;
-   var _winBackground;
-   var api;
-   var unloadThis;
    static var CLASS_NAME = "AskCustomShortcut";
    function AskCustomShortcut()
    {

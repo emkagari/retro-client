@@ -1,10 +1,7 @@
 class dofus.graphics.gapi.ui.AskAlertServer extends ank.gapi.ui.FlyWindow
 {
    var _sText;
-   var _winBackground;
-   var api;
    var dispatchEvent;
-   var unloadThis;
    static var CLASS_NAME = "AskAlertServer";
    var _bHideNext = false;
    function AskAlertServer()

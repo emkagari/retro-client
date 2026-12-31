@@ -13,9 +13,6 @@ class dofus.graphics.gapi.controls.temporis.TemporisGeneral extends dofus.graphi
    var _circleTempotons;
    var _lblProgressionTitle;
    var _lblRewards;
-   var addToQueue;
-   var api;
-   var gapi;
    static var CLASS_NAME = "TemporisGeneral";
    static var TEMPOTON_ID = 20064;
    function TemporisGeneral()

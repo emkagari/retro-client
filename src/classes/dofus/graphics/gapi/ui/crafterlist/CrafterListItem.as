@@ -11,7 +11,6 @@ class dofus.graphics.gapi.ui.crafterlist.CrafterListItem extends ank.gapi.core.U
    var _ldrGuild;
    var _mcList;
    var _oItem;
-   var addToQueue;
    function CrafterListItem()
    {
       super();

@@ -6,11 +6,6 @@ class dofus.graphics.gapi.ui.ChooseItemSkin extends dofus.graphics.gapi.core.Dof
    var _cisItem;
    var _oItem;
    var _win;
-   var addToQueue;
-   var api;
-   var gapi;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "ChooseItemSkin";
    function ChooseItemSkin()
    {

@@ -5,7 +5,6 @@ class dofus.graphics.gapi.ui.Indicator extends dofus.graphics.gapi.core.DofusAdv
    var _mcArrowShadow;
    var _mcLight;
    var attachMovie;
-   var gapi;
    static var CLASS_NAME = "Indicator";
    static var SHADOW_OFFSET = 3;
    static var SHADOW_TRANSFORM = {ra:0,rb:0,ga:0,gb:0,ba:0,bb:0,aa:40,ab:0};

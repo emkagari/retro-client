@@ -6,7 +6,6 @@ class dofus.graphics.gapi.ui.temporis3.SubwayItem extends dofus.graphics.gapi.co
    var _mcKamas;
    var _mcList;
    var _oItem;
-   var addToQueue;
    function SubwayItem()
    {
       super();

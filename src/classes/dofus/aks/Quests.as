@@ -1,7 +1,5 @@
 class dofus.aks.Quests extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Quests(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

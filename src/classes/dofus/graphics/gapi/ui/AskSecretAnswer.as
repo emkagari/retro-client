@@ -1,9 +1,6 @@
 class dofus.graphics.gapi.ui.AskSecretAnswer extends ank.gapi.ui.FlyWindow
 {
    var _char;
-   var _winBackground;
-   var api;
-   var unloadThis;
    static var CLASS_NAME = "AskSecretAnswer";
    var isConfirming = false;
    function AskSecretAnswer()

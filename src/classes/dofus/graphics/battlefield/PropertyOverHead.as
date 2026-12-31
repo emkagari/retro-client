@@ -3,7 +3,6 @@ class dofus.graphics.battlefield.PropertyOverHead extends dofus.graphics.battlef
    var _txtOwnerName;
    var _txtPropertyName;
    var attachMovie;
-   var createEmptyMovieClip;
    var createTextField;
    var getNextHighestDepth;
    static var EMBLEM_SIZE = 11;

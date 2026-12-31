@@ -4,10 +4,7 @@ class dofus.graphics.gapi.ui.AskLinkWarning extends dofus.graphics.gapi.core.Dof
    var _sText;
    var _txtText;
    var _winBackground;
-   var addToQueue;
    var dispatchEvent;
-   var params;
-   var unloadThis;
    static var CLASS_NAME = "AskLinkWarning";
    function AskLinkWarning()
    {

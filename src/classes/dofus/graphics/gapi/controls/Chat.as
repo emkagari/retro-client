@@ -9,14 +9,10 @@ class dofus.graphics.gapi.controls.Chat extends dofus.graphics.gapi.core.DofusAd
    var _mcMiniMapReplacementPanel;
    var _mcReplacementPanel;
    var _mcReplacementPanelMask;
-   var _parent;
    var _replacementPanelsManager;
    var _sSmileys;
    var _txtChat;
-   var _y;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
    static var CLASS_NAME = "Chat";
    static var OPEN_OFFSET = 350;
    static var XTRA_MASK_OPEN_OFFSET = 300;

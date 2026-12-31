@@ -3,8 +3,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterCheckViewer extend
    var _btnCheck;
    var _lblContent;
    var _oData;
-   var addToQueue;
-   var api;
    var dispatchEvent;
    function FilterCheckViewer()
    {

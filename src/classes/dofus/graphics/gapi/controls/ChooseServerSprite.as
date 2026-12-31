@@ -1,6 +1,5 @@
 class dofus.graphics.gapi.controls.ChooseServerSprite extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var _bEnabled;
    var _ctrServerState;
    var _lblName;
    var _lblNumChar;
@@ -11,15 +10,8 @@ class dofus.graphics.gapi.controls.ChooseServerSprite extends dofus.graphics.gap
    var _mcNumChar;
    var _mcSelect;
    var _nServerID;
-   var _parent;
-   var addToQueue;
    var attachMovie;
    var dispatchEvent;
-   var enabled;
-   var gapi;
-   var getStyle;
-   var initialized;
-   var setMovieClipTransform;
    static var CLASS_NAME = "ChooseServerSprite";
    static var MAX_CHARS_DISPLAYED = 5;
    var _bSelected = false;

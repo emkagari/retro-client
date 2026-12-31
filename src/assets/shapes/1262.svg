@@ -14,7 +14,7 @@
     <path d="M45.55 196.25 L45.55 69.25 L699.55 69.25 L699.55 196.25 L45.55 196.25" ffdec:fill-bitmapId="1261" fill-rule="evenodd" style="fill:url(#PatternID_1262_1)"/>
     <path d="M43.3 67.45 L43.3 95.15 L54.2 75.05 L70.35 67.45 L43.3 67.45 M676.8 67.45 L686.0 71.4 L696.15 79.2 L702.35 96.7 L703.8 92.65 L703.8 67.45 L676.8 67.45" fill="#29261f" fill-rule="evenodd" stroke="none"/>
     <path d="M43.3 196.1 L43.3 95.15 L54.2 75.05 L70.35 67.45 L676.8 67.45 L686.0 71.4 L696.15 79.2 L702.35 96.7 L703.8 92.65 L703.8 196.1 L43.3 196.1" fill="#000000" fill-opacity="0.33333334" fill-rule="evenodd" stroke="none"/>
-    <path d="M45.0 218.35 L45.0 97.05 Q45.9 68.9 74.65 68.05 L120.5 68.1 120.7 68.1 670.85 68.3 Q699.6 69.15 700.5 97.3 L700.5 218.35" fill="none" stroke="#796f5a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+    <path d="M45.0 218.35 L45.0 97.05 Q45.9 68.9 74.65 68.05 L120.5 68.1 L120.7 68.1 L670.85 68.3 Q699.6 69.15 700.5 97.3 L700.5 218.35" fill="none" stroke="#796f5a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
   </g>
   <defs>
     <linearGradient gradientTransform="matrix(-0.0541, -0.0871, 0.1073, -0.072, 93.35, 236.15)" gradientUnits="userSpaceOnUse" id="gradient0" spreadMethod="pad" x1="-819.2" x2="819.2">

@@ -16,11 +16,8 @@ class dofus.graphics.gapi.ui.Quests extends dofus.graphics.gapi.core.DofusAdvanc
    var _uiDailyQuests;
    var _winBg;
    var _winBgViewer;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "Quests";
    function Quests()
    {

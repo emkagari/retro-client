@@ -9,10 +9,7 @@ class dofus.graphics.gapi.ui.JoinFriend extends dofus.graphics.gapi.core.DofusAd
    var _lblTitle;
    var _mcJoinButton;
    var _nRemainingTime;
-   var _parent;
    var _tiSearch;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "JoinFriend";
    static var SEARCH_DELAY = 500;
    function JoinFriend()

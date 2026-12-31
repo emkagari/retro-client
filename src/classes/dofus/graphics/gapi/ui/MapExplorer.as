@@ -33,14 +33,9 @@ class dofus.graphics.gapi.ui.MapExplorer extends dofus.graphics.gapi.core.DofusA
    var _sPointer;
    var _vsZoom;
    var _winBg;
-   var addToQueue;
-   var api;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
    var label;
-   var setMovieClipTransform;
-   var unloadThis;
    static var CLASS_NAME = "MapExplorer";
    static var OVER_TRIANGLE_TRANSFORM = {ra:0,rb:255,ga:0,gb:102,ba:0,bb:0};
    static var OUT_TRIANGLE_TRANSFORM = {ra:0,rb:184,ga:0,gb:177,ba:0,bb:143};

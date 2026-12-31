@@ -8,7 +8,6 @@ class dofus.graphics.gapi.controls.ClassInfosViewer extends dofus.graphics.gapi.
    var _nClassID;
    var _txtDescription;
    var _txtSpellDescription;
-   var addToQueue;
    static var CLASS_NAME = "ClassInfosViewer";
    function ClassInfosViewer()
    {

@@ -5,7 +5,6 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaEquipmentsViewer ext
    var _filtersList;
    var _lblCount;
    var _mcEncyclopedia;
-   var addToQueue;
    var attachMovie;
    var getNextHighestDepth;
    static var _eaData;

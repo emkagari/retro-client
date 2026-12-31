@@ -1,6 +1,5 @@
 class dofus.aks.Party extends dofus.aks.Handler
 {
-   var api;
    function Party(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

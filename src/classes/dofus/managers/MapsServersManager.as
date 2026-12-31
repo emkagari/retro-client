@@ -1,8 +1,5 @@
 class dofus.managers.MapsServersManager extends dofus.managers.ServersManager
 {
-   var addToQueue;
-   var api;
-   var loadData;
    static var _sSelf = null;
    var _lastLoadedMap = undefined;
    var _aKeys = [];

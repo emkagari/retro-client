@@ -1,9 +1,7 @@
 class dofus.datacenter.SecureCraftExchange extends dofus.datacenter.Exchange
 {
-   var _eaCoopGarbage;
    var _eaPayGarbage;
    var _eaPayIfSuccessGarbage;
-   var dispatchEvent;
    var _nPayKama = 0;
    var _nPayIfSuccessKama = 0;
    function SecureCraftExchange(nDistantPlayerID)

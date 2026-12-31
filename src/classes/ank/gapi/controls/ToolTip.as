@@ -1,23 +1,12 @@
 class ank.gapi.controls.ToolTip extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var __height;
-   var __width;
    var _mcBackground;
-   var _oParams;
    var _sText;
    var _tfText;
    var _tfTextFormat;
    var _visible;
-   var _x;
-   var _y;
-   var addToQueue;
    var cacheAsBitmap;
-   var createEmptyMovieClip;
-   var drawRoundRect;
-   var getStyle;
-   var initialized;
    var removeMovieClip;
-   var setSize;
    static var CLASS_NAME = "ToolTip";
    static var MAX_WIDTH = 250;
    static var OFFSET = 14;

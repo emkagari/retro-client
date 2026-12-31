@@ -1,6 +1,5 @@
 class dofus.aks.ModReport extends dofus.aks.Handler
 {
-   var api;
    function ModReport(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

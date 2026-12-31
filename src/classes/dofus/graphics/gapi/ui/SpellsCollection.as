@@ -82,11 +82,8 @@ class dofus.graphics.gapi.ui.SpellsCollection extends dofus.graphics.gapi.core.D
    var _tiFromLevel;
    var _tiSearch;
    var _tiToLevel;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "SpellsCollection";
    static var SPELLS_CATEGORY_TR2_BREED = 10;
    static var SPELLS_CATEGORY_TR2_COMMON = 11;

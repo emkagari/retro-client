@@ -7,9 +7,6 @@ class dofus.graphics.gapi.controls.Emblem extends ank.gapi.core.UIBasicComponent
    var _nUpColor;
    var _sBackFile;
    var _sUpFile;
-   var addToQueue;
-   var initialized;
-   var setMovieClipColor;
    static var CLASS_NAME = "Emblem";
    var _bShadow = false;
    function Emblem()

@@ -3,10 +3,7 @@ class dofus.graphics.gapi.ui.AskOkWait extends ank.gapi.ui.FlyWindow
    var _nInterval;
    var _nWaitClosureDuration;
    var _sText;
-   var _winBackground;
-   var api;
    var dispatchEvent;
-   var unloadThis;
    static var CLASS_NAME = "AskOkWait";
    function AskOkWait()
    {

@@ -1,7 +1,5 @@
 class dofus.aks.Fights extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Fights(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

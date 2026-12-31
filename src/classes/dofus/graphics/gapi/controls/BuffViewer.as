@@ -5,7 +5,6 @@ class dofus.graphics.gapi.controls.BuffViewer extends dofus.graphics.gapi.core.D
    var _lstInfos;
    var _oItem;
    var _txtDescription;
-   var addToQueue;
    static var CLASS_NAME = "BuffViewer";
    function BuffViewer()
    {

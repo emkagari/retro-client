@@ -23,13 +23,9 @@ class dofus.graphics.gapi.ui.KnownledgeBase extends dofus.graphics.gapi.core.Dof
    var _mcCategory;
    var _nCurrentDisplay;
    var _nCurrentState;
-   var _parent;
    var _taArticle;
    var _tiSearch;
    var _winBackground;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "KnownledgeBase";
    static var DISPLAY_CATEGORIES = 1;
    static var DISPLAY_ARTICLES = 2;

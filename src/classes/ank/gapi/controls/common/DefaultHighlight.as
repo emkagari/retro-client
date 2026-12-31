@@ -1,10 +1,6 @@
 class ank.gapi.controls.common.DefaultHighlight extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _mcHighlight;
-   var createEmptyMovieClip;
-   var drawRoundRect;
    static var CLASS_NAME = "DefaultHighlight";
    function DefaultHighlight()
    {

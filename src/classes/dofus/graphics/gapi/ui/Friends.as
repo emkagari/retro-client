@@ -20,10 +20,7 @@ class dofus.graphics.gapi.ui.Friends extends dofus.graphics.gapi.core.DofusAdvan
    var _mcSpousePlacer;
    var _svSpouse;
    var _winBg;
-   var addToQueue;
    var attachMovie;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "Friends";
    static var FRIEND_TYPE = 1;
    static var ENEMY_TYPE = 2;

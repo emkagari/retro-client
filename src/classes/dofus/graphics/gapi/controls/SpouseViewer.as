@@ -11,10 +11,7 @@ class dofus.graphics.gapi.controls.SpouseViewer extends dofus.graphics.gapi.core
    var _ldrArtwork;
    var _mcInFight;
    var _oSpouse;
-   var _parent;
    var _winBg;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "SpouseViewer";
    function SpouseViewer()
    {

@@ -1,15 +1,12 @@
 class dofus.graphics.gapi.ui.EncyclopediaDetailsWindow extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var _bInitialized;
    var _btnClose;
    var _currentOverItem;
    var _mcComponent;
    var _mcPlacer;
    var _oData;
-   var addToQueue;
    var attachMovie;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "EncyclopediaDetailsWindow";
    var _sComponent = "Bestiary";
    function EncyclopediaDetailsWindow()

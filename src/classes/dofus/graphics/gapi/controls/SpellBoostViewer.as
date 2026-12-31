@@ -15,8 +15,6 @@ class dofus.graphics.gapi.controls.SpellBoostViewer extends dofus.graphics.gapi.
    var _txtCritical2;
    var _txtDamages1;
    var _txtDamages2;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "SpellBoostViewer";
    function SpellBoostViewer()
    {

@@ -9,8 +9,6 @@ class dofus.graphics.gapi.ui.friends.FriendsConnectedItem extends ank.gapi.core.
    var _mcFight;
    var _mcList;
    var _oItem;
-   var _parent;
-   var addToQueue;
    var api;
    function FriendsConnectedItem()
    {

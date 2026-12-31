@@ -3,8 +3,6 @@ class dofus.graphics.gapi.ui.gameresult.GameResultTeamLightPVP extends dofus.gra
    var _eaDataProvider;
    var _lstPlayers;
    var _sTitle;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "GameResultTeamLightPVP";
    function GameResultTeamLightPVP()
    {

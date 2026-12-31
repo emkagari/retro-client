@@ -4,11 +4,6 @@ class dofus.datacenter.Team extends ank.battlefield.datacenter.Sprite
    var _nType;
    var _oAlignment;
    var _oChallenge;
-   var api;
-   var color1;
-   var gfxFile;
-   var id;
-   var mc;
    var options;
    static var OPT_BLOCK_JOINER = "BlockJoiner";
    static var OPT_BLOCK_SPECTATOR = "BlockSpectator";

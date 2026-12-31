@@ -1,10 +1,6 @@
 class ank.gapi.controls.TextInput extends ank.gapi.controls.Label
 {
-   var _bEnabled;
    var _oFocusListener;
-   var _tText;
-   var addToQueue;
-   var dispatchEvent;
    static var CLASS_NAME = "TextInput";
    var _sTextfiledType = "input";
    var _sRestrict = "none";

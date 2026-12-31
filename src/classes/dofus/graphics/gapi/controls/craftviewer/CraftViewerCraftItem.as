@@ -6,8 +6,6 @@ class dofus.graphics.gapi.controls.craftviewer.CraftViewerCraftItem extends ank.
    var _mcList;
    var _mcTooltip;
    var _oItem;
-   var _parent;
-   var addToQueue;
    function CraftViewerCraftItem()
    {
       super();

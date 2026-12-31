@@ -20,12 +20,9 @@ class dofus.graphics.gapi.controls.CraftViewer extends dofus.graphics.gapi.core.
    var _lblNoCraft;
    var _lstCrafts;
    var _oJob;
-   var _parent;
    var _tiLvlMax;
    var _tiLvlMin;
    var _tiSearch;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "CraftViewer";
    function CraftViewer()
    {

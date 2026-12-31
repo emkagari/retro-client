@@ -3,8 +3,6 @@ class dofus.graphics.gapi.controls.ChooseItemSkin extends dofus.graphics.gapi.co
    var _cgGrid;
    var _oItem;
    var _oSelectedItem;
-   var _parent;
-   var addToQueue;
    static var CLASS_NAME = "ChooseItemSkin";
    static var _nOriginalHat = 9234;
    static var _nOriginalCape = 9233;

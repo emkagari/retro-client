@@ -26,12 +26,8 @@ class dofus.graphics.gapi.controls.MountViewer extends dofus.graphics.gapi.core.
    var _pbReproductions;
    var _pbTired;
    var _pbXP;
-   var addToQueue;
-   var api;
    var attachMovie;
    var getNextHighestDepth;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "MountViewer";
    var _sCurrentTab = "General";
    function MountViewer()

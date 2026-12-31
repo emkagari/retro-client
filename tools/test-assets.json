@@ -32,6 +32,10 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
+  "shapes/60.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 8"
+  },
   "shapes/85.svg": {
    "status": "different",
    "detail": "1.43 % of pixels, delta up to 37"
@@ -47,6 +51,10 @@
   "shapes/180.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/235.svg": {
+   "status": "close",
+   "detail": "0.16 % of pixels, delta up to 10"
   },
   "shapes/238.svg": {
    "status": "close",
@@ -64,17 +72,57 @@
    "status": "different",
    "detail": "19.85 % of pixels, delta up to 44"
   },
+  "shapes/291.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 5"
+  },
   "shapes/295.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/308.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 4"
+  },
+  "shapes/323.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/345.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/394.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 3"
+  },
+  "shapes/403.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/412.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/478.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 5"
   },
   "shapes/498.svg": {
    "status": "different",
    "detail": "11.95 % of pixels, delta up to 42"
   },
+  "shapes/499.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/504.svg": {
    "status": "different",
    "detail": "17.74 % of pixels, delta up to 74"
+  },
+  "shapes/507.svg": {
+   "status": "close",
+   "detail": "0.51 % of pixels, delta up to 20"
   },
   "shapes/509.svg": {
    "status": "close",
@@ -122,11 +170,11 @@
   },
   "shapes/701.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 2"
+   "detail": "0.00 % of pixels, delta up to 4"
   },
   "shapes/702.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 2"
+   "detail": "0.00 % of pixels, delta up to 4"
   },
   "shapes/703.svg": {
    "status": "close",
@@ -135,6 +183,10 @@
   "shapes/712.svg": {
    "status": "close",
    "detail": "0.02 % of pixels, delta up to 119"
+  },
+  "shapes/724.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/732.svg": {
    "status": "close",
@@ -154,6 +206,10 @@
   },
   "shapes/783.svg": {
    "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/801.svg": {
+   "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
   "shapes/802.svg": {
@@ -166,7 +222,7 @@
   },
   "shapes/827.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 3"
   },
   "shapes/829.svg": {
    "status": "close",
@@ -184,9 +240,21 @@
    "status": "close",
    "detail": "0.14 % of pixels, delta up to 255"
   },
+  "shapes/841.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
   "shapes/860.svg": {
    "status": "close",
    "detail": "0.56 % of pixels, delta up to 255"
+  },
+  "shapes/861.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 3"
+  },
+  "shapes/865.svg": {
+   "status": "close",
+   "detail": "0.01 % of pixels, delta up to 13"
   },
   "shapes/879.svg": {
    "status": "close",
@@ -211,6 +279,18 @@
   "shapes/935.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/936.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/942.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/947.svg": {
+   "status": "close",
+   "detail": "0.42 % of pixels, delta up to 255"
   },
   "shapes/949.svg": {
    "status": "close",
@@ -246,7 +326,7 @@
   },
   "shapes/971.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/972.svg": {
    "status": "close",
@@ -292,9 +372,29 @@
    "status": "close",
    "detail": "0.03 % of pixels, delta up to 25"
   },
+  "shapes/1018.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 3"
+  },
+  "shapes/1044.svg": {
+   "status": "close",
+   "detail": "0.01 % of pixels, delta up to 14"
+  },
+  "shapes/1048.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/1057.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 4"
+  },
+  "shapes/1059.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/1073.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1085.svg": {
    "status": "close",
@@ -303,6 +403,18 @@
   "shapes/1086.svg": {
    "status": "close",
    "detail": "0.02 % of pixels, delta up to 170"
+  },
+  "shapes/1089.svg": {
+   "status": "different",
+   "detail": "11.11 % of pixels, delta up to 15"
+  },
+  "shapes/1092.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 4"
+  },
+  "shapes/1094.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1122.svg": {
    "status": "close",
@@ -400,6 +512,10 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 2"
   },
+  "shapes/1229.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/1250.svg": {
    "status": "close",
    "detail": "0.27 % of pixels, delta up to 56"
@@ -424,6 +540,10 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
+  "shapes/1321.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/1327.svg": {
    "status": "close",
    "detail": "0.06 % of pixels, delta up to 255"
@@ -440,13 +560,21 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 2"
   },
+  "shapes/1343.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/1347.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 4"
+  },
   "shapes/1348.svg": {
    "status": "close",
    "detail": "0.14 % of pixels, delta up to 228"
   },
   "shapes/1350.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 3"
+   "detail": "0.00 % of pixels, delta up to 9"
   },
   "shapes/1351.svg": {
    "status": "close",
@@ -455,6 +583,10 @@
   "shapes/1352.svg": {
    "status": "close",
    "detail": "0.07 % of pixels, delta up to 255"
+  },
+  "shapes/1353.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
   },
   "shapes/1356.svg": {
    "status": "close",
@@ -504,9 +636,17 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 3"
   },
+  "shapes/1438.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/1442.svg": {
    "status": "close",
    "detail": "0.10 % of pixels, delta up to 202"
+  },
+  "shapes/1445.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1446.svg": {
    "status": "close",
@@ -524,9 +664,13 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
-  "shapes/1462.svg": {
+  "shapes/1458.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/1462.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1463.svg": {
    "status": "close",
@@ -544,6 +688,10 @@
    "status": "close",
    "detail": "0.02 % of pixels, delta up to 196"
   },
+  "shapes/1473.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
   "shapes/1474.svg": {
    "status": "close",
    "detail": "0.07 % of pixels, delta up to 255"
@@ -551,6 +699,10 @@
   "shapes/1476.svg": {
    "status": "close",
    "detail": "0.30 % of pixels, delta up to 255"
+  },
+  "shapes/1479.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
   },
   "shapes/1481.svg": {
    "status": "close",
@@ -563,6 +715,10 @@
   "shapes/1484.svg": {
    "status": "close",
    "detail": "0.03 % of pixels, delta up to 255"
+  },
+  "shapes/1486.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1487.svg": {
    "status": "close",
@@ -603,6 +759,10 @@
   "shapes/1508.svg": {
    "status": "close",
    "detail": "0.02 % of pixels, delta up to 255"
+  },
+  "shapes/1513.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1518.svg": {
    "status": "close",
@@ -664,6 +824,26 @@
    "status": "close",
    "detail": "0.21 % of pixels, delta up to 37"
   },
+  "shapes/1678.svg": {
+   "status": "close",
+   "detail": "0.42 % of pixels, delta up to 21"
+  },
+  "shapes/1687.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 5"
+  },
+  "shapes/1690.svg": {
+   "status": "close",
+   "detail": "0.32 % of pixels, delta up to 23"
+  },
+  "shapes/1720.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 4"
+  },
+  "shapes/1727.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/1761.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
@@ -710,55 +890,55 @@
   },
   "shapes/1806.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 4"
   },
   "shapes/1808.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 3"
   },
   "shapes/1810.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 3"
   },
   "shapes/1813.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 3"
   },
   "shapes/1815.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1817.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1819.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1821.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1823.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1825.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 3"
   },
   "shapes/1827.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/1829.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 3"
   },
   "shapes/1831.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 5"
   },
   "shapes/1833.svg": {
    "status": "close",
@@ -773,6 +953,14 @@
    "detail": "0.00 % of pixels, delta up to 1"
   },
   "shapes/1839.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/1841.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 4"
+  },
+  "shapes/1896.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
@@ -812,6 +1000,18 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
+  "shapes/1990.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/1992.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/1995.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/2016.svg": {
    "status": "close",
    "detail": "0.42 % of pixels, delta up to 127"
@@ -819,6 +1019,10 @@
   "shapes/2033.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2039.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/2042.svg": {
    "status": "close",
@@ -830,21 +1034,97 @@
   },
   "shapes/2072.svg": {
    "status": "close",
+   "detail": "0.00 % of pixels, delta up to 5"
+  },
+  "shapes/2089.svg": {
+   "status": "close",
+   "detail": "0.09 % of pixels, delta up to 13"
+  },
+  "shapes/2091.svg": {
+   "status": "close",
+   "detail": "0.09 % of pixels, delta up to 13"
+  },
+  "shapes/2105.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2121.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 3"
+  },
+  "shapes/2123.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2125.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2127.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2130.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2132.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 4"
+  },
+  "shapes/2134.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2140.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2143.svg": {
+   "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
   "shapes/2156.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 5"
   },
   "shapes/2166.svg": {
    "status": "close",
    "detail": "0.53 % of pixels, delta up to 255"
   },
+  "shapes/2169.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2213.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 6"
+  },
+  "shapes/2228.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 3"
+  },
+  "shapes/2233.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
+  "shapes/2238.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
   "shapes/2399.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
+  "shapes/2406.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
   "shapes/2441.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2473.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
@@ -856,7 +1136,15 @@
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 6"
   },
+  "shapes/2502.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
   "shapes/2550.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2556.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
   },
@@ -888,9 +1176,25 @@
    "status": "close",
    "detail": "0.79 % of pixels, delta up to 255"
   },
+  "shapes/2629.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
+  },
   "shapes/2635.svg": {
    "status": "close",
    "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2649.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2656.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2657.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/2674.svg": {
    "status": "close",
@@ -898,15 +1202,35 @@
   },
   "shapes/2699.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 2"
+   "detail": "0.00 % of pixels, delta up to 18"
   },
   "shapes/2702.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 2"
+   "detail": "0.02 % of pixels, delta up to 255"
   },
   "shapes/2706.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 2"
+   "detail": "0.00 % of pixels, delta up to 149"
+  },
+  "shapes/2711.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2713.svg": {
+   "status": "close",
+   "detail": "0.00 % of pixels, delta up to 1"
+  },
+  "shapes/2759.svg": {
+   "status": "different",
+   "detail": "1.39 % of pixels, delta up to 43"
+  },
+  "shapes/2762.svg": {
+   "status": "different",
+   "detail": "1.39 % of pixels, delta up to 43"
+  },
+  "shapes/2769.svg": {
+   "status": "different",
+   "detail": "4.00 % of pixels, delta up to 255"
   },
   "shapes/2792.svg": {
    "status": "close",
@@ -918,7 +1242,7 @@
   },
   "shapes/2872.svg": {
    "status": "close",
-   "detail": "0.00 % of pixels, delta up to 1"
+   "detail": "0.00 % of pixels, delta up to 2"
   },
   "shapes/2875.svg": {
    "status": "close",
@@ -958,7 +1282,7 @@
   },
   "shapes/21215.svg": {
    "status": "close",
-   "detail": "0.26 % of pixels, delta up to 255"
+   "detail": "0.32 % of pixels, delta up to 255"
   }
  }
 }

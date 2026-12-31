@@ -12,10 +12,6 @@ class dofus.graphics.gapi.ui.customset.CustomSetEdit extends dofus.graphics.gapi
    var _nIconID;
    var _oRapidStuff;
    var _winBg;
-   var addToQueue;
-   var api;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "CustomSetEdit";
    static var NAME_MIN_CHARS = 3;
    static var NAME_MAX_CHARS = 20;

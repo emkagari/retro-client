@@ -3,8 +3,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterList extends dofus
    var _eaFilters;
    var _eaFiltersMovieClip;
    var _mcFilters;
-   var addToQueue;
-   var createEmptyMovieClip;
    var dispatchEvent;
    var getNextHighestDepth;
    static var CLASS_NAME = "FilterList";

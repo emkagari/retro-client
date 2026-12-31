@@ -11,8 +11,6 @@ class dofus.graphics.gapi.ui.gameresult.GameResultTeamPVP extends dofus.graphics
    var _lblWinLoose;
    var _lstPlayers;
    var _sTitle;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "GameResultPlayerPVPNoHonour";
    function GameResultTeamPVP()
    {

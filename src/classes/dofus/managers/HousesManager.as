@@ -1,6 +1,5 @@
 class dofus.managers.HousesManager extends dofus.utils.ApiElement
 {
-   var api;
    static var _sSelf = null;
    function HousesManager()
    {

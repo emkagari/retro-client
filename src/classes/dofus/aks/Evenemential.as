@@ -1,7 +1,5 @@
 class dofus.aks.Evenemential extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Evenemential(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

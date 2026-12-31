@@ -1,7 +1,6 @@
 class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaBestiaryMonsterDetails extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _aMonsterGrades;
-   var _bInitialized;
    var _bgh;
    var _btnArchmonster;
    var _btnClose;
@@ -38,9 +37,6 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaBestiaryMonsterDetai
    var _oMonster;
    var _oMonsterInfos;
    var _sCurrentTab;
-   var addToQueue;
-   var createEmptyMovieClip;
-   var gapi;
    var removeMovieClip;
    static var RARE_BORDER = {ra:0,rb:220,ga:0,gb:220,ba:0,bb:220,ab:255};
    static var VERY_RARE_BORDER = {ra:0,rb:255,ga:0,gb:210,ba:0,bb:0,ab:255};

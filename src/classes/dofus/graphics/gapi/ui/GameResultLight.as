@@ -9,15 +9,11 @@ class dofus.graphics.gapi.ui.GameResultLight extends dofus.graphics.gapi.core.Do
    var _mcChallengesPlacer;
    var _mcRollOver;
    var _oData;
-   var _parent;
    var _sDrop;
    var _sdStars;
    var _winBackground;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "GameResultLight";
    function GameResultLight()
    {

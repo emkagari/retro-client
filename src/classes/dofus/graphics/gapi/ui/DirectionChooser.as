@@ -10,9 +10,7 @@ class dofus.graphics.gapi.ui.DirectionChooser extends dofus.graphics.gapi.core.D
    var _btnTR;
    var _mcArrows;
    var _mcSprite;
-   var addToQueue;
    var allDirections;
-   var unloadThis;
    static var CLASS_NAME = "DirectionChooser";
    function DirectionChooser()
    {

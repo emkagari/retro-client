@@ -9,8 +9,6 @@ class dofus.graphics.gapi.controls.season.SeasonRewardItem extends dofus.graphic
    var _oItem;
    var _pbScore;
    var _sName;
-   var addToQueue;
-   var api;
    function SeasonRewardItem()
    {
       super();

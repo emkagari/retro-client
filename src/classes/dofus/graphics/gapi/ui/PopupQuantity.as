@@ -1,14 +1,10 @@
 class dofus.graphics.gapi.ui.PopupQuantity extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _bgHidder;
-   var _oParams;
    var _winBackground;
    var _xmouse;
    var _ymouse;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "PopupQuantity";
    var _nValue = 0;
    var _bUseAllStage = false;

@@ -2,8 +2,6 @@ class dofus.aks.Exchange extends dofus.aks.Handler
 {
    var _lastMovedItemAdd;
    var _nItemsToCraft;
-   var aks;
-   var api;
    var _lastMovedItemId = -1;
    function Exchange(oAKS, oAPI)
    {

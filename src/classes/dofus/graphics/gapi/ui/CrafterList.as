@@ -8,8 +8,6 @@ class dofus.graphics.gapi.ui.CrafterList extends dofus.graphics.gapi.core.DofusA
    var _eaJobs;
    var _lblJob;
    var _winBackground;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "CrafterList";
    function CrafterList()
    {

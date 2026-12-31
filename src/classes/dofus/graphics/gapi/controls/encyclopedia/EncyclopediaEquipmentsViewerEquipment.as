@@ -11,7 +11,6 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaEquipmentsViewerEqui
    var _mcIconBackground;
    var _mcList;
    var _oItem;
-   var addToQueue;
    var api;
    var _bLabelNameMoved = false;
    var _bLabelCagetoryMoved = false;

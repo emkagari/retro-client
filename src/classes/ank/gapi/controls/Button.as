@@ -1,11 +1,5 @@
 class ank.gapi.controls.Button extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bDisableClickEvents;
-   var _bDisabledStyle;
-   var _bEnabled;
-   var _bInitialized;
    var _bSelected;
    var _lblLabel;
    var _mcDown;
@@ -14,10 +8,6 @@ class ank.gapi.controls.Button extends ank.gapi.core.UIBasicComponent
    var _sIcon;
    var attachMovie;
    var dispatchEvent;
-   var getStyle;
-   var initialized;
-   var setMovieClipTransform;
-   var setSize;
    static var CLASS_NAME = "Button";
    var _bToggle = false;
    var _bDisabledStyle_ = false;

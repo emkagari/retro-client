@@ -1,6 +1,5 @@
 class dofus.managers.MountParksManager extends dofus.utils.ApiElement
 {
-   var api;
    static var _sSelf = null;
    function MountParksManager()
    {

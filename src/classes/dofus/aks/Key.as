@@ -1,6 +1,5 @@
 class dofus.aks.Key extends dofus.aks.Handler
 {
-   var api;
    function Key(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

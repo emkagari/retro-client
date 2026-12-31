@@ -13,9 +13,7 @@ class dofus.graphics.gapi.controls.ColorSelector extends dofus.graphics.gapi.cor
    var _nSex;
    var _oBakColors;
    var _oColors;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
    static var CLASS_NAME = "ColorSelector";
    static var MAXIMUM_COLOR_INDEX = 3;
    var _nSelectedColorIndex = 1;

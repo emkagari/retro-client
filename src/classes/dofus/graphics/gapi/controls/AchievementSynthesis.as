@@ -5,8 +5,6 @@ class dofus.graphics.gapi.controls.AchievementSynthesis extends dofus.graphics.g
    var _mcPlacer;
    var _mcSynthesisItems;
    var _nContentHeight;
-   var addToQueue;
-   var createEmptyMovieClip;
    var getNextHighestDepth;
    static var CLASS_NAME = "AchievementSynthesis";
    static var NB_COLUMNS = 2;

@@ -18,10 +18,6 @@ class dofus.graphics.gapi.controls.MouseShortcuts extends dofus.graphics.gapi.co
    var _ctr14;
    var _ctrCC;
    var _currentOverContainer;
-   var addToQueue;
-   var api;
-   var gapi;
-   var setMovieClipTransform;
    static var TAB_SPELLS = "Spells";
    static var TAB_ITEMS = "Items";
    static var CLASS_NAME = "MouseShortcuts";

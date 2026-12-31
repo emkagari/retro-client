@@ -4,7 +4,6 @@ class dofus.graphics.gapi.ui.fightsinfos.FightsInfosPlayerItem extends ank.gapi.
    var _lblName;
    var _ldrGuild;
    var _mcItemPlacer;
-   var addToQueue;
    function FightsInfosPlayerItem()
    {
       super();

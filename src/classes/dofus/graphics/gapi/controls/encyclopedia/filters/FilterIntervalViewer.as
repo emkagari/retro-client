@@ -5,8 +5,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterIntervalViewer ext
    var _oData;
    var _tiMax;
    var _tiMin;
-   var addToQueue;
-   var api;
    var dispatchEvent;
    function FilterIntervalViewer()
    {

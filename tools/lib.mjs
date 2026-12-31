@@ -1,7 +1,7 @@
 /** Shared by the tools: configuration, paths, hashing, FFDec. */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 
 export const ROOT = resolve(import.meta.dirname, "..");
@@ -86,6 +86,32 @@ export function fromFfdec(rel) {
   if (/^frame_\d+\//.test(rel)) return "timeline/main/" + rel;
   if (!rel.includes("/")) return "timeline/init/" + rel;
   return "timeline/other/" + rel;
+}
+
+/**
+ * FFDec declares a class's members it uses (`var api;`), sometimes also those
+ * an ancestor declares, sometimes not, from one export to the next. Such a
+ * declaration compiles to nothing: dropped where an ancestor in <dir> (an
+ * export's __Packages, or src/classes) declares the member, so that an export
+ * is the same every time. Returns the number of lines dropped.
+ */
+export function drop_inherited_declarations(dir) {
+  const classes = new Map();
+  for (const f of sourceFiles(dir)) {
+    const text = readFileSync(join(dir, f), "utf8");
+    const header = /^class ([\w.]+)(?: extends ([\w.]+))?/.exec(text);
+    if (!header) continue;
+    const members = new Set([...text.matchAll(/^   (?:static )?(?:var (\w+)|function (?:[gs]et )?(\w+)\()/gm)].map((m) => m[1] ?? m[2]));
+    classes.set(header[1], { file: f, text, parent: header[2], members });
+  }
+  let dropped = 0;
+  for (const c of classes.values()) {
+    const inherited = new Set();
+    for (let a = classes.get(c.parent); a; a = classes.get(a.parent)) for (const m of a.members) inherited.add(m);
+    const text = c.text.replace(/^   var (\w+);\r?\n/gm, (line, name) => (inherited.has(name) ? (dropped++, "") : line));
+    if (text !== c.text) writeFileSync(join(dir, c.file), text);
+  }
+  return dropped;
 }
 
 /** Every source file, as a path relative to src/ with forward slashes. */

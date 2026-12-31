@@ -14,8 +14,6 @@ class dofus.graphics.gapi.ui.Waypoints extends dofus.graphics.gapi.core.DofusAdv
    var _oSelectedRow;
    var _tiSearch;
    var _winBg;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "Waypoints";
    var _sCurrentEntityNameSearch = "";
    function Waypoints()

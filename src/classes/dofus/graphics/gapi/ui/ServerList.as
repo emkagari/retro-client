@@ -15,11 +15,7 @@ class dofus.graphics.gapi.ui.ServerList extends dofus.graphics.gapi.core.DofusAd
    var _nServerID;
    var _tiSearch;
    var _winBg;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "ServerList";
    static var SEARCH_DELAY = 500;
    var _nLastSearchTimer = 0;

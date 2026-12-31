@@ -6,14 +6,10 @@ class dofus.graphics.gapi.ui.MountParkSale extends dofus.graphics.gapi.core.Dofu
    var _lblPrice;
    var _mcPrice;
    var _oMountPark;
-   var _parent;
    var _txtDescription;
    var _txtPrice;
    var _winBackground;
-   var addToQueue;
-   var api;
    var defaultPrice;
-   var gapi;
    var instance;
    static var CLASS_NAME = "MountParkSale";
    function MountParkSale()

@@ -19,10 +19,7 @@ class dofus.graphics.gapi.ui.EditPlayer extends dofus.graphics.gapi.core.DofusAd
    var _oColors;
    var _svCharacter;
    var _winBg;
-   var addToQueue;
-   var gapi;
    var onEnterFrame;
-   var unloadThis;
    static var CLASS_NAME = "EditPlayer";
    static var NAME_GENERATION_DELAY = 500;
    var _nLastRegenerateTimer = 0;

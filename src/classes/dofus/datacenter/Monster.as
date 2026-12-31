@@ -1,17 +1,7 @@
 class dofus.datacenter.Monster extends dofus.datacenter.PlayableCharacter
 {
-   var CharacteristicsManager;
-   var _gfxID;
-   var _nColor1;
-   var _nColor2;
-   var _nColor3;
    var _nNameID;
    var _nPowerLevel;
-   var _sCreatureGfxFile;
-   var _sCreatureGfxFileName;
-   var api;
-   var dispatchEvent;
-   var refreshGfxFileName;
    static var MONSTER_CATEGORY_SOLO_BOSS = 1;
    static var MONSTER_CATEGORY_MINI_BOSS = 78;
    static var CHAT_PREFIX = "m";

@@ -1,9 +1,5 @@
 class ank.gapi.controls.ComboBox extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bDisabledStyle;
-   var _bEnabled;
    var _btnOpen;
    var _eaDataProvider;
    var _lblCombo;
@@ -17,16 +13,10 @@ class ank.gapi.controls.ComboBox extends ank.gapi.core.UIBasicComponent
    var _nListY;
    var _nOriginalLblX;
    var _nSelectedIndex;
-   var _parent;
    var attachMovie;
    var dispatchEvent;
-   var drawRoundRect;
-   var gapi;
    var getNextHighestDepth;
-   var getStyle;
-   var initialized;
    var localToGlobal;
-   var setMovieClipTransform;
    static var CLASS_NAME = "ComboBox";
    static var MAX_BOTTOM_Y = 438;
    var _bButtonLeft = false;

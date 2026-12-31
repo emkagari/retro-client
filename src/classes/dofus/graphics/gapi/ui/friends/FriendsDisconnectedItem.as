@@ -5,7 +5,6 @@ class dofus.graphics.gapi.ui.friends.FriendsDisconnectedItem extends ank.gapi.co
    var _lblName;
    var _mcList;
    var _oItem;
-   var addToQueue;
    var api;
    function FriendsDisconnectedItem()
    {

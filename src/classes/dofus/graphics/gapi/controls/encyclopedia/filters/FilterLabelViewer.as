@@ -2,8 +2,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterLabelViewer extend
 {
    var _lblText;
    var _oData;
-   var addToQueue;
-   var api;
    function FilterLabelViewer()
    {
       super();

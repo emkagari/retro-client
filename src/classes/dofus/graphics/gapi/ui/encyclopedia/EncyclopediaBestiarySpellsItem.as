@@ -9,7 +9,6 @@ class dofus.graphics.gapi.ui.encyclopedia.EncyclopediaBestiarySpellsItem extends
    var _ldrLineOnly;
    var _mcList;
    var _oItem;
-   var addToQueue;
    var api;
    function EncyclopediaBestiarySpellsItem()
    {

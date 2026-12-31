@@ -1,8 +1,6 @@
 class dofus.graphics.gapi.ui.DemoMode extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _btnDemoReset;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "DemoMode";
    function DemoMode()
    {

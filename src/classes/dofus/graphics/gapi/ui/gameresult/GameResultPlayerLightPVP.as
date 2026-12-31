@@ -11,9 +11,7 @@ class dofus.graphics.gapi.ui.gameresult.GameResultPlayerLightPVP extends ank.gap
    var _pbXP;
    var _sDisgrace;
    var _sHonour;
-   var addToQueue;
    var api;
-   var gapi;
    static var MAX_DROPS_DISPLAYED = 5;
    function GameResultPlayerLightPVP()
    {

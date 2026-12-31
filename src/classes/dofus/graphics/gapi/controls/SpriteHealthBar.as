@@ -1,6 +1,5 @@
 class dofus.graphics.gapi.controls.SpriteHealthBar extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var _height;
    var _mcBackground;
    var _mcBar;
    var _mcBarHighlight;
@@ -12,9 +11,7 @@ class dofus.graphics.gapi.controls.SpriteHealthBar extends dofus.graphics.gapi.c
    var _nPreviousWidth;
    var _nUpdateTimeout;
    var _nWidth;
-   var _parent;
    var _txtValue;
-   var addToQueue;
    var createTextField;
    static var CLASS_NAME = "SpriteHealthBar";
    function SpriteHealthBar()

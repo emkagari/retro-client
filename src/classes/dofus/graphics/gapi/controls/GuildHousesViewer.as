@@ -18,8 +18,6 @@ class dofus.graphics.gapi.controls.GuildHousesViewer extends dofus.graphics.gapi
    var _lstSkills;
    var _mcHouseIcon;
    var _mcMask;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "GuildHousesViewer";
    function GuildHousesViewer()
    {

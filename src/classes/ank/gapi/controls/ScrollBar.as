@@ -1,6 +1,5 @@
 class ank.gapi.controls.ScrollBar extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
    var _mcHolder;
    var _nDragOffset;
    var _nMax;
@@ -9,23 +8,14 @@ class ank.gapi.controls.ScrollBar extends ank.gapi.core.UIBasicComponent
    var _nPrevScrollPosition;
    var _nSize;
    var _oListener;
-   var _parent;
-   var _rotation;
    var _sSnapTo;
    var _tTarget;
-   var _width;
-   var _x;
-   var _y;
    var _ymouse;
    var addEventListener;
-   var addToQueue;
-   var createEmptyMovieClip;
    var dispatchEvent;
    var dispatchInterval;
    var down_mc;
-   var getStyle;
    var getStyle__;
-   var height;
    var interval;
    var onRelease;
    var onRollOut;
@@ -34,7 +24,6 @@ class ank.gapi.controls.ScrollBar extends ank.gapi.core.UIBasicComponent
    var parentNode_;
    var removeEventListener;
    var scrollInterval;
-   var setMovieClipColor;
    var target;
    var up_mc;
    static var CLASS_NAME = "ScrollBar";

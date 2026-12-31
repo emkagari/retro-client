@@ -1,8 +1,6 @@
 class dofus.aks.Account extends dofus.aks.Handler
 {
    var WaitQueueTimer;
-   var aks;
-   var api;
    static var ACTION_LOGIN_WITH_ZAAP_TOKEN = "#Z";
    static var ACTION_LOGIN_WITH_CHARACTER_SWITCH_TICKET = "#S";
    function Account(oAKS, oAPI)

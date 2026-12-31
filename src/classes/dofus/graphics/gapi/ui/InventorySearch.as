@@ -13,10 +13,7 @@ class dofus.graphics.gapi.ui.InventorySearch extends dofus.graphics.gapi.core.Do
    var _oParent;
    var _tiSearch;
    var _winBackground;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "InventorySearch";
    static var MIN_SEARCH_CHAR = 2;
    var _sDefaultText = "";

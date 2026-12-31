@@ -11,9 +11,6 @@ class dofus.graphics.gapi.ui.KeyCode extends dofus.graphics.gapi.core.DofusAdvan
    var _nSlotsCount;
    var _txtDescription;
    var _winCode;
-   var addToQueue;
-   var createEmptyMovieClip;
-   var gapi;
    static var CLASS_NAME = "KeyCode";
    static var CODE_SLOT_WIDTH = 40;
    var _aKeyCode = [];

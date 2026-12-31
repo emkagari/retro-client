@@ -5,9 +5,6 @@ class dofus.graphics.gapi.controls.SquareEmblem extends ank.gapi.core.UIBasicCom
    var _nBackColor;
    var _nUpColor;
    var _sUpFile;
-   var addToQueue;
-   var initialized;
-   var setMovieClipColor;
    static var CLASS_NAME = "SquareEmblem";
    function SquareEmblem()
    {

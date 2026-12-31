@@ -7,11 +7,7 @@ class dofus.graphics.gapi.ui.Cinematic extends dofus.graphics.gapi.core.DofusAdv
    var _oSequencer;
    var _sFile;
    var _sOldQuality;
-   var addToQueue;
-   var api;
    var dispatchEvent;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "Cinematic";
    var _nFrameToStart = 2;
    var _bCanCancel = true;

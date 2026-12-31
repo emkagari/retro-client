@@ -5,11 +5,6 @@ class dofus.graphics.gapi.ui.ItemViewer extends dofus.graphics.gapi.core.DofusAd
    var _lblWarning;
    var _mcTooltip;
    var _oItem;
-   var _parent;
-   var addToQueue;
-   var gapi;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "ItemViewer";
    function ItemViewer()
    {

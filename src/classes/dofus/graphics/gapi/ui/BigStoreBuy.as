@@ -33,8 +33,6 @@ class dofus.graphics.gapi.ui.BigStoreBuy extends dofus.graphics.gapi.core.DofusA
    var _oCurrentItem;
    var _oData;
    var _winBackground;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "BigStoreBuy";
    var _sDefaultSearch = "";
    var _autoSelectPriceMin = 3000;

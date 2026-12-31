@@ -9,7 +9,6 @@ class dofus.graphics.gapi.ui.waypoints.WaypointsItem extends ank.gapi.core.UIBas
    var _mcList;
    var _mcRespawn;
    var _oItem;
-   var addToQueue;
    function WaypointsItem()
    {
       super();

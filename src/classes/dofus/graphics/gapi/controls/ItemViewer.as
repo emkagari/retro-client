@@ -22,14 +22,10 @@ class dofus.graphics.gapi.controls.ItemViewer extends dofus.graphics.gapi.core.D
    var _mcTitle;
    var _nDisplayWidth;
    var _oItem;
-   var _parent;
    var _pbEthereal;
    var _txtDescription;
    var _txtPriceLabel;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var setMovieClipTransform;
    static var CLASS_NAME = "ItemViewer";
    static var KEYCHAIN_ITEM_ID = 10207;
    var _bDestroyButton = false;

@@ -9,7 +9,7 @@
     <path d="M-1.6 3.6 L-1.6 4.25 L0.15 3.0 L0.2 2.3 L-1.6 3.6" fill="#971a1a" fill-rule="evenodd" stroke="none"/>
     <path d="M-1.9 -0.4 L-2.35 -0.7 L-4.0 0.45 L-3.4 1.05 L-1.9 -0.4" fill="#e97c7c" fill-rule="evenodd" stroke="none"/>
     <path d="M-1.6 3.6 L-1.65 3.6 L-3.4 1.05 L-1.9 -0.4 L-1.85 -0.35 L0.2 2.3 L-1.6 3.6" fill="#db2828" fill-rule="evenodd" stroke="none"/>
-    <path d="M3.25 0.6 L4.15 0.15 6.05 -0.2 5.65 -3.3 Q4.15 -4.8 2.15 -5.65 L0.1 -2.75 0.25 -0.9 -2.35 -0.7 -4.0 0.45 -5.8 1.75 -5.95 2.25 -6.05 2.55 -4.15 5.55 -3.65 5.65 -1.6 4.25 0.15 3.0 0.3 2.9 0.95 1.6 0.8 0.35 2.65 0.6 3.25 0.6 Z" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.2509804" stroke-width="1.0"/>
+    <path d="M-1.6 4.25 L-3.65 5.65 L-4.15 5.55 L-6.05 2.55 L-5.95 2.25 L-5.8 1.75 L-4.0 0.45 L-2.35 -0.7 L0.25 -0.9 L0.1 -2.75 L2.15 -5.65 Q4.15 -4.8 5.65 -3.3 L6.05 -0.2 L4.15 0.15 L3.25 0.6 L2.65 0.6 L0.8 0.35 L0.95 1.6 L0.3 2.9 L0.15 3.0 L-1.6 4.25" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.2509804" stroke-width="1.0"/>
     <path d="M-0.55 1.8 L-1.1 1.1 L-1.15 1.15 L-0.9 1.75 L-1.65 2.05 L-1.5 2.3 L-0.55 1.8 M-1.25 1.65 L-1.55 0.95 L-2.0 1.1 L-1.55 1.75 L-1.25 1.65 M-1.55 0.6 L-1.7 0.35 L-2.65 0.85 L-2.1 1.55 L-2.0 1.5 L-2.3 0.95 L-1.55 0.6" fill="#dfe967" fill-rule="evenodd" stroke="none"/>
   </g>
 </svg>

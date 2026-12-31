@@ -18,11 +18,7 @@ class dofus.graphics.gapi.ui.Achievements extends dofus.graphics.gapi.core.Dofus
    var _sbScrollbar;
    var _tiSearch;
    var _winBg;
-   var addToQueue;
-   var createEmptyMovieClip;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var SCROLL_BY;
    static var CLASS_NAME = "Achievements";
    static var OBJECTIVE_SEARCH_CACHE = {};

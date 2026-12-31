@@ -3,12 +3,7 @@ class dofus.datacenter.Mutant extends dofus.datacenter.Character
    var _bShowIsPlayer;
    var _nMonsterID;
    var _nPowerLevel;
-   var _sCreatureGfxFile;
-   var _sCreatureGfxFileName;
    var _sPlayerName;
-   var api;
-   var initialize;
-   var refreshGfxFileName;
    function Mutant(sID, clipClass, sGfxFile, cellNum, dir, gfxID, bShowIsPlayer)
    {
       super();

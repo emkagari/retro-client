@@ -4,7 +4,6 @@ class dofus.graphics.battlefield.MountParkOverHead extends dofus.graphics.battle
    var _txtName;
    var _txtOwnerName;
    var attachMovie;
-   var createEmptyMovieClip;
    var createTextField;
    var getNextHighestDepth;
    static var api;

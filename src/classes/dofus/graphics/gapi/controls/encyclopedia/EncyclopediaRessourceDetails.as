@@ -1,6 +1,5 @@
 class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaRessourceDetails extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var _bInitialized;
    var _bShowBaseEffects;
    var _bgh;
    var _btnAction;
@@ -21,10 +20,8 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaRessourceDetails ext
    var _mcParentWindow;
    var _mcTitleBackground;
    var _oItem;
-   var _parent;
    var _sEffects;
    var _txtDescription;
-   var addToQueue;
    var removeMovieClip;
    var _bEmbeded = false;
    var _sCurrentTab = "Effects";

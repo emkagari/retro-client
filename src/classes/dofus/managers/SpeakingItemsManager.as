@@ -2,7 +2,6 @@ class dofus.managers.SpeakingItemsManager extends dofus.utils.ApiElement
 {
    var _eaItems;
    var _nNextMessageCount;
-   var api;
    static var _nTimer;
    static var _sSelf = null;
    static var MINUTE_DELAY = 1000 * 60;

@@ -1,17 +1,8 @@
 class ank.gapi.controls.VolumeSlider extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bInitialized;
    var _mcMarkers;
    var _mcOvers;
-   var _parent;
-   var addToQueue;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var getStyle;
-   var setMovieClipColor;
    static var CLASS_NAME = "VolumeSlider";
    var _nMin = 0;
    var _nMax = 100;

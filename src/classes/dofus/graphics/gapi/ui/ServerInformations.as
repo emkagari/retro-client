@@ -20,10 +20,8 @@ class dofus.graphics.gapi.ui.ServerInformations extends dofus.graphics.gapi.core
    var _mcBack;
    var _mcOk;
    var _nServerID;
-   var _parent;
    var _sServer;
    var _taDescription;
-   var addToQueue;
    var dispatchEvent;
    static var CLASS_NAME = "ServerInformations";
    var _bShowDescription = false;

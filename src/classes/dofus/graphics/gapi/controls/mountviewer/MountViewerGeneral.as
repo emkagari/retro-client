@@ -9,9 +9,6 @@ class dofus.graphics.gapi.controls.mountviewer.MountViewerGeneral extends dofus.
    var _ldrAgressivity;
    var _ldrEnergy;
    var _oMount;
-   var addToQueue;
-   var api;
-   var initialized;
    function MountViewerGeneral()
    {
       super();

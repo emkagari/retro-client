@@ -11,9 +11,7 @@ class dofus.graphics.gapi.ui.DocumentBook extends dofus.graphics.gapi.core.Dofus
    var _mcRightPlacer;
    var _nCurrentLeftPageNum;
    var _oDoc;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
    static var CLASS_NAME = "DocumentBook";
    function DocumentBook()

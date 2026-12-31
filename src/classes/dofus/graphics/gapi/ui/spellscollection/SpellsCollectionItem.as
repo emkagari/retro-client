@@ -12,7 +12,6 @@ class dofus.graphics.gapi.ui.spellscollection.SpellsCollectionItem extends dofus
    var _mcSpellNoGet;
    var _mcSpellRarity;
    var _oSpell;
-   var addToQueue;
    static var CLASS_NAME = "SpellsCollectionItem";
    function SpellsCollectionItem()
    {

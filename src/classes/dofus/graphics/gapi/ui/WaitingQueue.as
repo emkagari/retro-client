@@ -18,7 +18,6 @@ class dofus.graphics.gapi.ui.WaitingQueue extends dofus.graphics.gapi.core.Dofus
    var _lblWhite2;
    var _lblWhite3;
    var _oQueueInfos;
-   var addToQueue;
    static var CLASS_NAME = "WaitingQueue";
    function WaitingQueue()
    {

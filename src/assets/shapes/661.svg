@@ -5,6 +5,6 @@
     <path d="M327.45 18.85 L327.45 27.9 L341.25 27.9 L341.25 18.85 L327.45 18.85" fill="#ff6600" fill-rule="evenodd" stroke="none"/>
     <path d="M104.65 27.9 L104.65 7.05 L324.15 7.05 L324.15 24.3 L319.05 24.3 L324.15 24.3 L324.15 27.9 L104.65 27.9 M292.55 14.2 L323.45 14.2 L292.55 14.2 M315.95 9.65 L323.45 9.65 L315.95 9.65" fill="#d5cfaa" fill-rule="evenodd" stroke="none"/>
     <path d="M327.45 15.8 L327.45 7.05 L341.25 7.05 L341.25 15.8 L327.45 15.8" fill="#fbf9f7" fill-rule="evenodd" stroke="none"/>
-    <path d="M324.15 24.3 L319.05 24.3 M323.45 9.65 L315.95 9.65 M292.55 14.2 L323.45 14.2" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.5" fill="none" stroke="#a99c74" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.0"/>
+    <path d="M292.55 14.2 L323.45 14.2 M315.95 9.65 L323.45 9.65 M319.05 24.3 L324.15 24.3" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.5" fill="none" stroke="#a99c74" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.0"/>
   </g>
 </svg>

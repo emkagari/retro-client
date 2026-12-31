@@ -1,6 +1,5 @@
 class ank.external.display.ScreenResolution extends ank.external.ExternalConnectorListerner
 {
-   var dispatchEvent;
    function ScreenResolution()
    {
       super();

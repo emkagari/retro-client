@@ -6,7 +6,7 @@
     <path d="M205.6 123.55 L205.6 143.45 L536.1 143.45 L536.2 124.95 Q534.65 121.25 529.8 120.3 L526.6 120.0 L490.35 120.0 L484.35 120.0 L215.0 120.0 Q208.4 120.0 205.6 123.55" fill="#302825" fill-rule="evenodd" stroke="none"/>
     <path d="M484.35 119.45 L484.35 120.0 L490.35 120.0 L490.35 119.45 L484.35 119.45" fill="url(#gradient2)" fill-rule="evenodd" stroke="none"/>
     <path d="M528.15 364.55 L529.9 364.4 L531.7 364.0 L531.7 364.55 L528.15 364.55" fill="url(#gradient3)" fill-rule="evenodd" stroke="none"/>
-    <path d="M529.9 119.6 L528.15 119.45 490.35 119.45 484.35 119.45 214.45 119.45 Q208.25 119.45 205.75 123.2 L205.6 123.4 205.35 123.85 Q204.1 126.2 204.1 129.8 M529.9 119.6 L529.95 119.6 531.7 120.0 Q534.45 120.75 536.0 122.8 537.9 125.3 537.95 129.8" fill="none" stroke="#484137" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+    <path d="M204.1 129.8 Q204.1 126.2 205.35 123.85 L205.6 123.4 L205.75 123.2 Q208.25 119.45 214.45 119.45 L484.35 119.45 L490.35 119.45 L528.15 119.45 L529.9 119.6 L529.95 119.6 L531.7 120.0 Q534.45 120.75 536.0 122.8 Q537.9 125.3 537.95 129.8" fill="none" stroke="#484137" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
   </g>
   <defs>
     <linearGradient gradientTransform="matrix(0.0, 0.2084, -41.7828, 0.0, -21585.25, 203.8)" gradientUnits="userSpaceOnUse" id="gradient0" spreadMethod="pad" x1="-819.2" x2="819.2">

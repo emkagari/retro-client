@@ -33,9 +33,6 @@ class dofus.graphics.gapi.ui.Gifts extends dofus.graphics.gapi.core.DofusAdvance
    var _target;
    var _txtDescription;
    var _visible;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "Gifts";
    var _aPendingAttributionGifts = [];
    var _nCurrentGiftsToAttributeCount = 0;

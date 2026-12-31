@@ -1,6 +1,5 @@
 class dofus.datacenter.Character extends dofus.datacenter.PlayableCharacter
 {
-   var CharacteristicsManager;
    var _aMultiCraftSkillsID;
    var _aResistances;
    var _bCraftPublicMode;
@@ -9,20 +8,13 @@ class dofus.datacenter.Character extends dofus.datacenter.PlayableCharacter
    var _nRestrictions;
    var _nServerID;
    var _nSex;
-   var _nSpeedModerator;
    var _oAlignment;
    var _oCharacterTitle;
    var _oCharacterTitleData;
    var _oEmblem;
    var _oRank;
    var _sCharacterTitle;
-   var _sCreatureGfxFile;
-   var _sCreatureGfxFileName;
    var _sGuildName;
-   var api;
-   var dispatchEvent;
-   var gfxFileName;
-   var refreshGfxFileName;
    static var MAX_NEUTRAL_RESISTANCE_MIXED = 50;
    static var MAX_EARTH_RESISTANCE_MIXED = 50;
    static var MAX_WATER_RESISTANCE_MIXED = 50;

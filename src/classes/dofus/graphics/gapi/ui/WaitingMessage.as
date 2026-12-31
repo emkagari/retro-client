@@ -5,7 +5,6 @@ class dofus.graphics.gapi.ui.WaitingMessage extends dofus.graphics.gapi.core.Dof
    var _lblBlackTL;
    var _lblBlackTR;
    var _lblWhite;
-   var addToQueue;
    static var CLASS_NAME = "WaitingMessage";
    var _sText = "";
    function WaitingMessage()

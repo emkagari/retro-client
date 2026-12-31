@@ -3,7 +3,6 @@ class dofus.graphics.gapi.ui.PayZoneDialog2 extends dofus.graphics.gapi.core.Dof
    var _btnMoreInfo;
    var _lblTitle;
    var _taContent;
-   var addToQueue;
    static var CLASS_NAME = "PayZoneDialog2";
    function PayZoneDialog2()
    {

@@ -8,7 +8,6 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaBestiaryViewerMonste
    var _mcEncyclopedia;
    var _mcList;
    var _oItem;
-   var addToQueue;
    var api;
    static var MAX_ITEMS_SHOW = 4;
    static var RARE_BORDER = {ra:0,rb:220,ga:0,gb:220,ba:0,bb:220,ab:255};

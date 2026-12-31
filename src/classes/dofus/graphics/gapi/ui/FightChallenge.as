@@ -5,9 +5,7 @@ class dofus.graphics.gapi.ui.FightChallenge extends dofus.graphics.gapi.core.Dof
    var _aChallengeList;
    var _btnOpenClose;
    var _visible;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    static var CLASS_NAME = "FightChallenge";
    function FightChallenge()
    {

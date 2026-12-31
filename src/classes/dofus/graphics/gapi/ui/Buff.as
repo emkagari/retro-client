@@ -1,7 +1,5 @@
 class dofus.graphics.gapi.ui.Buff extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "Buff";
    static var FIRST_CONTAINER = 17;
    static var LAST_CONTAINER = 27;

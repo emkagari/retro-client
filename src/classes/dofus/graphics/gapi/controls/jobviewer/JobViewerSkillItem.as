@@ -1,13 +1,11 @@
 class dofus.graphics.gapi.controls.jobviewer.JobViewerSkillItem extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
    var _ctrIcon;
    var _lblQuantity;
    var _lblSkill;
    var _lblSource;
    var _mcArrow;
    var _mcList;
-   var addToQueue;
    function JobViewerSkillItem()
    {
       super();

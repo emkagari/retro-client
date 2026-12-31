@@ -13,8 +13,6 @@ class dofus.graphics.gapi.ui.WantedParchment extends dofus.graphics.gapi.core.Do
    var _txtBody;
    var _txtDescription;
    var _txtRewards;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "WantedParchment";
    function WantedParchment()
    {

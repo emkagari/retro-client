@@ -1,7 +1,5 @@
 class dofus.sounds.AudioManager extends dofus.utils.ApiElement
 {
-   var addToQueue;
-   var api;
    static var _mcSoundNest;
    static var _pckEffects;
    static var _pckMusics;

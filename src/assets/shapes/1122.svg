@@ -9,7 +9,7 @@
     <path d="M42.4 241.1 L42.4 495.25 Q42.4 504.35 49.7 510.8 Q57.05 517.3 67.4 517.3 L677.9 517.3 Q688.25 517.3 695.55 510.8 Q702.9 504.35 702.9 495.25 L702.9 241.1 L42.4 241.1" fill="#796f5a" fill-rule="evenodd" stroke="none"/>
     <path d="M48.05 471.6 L48.05 491.05 Q48.05 499.6 55.25 505.7 Q62.45 511.75 72.65 511.8 L676.6 511.8 L676.6 511.65 Q684.7 510.8 690.75 505.7 Q697.95 499.6 697.95 491.05 L697.95 471.6 Q697.75 479.8 690.75 485.7 Q684.7 490.8 676.6 491.65 L676.6 491.8 L72.65 491.8 Q62.45 491.75 55.25 485.7 Q48.3 479.8 48.05 471.6" fill="url(#gradient4)" fill-rule="evenodd" stroke="none"/>
     <path d="M48.05 247.15 L48.05 471.6 Q48.3 479.8 55.25 485.7 Q62.45 491.75 72.65 491.8 L676.6 491.8 L676.6 491.65 Q684.7 490.8 690.75 485.7 Q697.75 479.8 697.95 471.6 L697.95 247.15 L48.05 247.15" fill="url(#gradient5)" fill-rule="evenodd" stroke="none"/>
-    <path d="M44.7 266.5 L45.2 47.1 Q46.1 18.95 74.85 18.1 L120.7 18.15 120.9 18.15 671.05 18.35 Q699.8 19.2 700.7 47.35 L700.7 275.5" fill="none" stroke="#796f5a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
+    <path d="M44.7 266.5 L45.2 47.1 Q46.1 18.95 74.85 18.1 L120.7 18.15 L120.9 18.15 L671.05 18.35 Q699.8 19.2 700.7 47.35 L700.7 275.5" fill="none" stroke="#796f5a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.0"/>
   </g>
   <defs>
     <linearGradient gradientTransform="matrix(-0.0541, -0.0871, 0.1073, -0.072, 93.35, 236.15)" gradientUnits="userSpaceOnUse" id="gradient0" spreadMethod="pad" x1="-819.2" x2="819.2">

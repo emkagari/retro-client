@@ -8,7 +8,6 @@ class dofus.graphics.gapi.ui.subway.PrismItem extends dofus.graphics.gapi.core.D
    var _mcKamas;
    var _mcList;
    var _oItem;
-   var addToQueue;
    function PrismItem()
    {
       super();

@@ -1,6 +1,5 @@
 class ank.gapi.controls.common.DefaultBackground extends ank.gapi.core.UIBasicComponent
 {
-   var drawBorder;
    static var CLASS_NAME = "DefaultBackground";
    function DefaultBackground()
    {

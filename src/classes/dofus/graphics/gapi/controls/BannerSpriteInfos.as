@@ -30,7 +30,6 @@ class dofus.graphics.gapi.controls.BannerSpriteInfos extends dofus.graphics.gapi
    var _ldrSprite;
    var _nID;
    var _oSprite;
-   var addToQueue;
    static var CLASS_NAME = "BannerSpriteInfos";
    static var STATES_ICONS_COUNT = 5;
    function BannerSpriteInfos()

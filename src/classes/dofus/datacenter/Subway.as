@@ -2,8 +2,6 @@ class dofus.datacenter.Subway extends dofus.datacenter.Hint
 {
    var _nCost;
    var fieldToSort;
-   var mapID;
-   var name;
    function Subway(data, cost)
    {
       super(data);

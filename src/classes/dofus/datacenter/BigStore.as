@@ -8,7 +8,6 @@ class dofus.datacenter.BigStore extends dofus.datacenter.Shop
    var _nQuantity2;
    var _nQuantity3;
    var _nTax;
-   var dispatchEvent;
    function BigStore()
    {
       super();

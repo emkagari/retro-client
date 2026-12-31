@@ -4,9 +4,6 @@ class dofus.graphics.gapi.controls.QuestStepListViewer extends dofus.graphics.ga
    var _lblSteps;
    var _lstSteps;
    var _txtDescription;
-   var addToQueue;
-   var api;
-   var initialized;
    static var CLASS_NAME = "QuestStepListViewer";
    function QuestStepListViewer()
    {

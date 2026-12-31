@@ -10,8 +10,6 @@ class dofus.graphics.gapi.controls.GuildInformationsViewer extends dofus.graphic
    var _mcEditMode;
    var _taConductRules;
    var _taGuildInformations;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "GuildMembersViewer";
    function GuildInformationsViewer()
    {

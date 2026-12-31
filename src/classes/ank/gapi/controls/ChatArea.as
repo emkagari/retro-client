@@ -1,20 +1,13 @@
 class ank.gapi.controls.ChatArea extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bInitialized;
-   var _parent;
    var _sText;
    var _sbVertical;
    var _tText;
    var _target;
    var _tfFormatter;
-   var addToQueue;
    var attachMovie;
    var createTextField;
    var dispatchEvent;
-   var getStyle;
-   var initialized;
    static var CLASS_NAME = "ChatArea";
    static var STOP_SCROLL_LENGTH = 6;
    var _bSelectable = false;

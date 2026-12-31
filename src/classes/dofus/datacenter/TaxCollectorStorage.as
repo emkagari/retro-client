@@ -1,7 +1,6 @@
 class dofus.datacenter.TaxCollectorStorage extends dofus.datacenter.Shop
 {
    var _nKamas;
-   var dispatchEvent;
    function TaxCollectorStorage()
    {
       super();

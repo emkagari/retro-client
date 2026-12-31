@@ -5,7 +5,6 @@ class dofus.graphics.gapi.ui.DocumentParchment extends dofus.graphics.gapi.core.
    var _lblTitle;
    var _oDoc;
    var _txtCore;
-   var addToQueue;
    var owner;
    static var CLASS_NAME = "DocumentParchment";
    function DocumentParchment()

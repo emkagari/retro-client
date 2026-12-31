@@ -62,11 +62,8 @@ class dofus.graphics.gapi.ui.StatsJob extends dofus.graphics.gapi.core.DofusAdva
    var _popupQuantity;
    var _svStats;
    var _winBg;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "StatsJob";
    function StatsJob()
    {

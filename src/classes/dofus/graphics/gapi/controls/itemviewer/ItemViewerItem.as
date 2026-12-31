@@ -1,13 +1,10 @@
 class dofus.graphics.gapi.controls.itemviewer.ItemViewerItem extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _btn;
    var _lbl;
    var _ldr;
    var _mcList;
    var _oItem;
-   var addToQueue;
    function ItemViewerItem()
    {
       super();

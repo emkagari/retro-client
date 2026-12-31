@@ -3,6 +3,6 @@
   <g transform="matrix(1.0, 0.0, 0.0, 1.0, -48.0, -182.9)">
     <path d="M48.0 182.9 L48.0 415.9 L670.6 415.8 L671.0 415.9 L698.0 415.9 L698.0 182.9 L48.0 182.9" fill="#ebe3cb" fill-rule="evenodd" stroke="none"/>
     <path d="M209.05 189.0 L209.05 209.0 L388.95 209.0 L388.95 189.0 L209.05 189.0" fill="#f1ecda" fill-rule="evenodd" stroke="none"/>
-    <path d="M388.95 209.0 L209.05 209.0 209.05 189.0 388.95 189.0 388.95 209.0 Z" fill="none" stroke="#c1b488" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.0"/>
+    <path d="M209.05 189.0 L209.05 209.0 L388.95 209.0 L388.95 189.0 L209.05 189.0" fill="none" stroke="#c1b488" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.0"/>
   </g>
 </svg>

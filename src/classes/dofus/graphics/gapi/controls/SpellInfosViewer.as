@@ -12,8 +12,6 @@ class dofus.graphics.gapi.controls.SpellInfosViewer extends dofus.graphics.gapi.
    var _txtCriticalHit;
    var _txtDescription;
    var _txtEffects;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "SpellInfosViewer";
    function SpellInfosViewer()
    {

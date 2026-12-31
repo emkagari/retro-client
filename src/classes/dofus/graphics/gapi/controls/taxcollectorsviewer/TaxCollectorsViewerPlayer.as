@@ -3,7 +3,6 @@ class dofus.graphics.gapi.controls.taxcollectorsviewer.TaxCollectorsViewerPlayer
    var _ldrIcon;
    var _ldrSprite;
    var _oData;
-   var addToQueue;
    function TaxCollectorsViewerPlayer()
    {
       super();

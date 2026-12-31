@@ -7,7 +7,6 @@ class dofus.graphics.gapi.controls.GuildMembersViewer extends dofus.graphics.gap
    var _lblDescription;
    var _lblDisplayOffline;
    var _lblSeeAvgMembersLvl;
-   var addToQueue;
    static var CLASS_NAME = "GuildMembersViewer";
    function GuildMembersViewer()
    {

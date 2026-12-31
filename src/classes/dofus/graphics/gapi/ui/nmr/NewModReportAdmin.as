@@ -31,9 +31,6 @@ class dofus.graphics.gapi.ui.nmr.NewModReportAdmin extends dofus.graphics.gapi.c
    var _taReporterLinkedChatConversation;
    var _winBackground;
    var _winBackgroundSmall;
-   var addToQueue;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "NewModReportAdmin";
    var _nCurrentCaseIndex = 0;
    var _bMinimized = false;

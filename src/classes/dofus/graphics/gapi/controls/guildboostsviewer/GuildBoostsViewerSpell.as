@@ -9,8 +9,6 @@ class dofus.graphics.gapi.controls.guildboostsviewer.GuildBoostsViewerSpell exte
    var _mcCross;
    var _mcList;
    var _oItem;
-   var addToQueue;
-   var setMovieClipTransform;
    static var COLOR_TRANSFORM = {ra:60,rb:0,ga:60,gb:0,ba:60,bb:0};
    static var NO_COLOR_TRANSFORM = {ra:100,rb:0,ga:100,gb:0,ba:100,bb:0};
    function GuildBoostsViewerSpell()

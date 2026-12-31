@@ -11,8 +11,6 @@ class dofus.graphics.gapi.ui.gameresult.GameResultTeam extends dofus.graphics.ga
    var _lblXP;
    var _lstPlayers;
    var _sTitle;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "GameResultTeam";
    function GameResultTeam()
    {

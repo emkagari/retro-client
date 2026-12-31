@@ -1,7 +1,5 @@
 class dofus.aks.ChooseReward extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    static var TOKENS_ARRAY;
    static var ICONS_NEEDED = 6;
    function ChooseReward(oAKS, oAPI)

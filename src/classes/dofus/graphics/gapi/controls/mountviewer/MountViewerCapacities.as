@@ -2,9 +2,6 @@ class dofus.graphics.gapi.controls.mountviewer.MountViewerCapacities extends dof
 {
    var _lstList;
    var _oMount;
-   var addToQueue;
-   var api;
-   var initialized;
    function MountViewerCapacities()
    {
       super();

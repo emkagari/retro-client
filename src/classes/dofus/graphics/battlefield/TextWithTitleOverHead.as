@@ -5,7 +5,6 @@ class dofus.graphics.battlefield.TextWithTitleOverHead extends dofus.graphics.ba
    var _nStarsValue;
    var _txtText;
    var _txtTitle;
-   var createEmptyMovieClip;
    var createTextField;
    static var STARS_COUNT = 5;
    static var STARS_WIDTH = 10;

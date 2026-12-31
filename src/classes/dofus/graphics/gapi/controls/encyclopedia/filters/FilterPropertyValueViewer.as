@@ -3,9 +3,7 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterPropertyValueViewe
    var _cbList;
    var _lblInterval;
    var _oData;
-   var _parent;
    var _tiValue;
-   var addToQueue;
    var dispatchEvent;
    function FilterPropertyValueViewer()
    {

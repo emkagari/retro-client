@@ -14,7 +14,6 @@ class dofus.graphics.gapi.ui.gameresult.GameResultPlayerPVP extends ank.gapi.cor
    var _oItems;
    var _pbDisgrace;
    var _pbHonour;
-   var addToQueue;
    var api;
    static var MAX_DROPS_DISPLAYED = 6;
    function GameResultPlayerPVP()

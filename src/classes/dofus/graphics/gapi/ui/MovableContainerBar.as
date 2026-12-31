@@ -9,11 +9,6 @@ class dofus.graphics.gapi.ui.MovableContainerBar extends dofus.graphics.gapi.cor
    var _mcDragTwo;
    var _nContainerNumber;
    var _nMaxContainer;
-   var _parent;
-   var _x;
-   var _y;
-   var api;
-   var createEmptyMovieClip;
    var dispatchEvent;
    static var CLASS_NAME = "MovableContainerBar";
    static var FORCE_HORIZONTAL_BAR_CONTAINERS_COUNT = 15;

@@ -7,7 +7,6 @@ class dofus.graphics.gapi.controls.CardFamily extends dofus.graphics.gapi.core.D
    var _nFamilyFoilCompletionPercentage;
    var _nFamilyID;
    var _pbCompletion;
-   var addToQueue;
    static var CLASS_NAME = "CardFamily";
    function CardFamily()
    {

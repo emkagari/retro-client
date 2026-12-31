@@ -2,8 +2,6 @@ class dofus.graphics.gapi.ui.ServersManagerRetry extends dofus.graphics.gapi.cor
 {
    var _lblCounter;
    var _lblCounterShadow;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "ServersManagerRetry";
    var _nTimer = 0;
    function ServersManagerRetry()

@@ -19,10 +19,7 @@ class dofus.graphics.gapi.ui.ItemSummoner extends dofus.graphics.gapi.core.Dofus
    var _txtQuantity;
    var _winBg;
    var _winItemViewer;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "ItemSummoner";
    function ItemSummoner()
    {

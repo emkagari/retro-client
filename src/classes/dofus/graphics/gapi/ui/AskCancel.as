@@ -1,11 +1,7 @@
 class dofus.graphics.gapi.ui.AskCancel extends ank.gapi.ui.FlyWindow
 {
    var _sText;
-   var _winBackground;
-   var api;
    var dispatchEvent;
-   var params;
-   var unloadThis;
    static var CLASS_NAME = "AskCancel";
    function AskCancel()
    {

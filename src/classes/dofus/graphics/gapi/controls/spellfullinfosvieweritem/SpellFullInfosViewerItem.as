@@ -11,9 +11,6 @@ class dofus.graphics.gapi.controls.spellfullinfosvieweritem.SpellFullInfosViewer
    var _nOverTextLinesCount;
    var _oItem;
    var _sOverText;
-   var addToQueue;
-   var arrange;
-   var gapi;
    var _nLabelWidth = 232;
    function SpellFullInfosViewerItem()
    {

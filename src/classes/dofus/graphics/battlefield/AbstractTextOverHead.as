@@ -1,12 +1,8 @@
 class dofus.graphics.battlefield.AbstractTextOverHead extends ank.gapi.core.UIBasicComponent
 {
-   var _height;
    var _mcGfx;
    var _mcTxtBackground;
    var _nGfxHeight;
-   var _width;
-   var createEmptyMovieClip;
-   var drawRoundRect;
    static var BACKGROUND_ALPHA = 70;
    static var BACKGROUND_COLOR = 0;
    static var TEXT_SMALL_FORMAT = new TextFormat("Verdana",10,16777215,false,false,false,null,null,"left");

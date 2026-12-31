@@ -10,11 +10,7 @@ class dofus.graphics.gapi.ui.party.PartyItem extends dofus.graphics.gapi.core.Do
    var _mcHealth;
    var _mcLeader;
    var _oSprite;
-   var _parent;
    var _visible;
-   var addToQueue;
-   var gapi;
-   var initialized;
    function PartyItem()
    {
       super();

@@ -1,16 +1,11 @@
 class ank.gapi.controls.Compass extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _aCurrentCoords;
    var _aTargetCoords;
    var _ldrBack;
    var _mcArrow;
-   var addToQueue;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var initialized;
    static var CLASS_NAME = "Compass";
    var _bUpdateOnLoad = true;
    var _sBackground = "CompassNormalBackground";

@@ -86,10 +86,7 @@ class dofus.graphics.gapi.ui.Login extends dofus.graphics.gapi.core.DofusAdvance
    var _xAlert;
    var _xmouse;
    var _ymouse;
-   var addToQueue;
    var attachMovie;
-   var createEmptyMovieClip;
-   var gapi;
    var getNextHighestDepth;
    var getURL;
    var owner;

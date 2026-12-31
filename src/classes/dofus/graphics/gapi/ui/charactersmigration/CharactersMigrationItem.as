@@ -6,7 +6,6 @@ class dofus.graphics.gapi.ui.charactersmigration.CharactersMigrationItem extends
    var _mcInputNickname;
    var _mcList;
    var _oItem;
-   var addToQueue;
    static var CLASS_NAME = "CharactersMigrationItem";
    function CharactersMigrationItem()
    {

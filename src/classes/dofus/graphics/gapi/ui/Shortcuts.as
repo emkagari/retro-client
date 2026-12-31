@@ -9,8 +9,6 @@ class dofus.graphics.gapi.ui.Shortcuts extends dofus.graphics.gapi.core.DofusAdv
    var _lblKeys;
    var _lstShortcuts;
    var _winBg;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "Shortcuts";
    function Shortcuts()
    {

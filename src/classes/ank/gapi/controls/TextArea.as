@@ -1,28 +1,19 @@
 class ank.gapi.controls.TextArea extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _bBorder;
-   var _bInitialized;
    var _bSettingNewText;
    var _cssStyles;
    var _lvText;
-   var _parent;
    var _sText;
    var _sURL;
    var _sbVertical;
    var _tText;
    var _target;
    var _tfFormatter;
-   var addToQueue;
    var attachMovie;
-   var border_mc;
    var createTextField;
    var dispatchEvent;
-   var drawBorder;
-   var getStyle;
    var parentNode_;
-   var setSize;
    static var CLASS_NAME = "TextArea";
    var _bEditable = true;
    var _bSelectable = true;

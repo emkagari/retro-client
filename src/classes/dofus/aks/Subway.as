@@ -1,7 +1,5 @@
 class dofus.aks.Subway extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Subway(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

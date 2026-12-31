@@ -19,13 +19,10 @@ class dofus.graphics.gapi.controls.InventoryViewer extends dofus.graphics.gapi.c
    var _name;
    var _oDataViewer;
    var _oKamasProvider;
-   var _parent;
    var _sCurrentSort;
    var _srSearch;
    var _tiSearch;
-   var addToQueue;
    var dispatchEvent;
-   var initialized;
    static var CLASS_NAME = "InventoryViewer";
    var _bFilterAtStart = true;
    var _bAutoFilter = true;

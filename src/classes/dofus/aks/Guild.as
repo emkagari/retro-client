@@ -1,7 +1,5 @@
 class dofus.aks.Guild extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Guild(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

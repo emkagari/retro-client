@@ -4,8 +4,6 @@ class dofus.managers.TutorialManager extends dofus.utils.ApiElement
    var _oSequencer;
    var _oTutorial;
    var _oVars;
-   var addToQueue;
-   var api;
    var _bInTutorialMode = false;
    static var _sSelf = null;
    function TutorialManager(oAPI)

@@ -2,10 +2,6 @@ class dofus.graphics.gapi.controls.MountWeight extends dofus.graphics.gapi.core.
 {
    var _nCurrentWeight;
    var _pbWeight;
-   var _sStyleName;
-   var addToQueue;
-   var gapi;
-   var initialized;
    static var CLASS_NAME = "MountWeight";
    function MountWeight()
    {

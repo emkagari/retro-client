@@ -8,10 +8,7 @@ class dofus.graphics.gapi.controls.ItemSetViewer extends dofus.graphics.gapi.cor
    var _oItemSet;
    var _visible;
    var _winBg;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
-   var initialized;
    static var CLASS_NAME = "ItemSetViewer";
    function ItemSetViewer()
    {

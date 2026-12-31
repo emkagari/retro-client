@@ -3,13 +3,7 @@ class dofus.graphics.gapi.ui.MountAncestorsViewer extends dofus.graphics.gapi.co
    var _btnClose;
    var _lblMountName;
    var _oMount;
-   var _parent;
-   var addToQueue;
-   var api;
    var attachMovie;
-   var gapi;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "MountAncestorsViewer";
    function MountAncestorsViewer()
    {

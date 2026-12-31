@@ -27,13 +27,9 @@ class dofus.graphics.gapi.ui.ChooseReward extends dofus.graphics.gapi.core.Dofus
    var _winBackgroundSmall;
    var _winItemViewer;
    var _winItemViewerProgress;
-   var addToQueue;
-   var api;
-   var gapi;
    var getDepth;
    var getNextHighestDepth;
    var swapDepths;
-   var unloadThis;
    static var CLASS_NAME = "ChooseReward";
    static var SLOT_CHOICES = 3;
    static var ITEM_TYPE = 126;

@@ -1,6 +1,5 @@
 class dofus.aks.NameCustomization extends dofus.aks.Handler
 {
-   var api;
    function NameCustomization(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

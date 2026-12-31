@@ -7,7 +7,6 @@ class dofus.graphics.gapi.ui.bigstore.BigStorePriceItem extends ank.gapi.core.UI
    var _nSelectedSet;
    var _oBigStoreUI;
    var _oItem;
-   var addToQueue;
    static var NUMBER_OF_PRICES = 3;
    function BigStorePriceItem()
    {

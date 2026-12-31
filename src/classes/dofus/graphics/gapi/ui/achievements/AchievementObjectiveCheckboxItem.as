@@ -3,7 +3,6 @@ class dofus.graphics.gapi.ui.achievements.AchievementObjectiveCheckboxItem exten
    var _btnObjectiveState;
    var _oAchievementObjective;
    var _txtDescription;
-   var addToQueue;
    function AchievementObjectiveCheckboxItem()
    {
       super();

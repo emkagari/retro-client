@@ -7,8 +7,6 @@ class dofus.graphics.gapi.ui.spellscollection.SpellUnwrap extends ank.gapi.core.
    var _ldrIcon;
    var _mcPlacer;
    var _oSpell;
-   var _parent;
-   var addToQueue;
    var dispatchEvent;
    var gotoAndPlay;
    var hitTest;

@@ -17,9 +17,6 @@ class dofus.graphics.gapi.ui.ItemUtility extends dofus.graphics.gapi.core.DofusA
    var _srSearch;
    var _tiSearch;
    var _winReceipt;
-   var addToQueue;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "ItemUtility";
    var _sCurrentItemSearch = "";
    function ItemUtility()

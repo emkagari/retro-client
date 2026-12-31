@@ -3,9 +3,6 @@ class dofus.graphics.gapi.controls.StarsDisplayer extends dofus.graphics.gapi.co
    var _aStarsColor;
    var _mcMask;
    var _nValue;
-   var addToQueue;
-   var getStyle;
-   var initialized;
    static var CLASS_NAME = "StarsDisplayer";
    static var STARS_COUNT = 5;
    function StarsDisplayer()

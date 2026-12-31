@@ -11,9 +11,7 @@ class dofus.graphics.gapi.ui.gameresult.GameResultPlayerLight extends ank.gapi.c
    var _sGuildXP;
    var _sMountXP;
    var _sXP;
-   var addToQueue;
    var api;
-   var gapi;
    static var MAX_DROPS_DISPLAYED = 8;
    function GameResultPlayerLight()
    {

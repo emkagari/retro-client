@@ -50,10 +50,7 @@ class dofus.graphics.gapi.controls.SpellFullInfosViewer extends dofus.graphics.g
    var _mcCrossRangeBoost;
    var _oSpell;
    var _txtDescription;
-   var addToQueue;
    var dispatchEvent;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "SpellFullInfosViewer";
    var _sCurrentTab = "Normal";
    function SpellFullInfosViewer()

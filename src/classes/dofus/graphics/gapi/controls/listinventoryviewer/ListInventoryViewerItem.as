@@ -1,12 +1,9 @@
 class dofus.graphics.gapi.controls.listinventoryviewer.ListInventoryViewerItem extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _ctrIcon;
    var _lblName;
    var _lblPrice;
    var _mcList;
-   var addToQueue;
    function ListInventoryViewerItem()
    {
       super();

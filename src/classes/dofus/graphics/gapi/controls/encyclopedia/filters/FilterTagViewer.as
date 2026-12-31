@@ -3,7 +3,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterTagViewer extends 
    var _btnClose;
    var _lblText;
    var _oData;
-   var addToQueue;
    var dispatchEvent;
    function FilterTagViewer()
    {

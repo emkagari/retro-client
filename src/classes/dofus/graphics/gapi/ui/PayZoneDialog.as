@@ -9,12 +9,8 @@ class dofus.graphics.gapi.ui.PayZoneDialog extends dofus.graphics.gapi.core.Dofu
    var _sName;
    var _winBackground;
    var _winBackgroundUp;
-   var addToQueue;
    var attachMovie;
-   var gapi;
-   var getStyle;
    var getURL;
-   var unloadThis;
    static var CLASS_NAME = "PayZoneDialog";
    static var PAYZONE_INFOS = 1;
    static var PAYZONE_DETAILS = 2;

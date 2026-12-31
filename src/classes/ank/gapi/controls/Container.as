@@ -1,9 +1,5 @@
 class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bEnabled;
-   var _bInitialized;
    var _lblText;
    var _ldrContent;
    var _ldrCornerIcon;
@@ -14,19 +10,12 @@ class ank.gapi.controls.Container extends ank.gapi.core.UIBasicComponent
    var _mcLabelBackground;
    var _nId;
    var _oTempVars;
-   var _parent;
    var _sBorder;
    var _sBorderName;
    var _sLabel;
    var _sLabelStyle;
-   var addToQueue;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var getStyle;
-   var initialized;
-   var setMovieClipTransform;
    static var CLASS_NAME = "Container";
    var _sBackground = "DefaultBackground";
    var _sHighlight = "DefaultHighlight";

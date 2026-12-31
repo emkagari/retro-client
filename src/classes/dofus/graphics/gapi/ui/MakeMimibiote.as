@@ -10,10 +10,6 @@ class dofus.graphics.gapi.ui.MakeMimibiote extends dofus.graphics.gapi.core.Dofu
    var _lblName;
    var _mcFiligrane;
    var _winInventory;
-   var addToQueue;
-   var api;
-   var gapi;
-   var unloadThis;
    static var CLASS_NAME = "MakeMimibiote";
    function MakeMimibiote()
    {

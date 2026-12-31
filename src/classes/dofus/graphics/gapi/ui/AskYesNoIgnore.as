@@ -2,11 +2,7 @@ class dofus.graphics.gapi.ui.AskYesNoIgnore extends ank.gapi.ui.FlyWindow
 {
    var _sPlayer;
    var _sText;
-   var _winBackground;
-   var api;
    var dispatchEvent;
-   var params;
-   var unloadThis;
    static var CLASS_NAME = "AskYesNoIgnore";
    function AskYesNoIgnore()
    {

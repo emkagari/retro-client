@@ -20,14 +20,8 @@ class dofus.graphics.gapi.ui.banner.BannerButtons extends dofus.graphics.gapi.co
    var _btnTitle;
    var _mcMoreButtonBannerEnd;
    var _mcMoreButtonBg;
-   var _parent;
-   var addToQueue;
-   var api;
    var attachMovie;
-   var createEmptyMovieClip;
-   var gapi;
    var getNextHighestDepth;
-   var setMovieClipTransform;
    static var CLASS_NAME = "BannerButtons";
    static var DRAGGABLE_BUTTON_EVENTS = ["click","over","out","drag","drop"];
    static var BUTTON_MARGIN = 5;

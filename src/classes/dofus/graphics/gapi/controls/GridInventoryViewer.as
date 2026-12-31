@@ -4,17 +4,7 @@ class dofus.graphics.gapi.controls.GridInventoryViewer extends dofus.graphics.ga
    var _btnDragKama;
    var _cgGrid;
    var _currentOverContainer;
-   var _lblKama;
    var _mcKamaSymbol;
-   var _oDataViewer;
-   var _oKamasProvider;
-   var _parent;
-   var addToQueue;
-   var api;
-   var dispatchEvent;
-   var gapi;
-   var kamaChanged;
-   var modelChanged;
    static var CLASS_NAME = "GridInventoryViewer";
    var _bCheckMountPods = true;
    var _bCheckPlayerPods = false;

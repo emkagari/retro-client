@@ -11,10 +11,7 @@ class dofus.graphics.gapi.ui.AutomaticServer extends dofus.graphics.gapi.core.Do
    var _mcBgTitle;
    var _mcManualSelect;
    var _nRemainingTime;
-   var _parent;
    var _taTitleLong;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "AutomaticServer";
    function AutomaticServer()
    {

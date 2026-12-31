@@ -37,8 +37,6 @@ class dofus.graphics.gapi.ui.customset.CustomSet extends dofus.graphics.gapi.cor
    var _mcPetCross;
    var _mcPreview;
    var _oSelectedRapidStuff;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "CustomSet";
    static var MAX_CONTAINER = 10;
    static var MAX_CONTAINER_PREVIEW = 16;

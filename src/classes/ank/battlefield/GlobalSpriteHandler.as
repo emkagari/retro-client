@@ -4,7 +4,6 @@ class ank.battlefield.GlobalSpriteHandler extends dofus.utils.ApiElement
    var _mclLoader;
    var _oSprites;
    var _sAccessoriesPath;
-   var api;
    var _oMapPolykrome = {};
    var _oMapGuild = {};
    function GlobalSpriteHandler(oAPI)

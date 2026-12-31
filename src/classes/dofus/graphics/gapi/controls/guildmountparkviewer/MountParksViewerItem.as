@@ -8,8 +8,6 @@ class dofus.graphics.gapi.controls.guildmountparkviewer.MountParksViewerItem ext
    var _lblSubArea;
    var _mcList;
    var _oItem;
-   var addToQueue;
-   var api;
    static var MAX_PARK_SLOTS = 20;
    function MountParksViewerItem()
    {

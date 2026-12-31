@@ -58,12 +58,8 @@ class dofus.graphics.gapi.ui.Inventory extends dofus.graphics.gapi.core.DofusAdv
    var _winEvolvingItems;
    var _winLivingItems;
    var _winPreview;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var getStyle;
-   var unloadThis;
    static var CLASS_NAME = "Inventory";
    static var CONTAINER_BY_TYPE = {type1:["_ctr0"],type2:["_ctr1"],type3:["_ctr2","_ctr4"],type4:["_ctr3"],type5:["_ctr5"],type8:["_ctr1"],type9:["_ctr8","_ctr16"],type10:["_ctr6"],type11:["_ctr7"],type12:["_ctr8"],type13:["_ctr9","_ctr10","_ctr11","_ctr12","_ctr13","_ctr14"],type7:["_ctr15"],type23:["_ctr1"],type27:["_ctr16"]};
    static var SUPERTYPE_NOT_EQUIPABLE = [9,14,15,16,17,18,6,19,21,20,22,24,25];

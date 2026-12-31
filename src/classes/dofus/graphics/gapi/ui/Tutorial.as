@@ -1,8 +1,6 @@
 class dofus.graphics.gapi.ui.Tutorial extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _btnCancel;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "Tutorial";
    function Tutorial()
    {

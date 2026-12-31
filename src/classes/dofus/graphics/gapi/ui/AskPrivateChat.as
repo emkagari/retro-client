@@ -1,13 +1,6 @@
 class dofus.graphics.gapi.ui.AskPrivateChat extends ank.gapi.ui.FlyWindow
 {
-   var _winBackground;
-   var addToQueue;
-   var api;
    var dispatchEvent;
-   var gapi;
-   var getStyle;
-   var params;
-   var unloadThis;
    static var CLASS_NAME = "AskPrivateChat";
    function AskPrivateChat()
    {

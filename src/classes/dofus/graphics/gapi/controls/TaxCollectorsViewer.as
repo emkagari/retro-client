@@ -5,9 +5,6 @@ class dofus.graphics.gapi.controls.TaxCollectorsViewer extends dofus.graphics.ga
    var _lblCount;
    var _lblDescription;
    var _lblHowDefend;
-   var _parent;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "TaxCollectorsViewer";
    function TaxCollectorsViewer()
    {

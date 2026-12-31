@@ -63,11 +63,8 @@ class dofus.graphics.gapi.ui.Register extends dofus.graphics.gapi.core.DofusAdva
    var _tiPassword2;
    var _tiQuestion;
    var _winBackground;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
    var owner;
-   var unloadThis;
    static var CLASS_NAME = "Register";
    static var LOAD_TIMEOUT = 100;
    var _nHearingAboutFailCount = 0;

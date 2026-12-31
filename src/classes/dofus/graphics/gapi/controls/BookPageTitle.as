@@ -4,8 +4,6 @@ class dofus.graphics.gapi.controls.BookPageTitle extends dofus.graphics.gapi.cor
    var _lblSubTitle;
    var _oPage;
    var _txtTitle;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "BookPageTitle";
    function BookPageTitle()
    {

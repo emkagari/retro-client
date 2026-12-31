@@ -14,8 +14,6 @@ class dofus.graphics.gapi.ui.AskReportMessage extends dofus.graphics.gapi.core.D
    var _sMessageId;
    var _taMessage;
    var _winBackground;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "AskReportMessage";
    function AskReportMessage()
    {

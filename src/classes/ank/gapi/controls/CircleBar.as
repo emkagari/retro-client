@@ -1,15 +1,8 @@
 class ank.gapi.controls.CircleBar extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bEnabled;
    var _mcCircle;
-   var _parent;
    var _sBackgroundLink;
-   var addToQueue;
    var attachMovie;
-   var getStyle;
-   var setMovieClipColor;
    static var CLASS_NAME = "CircleBar";
    var _nValue = 0;
    var _nMinimum = 0;

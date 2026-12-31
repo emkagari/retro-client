@@ -4,6 +4,6 @@
     <path d="M12.3 8.05 L13.45 7.45 L7.45 4.45 L7.45 5.6 L12.3 8.05" fill="#7e5a25" fill-rule="evenodd" stroke="none"/>
     <path d="M1.45 7.45 L2.65 8.05 L7.45 5.6 L7.45 4.45 L1.45 7.45" fill="#ad7f34" fill-rule="evenodd" stroke="none"/>
     <path d="M12.3 8.05 L7.45 10.45 L2.65 8.05 L7.45 5.6 L12.3 8.05" fill="#000000" fill-rule="evenodd" stroke="none"/>
-    <path d="M7.45 4.45 L13.45 7.45 12.3 8.05 7.45 10.45 2.65 8.05 1.45 7.45 7.45 4.45 M7.45 5.6 L12.3 8.05 M2.65 8.05 L7.45 5.6" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.05" fill="none" stroke="#805b26" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5019608" stroke-width="1.0"/>
+    <path d="M12.3 8.05 L13.45 7.45 L7.45 4.45 L1.45 7.45 L2.65 8.05 L7.45 10.45 L12.3 8.05 L7.45 5.6 L2.65 8.05" ffdec:has-small-stroke="true" ffdec:original-stroke-width="0.05" fill="none" stroke="#805b26" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5019608" stroke-width="1.0"/>
   </g>
 </svg>

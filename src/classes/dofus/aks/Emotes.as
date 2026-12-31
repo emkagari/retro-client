@@ -1,7 +1,5 @@
 class dofus.aks.Emotes extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Emotes(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

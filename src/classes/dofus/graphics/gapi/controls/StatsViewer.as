@@ -2,7 +2,6 @@ class dofus.graphics.gapi.controls.StatsViewer extends dofus.graphics.gapi.core.
 {
    var _dgStats;
    var _winBg;
-   var addToQueue;
    static var CLASS_NAME = "StatsViewer";
    function StatsViewer()
    {

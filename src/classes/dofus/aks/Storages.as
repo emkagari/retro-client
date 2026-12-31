@@ -1,6 +1,5 @@
 class dofus.aks.Storages extends dofus.aks.Handler
 {
-   var api;
    function Storages(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

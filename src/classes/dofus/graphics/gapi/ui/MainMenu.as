@@ -7,9 +7,6 @@ class dofus.graphics.gapi.ui.MainMenu extends dofus.graphics.gapi.core.DofusAdva
    var _btnQuit;
    var _btnSubscribe;
    var _mcBackground;
-   var addToQueue;
-   var gapi;
-   var initialized;
    static var CLASS_NAME = "MainMenu";
    var _sQuitMode = "no";
    function MainMenu()

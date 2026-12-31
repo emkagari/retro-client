@@ -10,8 +10,6 @@ class dofus.graphics.gapi.ui.StringCourse extends dofus.graphics.gapi.core.Dofus
    var _nGlowFilter;
    var _sGfx;
    var _sName;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "StringCourse";
    function StringCourse()
    {

@@ -4,8 +4,6 @@ class dofus.graphics.gapi.core.MovableComponent extends dofus.graphics.gapi.core
    var _nOffsetY;
    var _nSnap;
    var _oBounds;
-   var _x;
-   var _y;
    var getBounds;
    var onMouseMove;
    function MovableComponent()

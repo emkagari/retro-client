@@ -12,7 +12,6 @@ class dofus.graphics.gapi.ui.achievements.AchievementItemRewards extends ank.gap
    var _lblRewards;
    var _lblWinXP;
    var _oAchievement;
-   var addToQueue;
    function AchievementItemRewards()
    {
       super();

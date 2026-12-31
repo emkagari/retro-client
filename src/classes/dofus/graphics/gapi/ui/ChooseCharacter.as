@@ -26,13 +26,8 @@ class dofus.graphics.gapi.ui.ChooseCharacter extends dofus.graphics.gapi.core.Do
    var _nRemainingTime;
    var _nSaveLastClick;
    var _nSelectedIndex;
-   var _parent;
    var _target;
-   var addToQueue;
-   var api;
-   var gapi;
    var getURL;
-   var initialized;
    static var CLASS_NAME = "ChooseCharacter";
    function ChooseCharacter()
    {

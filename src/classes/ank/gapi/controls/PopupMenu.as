@@ -1,11 +1,8 @@
 class ank.gapi.controls.PopupMenu extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _aColumnsMaxSize;
    var _aItems;
    var _bAdminPopupMenu;
-   var _bInitialized;
    var _mcBackground;
    var _mcBorder;
    var _mcForeground;
@@ -13,16 +10,7 @@ class ank.gapi.controls.PopupMenu extends ank.gapi.core.UIBasicComponent
    var _nX;
    var _nY;
    var _name;
-   var _parent;
-   var _x;
-   var _y;
-   var addToQueue;
-   var createEmptyMovieClip;
-   var drawRoundRect;
-   var gapi;
-   var getStyle;
    var removeMovieClip;
-   var setSize;
    static var currentPopupMenu;
    static var CLASS_NAME = "PopupMenu";
    static var MAX_ITEM_WIDTH = 150;

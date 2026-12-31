@@ -1,7 +1,5 @@
 class dofus.aks.Survey extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Survey(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

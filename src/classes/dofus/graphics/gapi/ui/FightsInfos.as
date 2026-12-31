@@ -17,9 +17,6 @@ class dofus.graphics.gapi.ui.FightsInfos extends dofus.graphics.gapi.core.DofusA
    var _oSelectedFight;
    var _txtSelectFight;
    var _winBg;
-   var addToQueue;
-   var setMovieClipColor;
-   var unloadThis;
    static var CLASS_NAME = "FightsInfos";
    function FightsInfos()
    {

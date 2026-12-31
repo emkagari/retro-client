@@ -2,8 +2,6 @@ class dofus.graphics.gapi.controls.encyclopedia.filters.FilterCategoryViewer ext
 {
    var _cbList;
    var _oData;
-   var _parent;
-   var addToQueue;
    var dispatchEvent;
    function FilterCategoryViewer()
    {

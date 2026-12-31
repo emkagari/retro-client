@@ -4,7 +4,6 @@ class dofus.graphics.gapi.ui.achievements.AchievementObjectiveProgressBarItem ex
    var _nMaxValue;
    var _oAchievementObjective;
    var _pbProgress;
-   var addToQueue;
    function AchievementObjectiveProgressBarItem()
    {
       super();

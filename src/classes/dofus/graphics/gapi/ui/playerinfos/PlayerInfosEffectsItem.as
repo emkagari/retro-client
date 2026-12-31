@@ -7,7 +7,6 @@ class dofus.graphics.gapi.ui.playerinfos.PlayerInfosEffectsItem extends dofus.gr
    var _mcInteractivity;
    var _mcNotDisplell;
    var _oItem;
-   var addToQueue;
    function PlayerInfosEffectsItem()
    {
       super();

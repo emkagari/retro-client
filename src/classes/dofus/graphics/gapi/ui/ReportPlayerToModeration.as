@@ -19,8 +19,6 @@ class dofus.graphics.gapi.ui.ReportPlayerToModeration extends dofus.graphics.gap
    var _taComplementary;
    var _taFakeCategory;
    var _winBackground;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "ReportPlayerToModeration";
    static var MAX_COMPLEMENTARY_CHARACTERS_COUNT = 280;
    function ReportPlayerToModeration()

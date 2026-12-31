@@ -22,14 +22,10 @@ class dofus.graphics.gapi.controls.mountviewer.MountViewerStats extends dofus.gr
    var _mcZone2;
    var _mcZone3;
    var _oMount;
-   var _parent;
    var _pbLove;
    var _pbMaturity;
    var _pbSerenity;
    var _pbStamina;
-   var addToQueue;
-   var api;
-   var initialized;
    function MountViewerStats()
    {
       super();

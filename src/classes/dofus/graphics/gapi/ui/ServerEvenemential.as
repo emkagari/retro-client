@@ -10,11 +10,8 @@ class dofus.graphics.gapi.ui.ServerEvenemential extends dofus.graphics.gapi.core
    var _mcTabViewer;
    var _svCharacter;
    var _winBg;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "ServerEvenemential";
    static var MAXIMUM_TABS = 5;
    var _sCurrentTab = "Component0";

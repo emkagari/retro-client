@@ -3,7 +3,6 @@ class dofus.graphics.gapi.ui.SurveyQuestionItem extends ank.gapi.core.UIBasicCom
    var _cbAnswers;
    var _mcList;
    var _oItem;
-   var _parent;
    var _txtQuestion;
    static var MAX_ROWS = 5;
    function SurveyQuestionItem()

@@ -3,7 +3,6 @@ class dofus.managers.StreamingDisplayManager extends dofus.utils.ApiElement
    var _nCurrentMap;
    var _nNewInterfaceTimer;
    var _soDisplays;
-   var api;
    static var _self;
    static var DEFAULT_DISPLAY = 19;
    static var DOWNLOAD_DISPLAY = [21,22,23,24,25];

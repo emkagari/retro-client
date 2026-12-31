@@ -53,11 +53,8 @@ class dofus.graphics.gapi.ui.Craft extends dofus.graphics.gapi.core.DofusAdvance
    var _winInventory;
    var _winItemViewer;
    var _winLocal;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var setMovieClipTransform;
    static var CLASS_NAME = "Craft";
    static var GRID_CONTAINER_WIDTH = 38;
    static var FILTER_TYPE_ONLY_USEFUL = 10000;

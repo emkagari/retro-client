@@ -93,8 +93,10 @@ export function exportGraphics(cfg, loader, dir) {
  * A shape's SVG whatever order Ankama's compiler wrote its edges in (it
  * changes from one version to the next, the drawing doesn't): a filled path
  * (evenodd: only its edges count) rechained from its edges in a fixed order,
- * gradients numbered in order of use. Paths keep their order, strokes their
- * subpaths: reordered, they import back differently (test-assets.mjs).
+ * and so is a stroke with round caps and joins (each edge drawn thickened by
+ * a disk: however they're chained, the same drawing); gradients numbered in
+ * order of use. Paths keep their order, other strokes their subpaths: their
+ * caps and joins depend on it.
  */
 export function canonical_svg(svg) {
   const point = (tokens, i) => `${tokens[i]} ${tokens[i + 1]}`;
@@ -117,28 +119,34 @@ export function canonical_svg(svg) {
     return edges;
   };
   const step = ([, control], to) => (control ? ` Q${control} ${to}` : ` L${to}`);
-  const fill = (d) => {
+  // Chains from the edges: open ones from their ends first (a stroke's), then loops, each from its lowest point.
+  const rechain = (d, open) => {
     const edges = edges_of(d), at_point = new Map();
     for (const edge of edges) for (const end of [edge[0], edge[2]]) at_point.set(end, [...(at_point.get(end) ?? []), edge]);
-    if ([...at_point.values()].some((list) => list.length % 2)) return d;      // not closed loops: as is
+    const ends = [...at_point].filter(([, list]) => list.length % 2).map(([end]) => end).sort();
+    if (ends.length && !open) return d;      // not closed loops: as is
     const other = (edge, end) => (edge[0] === end ? edge[2] : edge[0]);
     const key = (edge, from) => `${edge[1] ?? ""}>${other(edge, from)}`;
     const low = (edge) => (edge[0] < edge[2] ? edge[0] : edge[2]);
-    const used = new Set(), loops = [];
-    for (const first of [...edges].sort((a, b) => low(a).localeCompare(low(b)) || key(a, low(a)).localeCompare(key(b, low(b))))) {
-      if (used.has(first)) continue;
-      const start = low(first);
-      let at = start, loop = `M${start}`;
-      for (let edge = first; edge; edge = at === start ? null : at_point.get(at).filter((e) => !used.has(e)).sort((a, b) => key(a, at).localeCompare(key(b, at)))[0]) {
+    const used = new Set(), chains = [];
+    const next = (at) => at_point.get(at).filter((e) => !used.has(e)).sort((a, b) => key(a, at).localeCompare(key(b, at)))[0];
+    const walk = (start, first) => {
+      let at = start, chain = `M${start}`;
+      for (let edge = first; edge; edge = at === start && !ends.includes(start) ? null : next(at)) {
         used.add(edge);
         at = other(edge, at);
-        loop += step(edge, at);
+        chain += step(edge, at);
       }
-      loops.push(loop);
-    }
-    return loops.join(" ");
+      chains.push(chain);
+    };
+    for (const start of ends) for (let first = next(start); first; first = next(start)) walk(start, first);
+    for (const first of [...edges].sort((a, b) => low(a).localeCompare(low(b)) || key(a, low(a)).localeCompare(key(b, low(b)))))
+      if (!used.has(first)) walk(low(first), first);
+    return chains.join(" ");
   };
-  svg = svg.replace(/<path d="([^"]*)"([^>]*fill-rule="evenodd"[^>]*)\/>/g, (_, d, rest) => `<path d="${fill(d)}"${rest}/>`);
+  svg = svg.replace(/<path d="([^"]*)"([^>]*fill-rule="evenodd"[^>]*)\/>/g, (_, d, rest) => `<path d="${rechain(d, false)}"${rest}/>`);
+  svg = svg.replace(/<path d="([^"]*)"([^>]*fill="none"[^>]*)\/>/g, (path, d, rest) =>
+    /stroke-linecap="round"/.test(rest) && /stroke-linejoin="round"/.test(rest) ? `<path d="${rechain(d, true)}"${rest}/>` : path);
   const gradient_tag = /<(linear|radial)Gradient[^>]*? id="(gradient\d+)"[\s\S]*?<\/\1Gradient>/g;
   const gradients = new Map([...svg.matchAll(gradient_tag)].map(([tag, , id]) => [id, tag.replace(` id="${id}"`, "")]));
   const order = [...new Set([...[...svg.matchAll(/url\(#(gradient\d+)\)/g)].map((m) => m[1]), ...gradients.keys()])];

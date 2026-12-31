@@ -1,12 +1,6 @@
 class ank.gapi.controls.StylizedRectangle extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bInitialized;
    var _mcBackground;
-   var createEmptyMovieClip;
-   var drawRoundRect;
-   var getStyle;
    static var CLASS_NAME = "StylizedRectangle";
    function StylizedRectangle()
    {

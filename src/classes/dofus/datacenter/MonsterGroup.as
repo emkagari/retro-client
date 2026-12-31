@@ -4,8 +4,6 @@ class dofus.datacenter.MonsterGroup extends ank.battlefield.datacenter.Sprite
    var _aLevelsList;
    var _aNamesList;
    var _bAllDirections;
-   var api;
-   var id;
    var _sDefaultAnimation = "static";
    var _bSpriteNoFlip = false;
    var _bForceRun = true;

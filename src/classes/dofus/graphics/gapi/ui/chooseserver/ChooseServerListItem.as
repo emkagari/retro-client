@@ -9,7 +9,6 @@ class dofus.graphics.gapi.ui.chooseserver.ChooseServerListItem extends ank.gapi.
    var _mcHeroic;
    var _mcList;
    var _oItem;
-   var addToQueue;
    function ChooseServerListItem()
    {
       super();

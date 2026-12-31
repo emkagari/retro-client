@@ -1,16 +1,10 @@
 class ank.gapi.controls.Fps extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _lblText;
    var _mcBack;
    var _nSaveTime;
    var attachMovie;
-   var createEmptyMovieClip;
-   var drawRoundRect;
    var getNextHighestDepth;
-   var getStyle;
-   var setMovieClipColor;
    static var CLASS_NAME = "Fps";
    var _nAverageOffset = 10;
    var _aValues = [];

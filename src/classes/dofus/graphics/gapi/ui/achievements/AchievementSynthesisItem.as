@@ -7,8 +7,6 @@ class dofus.graphics.gapi.ui.achievements.AchievementSynthesisItem extends dofus
    var _mcSynthesis;
    var _oAchievementCategory;
    var _pb;
-   var addToQueue;
-   var api;
    function AchievementSynthesisItem()
    {
       super();

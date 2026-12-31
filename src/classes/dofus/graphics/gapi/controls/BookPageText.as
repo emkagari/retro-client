@@ -2,8 +2,6 @@ class dofus.graphics.gapi.controls.BookPageText extends dofus.graphics.gapi.core
 {
    var _oPage;
    var _txtPage;
-   var addToQueue;
-   var initialized;
    var owner;
    static var CLASS_NAME = "BookPageText";
    function BookPageText()

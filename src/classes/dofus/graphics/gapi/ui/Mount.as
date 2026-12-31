@@ -17,9 +17,6 @@ class dofus.graphics.gapi.ui.Mount extends dofus.graphics.gapi.core.DofusAdvance
    var _sCurrentTab;
    var _tiName;
    var _win;
-   var addToQueue;
-   var api;
-   var unloadThis;
    static var CLASS_NAME = "Mount";
    function Mount()
    {

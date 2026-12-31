@@ -8,8 +8,6 @@ class dofus.graphics.gapi.controls.jobviewer.JobViewerJobItem extends ank.gapi.c
    var _ldrIcon;
    var _mcList;
    var _oItem;
-   var addToQueue;
-   var setMovieClipTransform;
    static var KNOW_COLOR = {ra:100,rb:0,ga:100,gb:0,ba:100,bb:0};
    static var NOT_KNOW_COLOR = {ra:70,rb:0,ga:70,gb:0,ba:70,bb:0};
    function JobViewerJobItem()

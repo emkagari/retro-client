@@ -7,7 +7,6 @@ class dofus.datacenter.achievements.AchievementObjective extends dofus.utils.Api
    var _oParameters;
    var _sCustomDescription;
    var _sDescription;
-   var api;
    var dispatchEvent;
    static var OBJECTIVES_TYPE_NEEDS_DETAILS;
    static var ACHIEVEMENT_OF_ACHIEVEMENTS_TYPE_ID = 4;

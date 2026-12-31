@@ -11,7 +11,6 @@ class dofus.managers.ServersManager extends dofus.utils.ApiElement
    var _sObjectName;
    var _timerID;
    var _urlIndex;
-   var api;
    var onComplete;
    var onError;
    var onFailed;

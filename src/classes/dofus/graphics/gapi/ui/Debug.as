@@ -8,17 +8,12 @@ class dofus.graphics.gapi.ui.Debug extends dofus.graphics.gapi.core.DofusAdvance
    var _fps;
    var _lblPrompt;
    var _nRefreshVisuallyTimeout;
-   var _parent;
    var _sCommand;
    var _srCommandLineBack;
    var _srLogsBack;
    var _tiCommandLine;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var initialized;
-   var unloadThis;
    static var _nAutoCompleteTimeout;
    static var CONSOLE_MEDIUM = 0;
    static var CONSOLE_MINIMIZED = 1;

@@ -1,6 +1,5 @@
 class dofus.aks.Specialization extends dofus.aks.Handler
 {
-   var api;
    function Specialization(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

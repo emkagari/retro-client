@@ -1,6 +1,5 @@
 class dofus.aks.Mount extends dofus.aks.Handler
 {
-   var api;
    function Mount(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

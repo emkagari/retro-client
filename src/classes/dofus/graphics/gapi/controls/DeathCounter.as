@@ -2,8 +2,6 @@ class dofus.graphics.gapi.controls.DeathCounter extends dofus.graphics.gapi.core
 {
    var _mcPlacer;
    var _nDeath;
-   var addToQueue;
-   var createEmptyMovieClip;
    static var CLASS_NAME = "DeathCounter";
    static var MAX_HEAD = 11;
    function DeathCounter()

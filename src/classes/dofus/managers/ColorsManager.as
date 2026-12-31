@@ -1,6 +1,5 @@
 class dofus.managers.ColorsManager extends dofus.utils.ApiElement
 {
-   var initialize;
    static var _sSelf = null;
    function ColorsManager(oAPI)
    {

@@ -14,7 +14,6 @@ class dofus.graphics.gapi.ui.achievements.AchievementRewardItem extends ank.gapi
    var _mcList;
    var _oItem;
    var _visible;
-   var addToQueue;
    function AchievementRewardItem()
    {
       super();

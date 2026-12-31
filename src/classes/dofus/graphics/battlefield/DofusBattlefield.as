@@ -4,8 +4,6 @@ class dofus.graphics.battlefield.DofusBattlefield extends ank.battlefield.Battle
    var _rollOverMcObject;
    var _rollOverMcSprite;
    var dispatchEvent;
-   var mapHandler;
-   var spriteHandler;
    function DofusBattlefield()
    {
       super();

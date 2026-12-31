@@ -6,10 +6,7 @@ class dofus.graphics.gapi.ui.AskGameBegin extends dofus.graphics.gapi.core.Dofus
    var _lblTemple;
    var _lblTitle;
    var _winBackground;
-   var addToQueue;
    var dispatchEvent;
-   var params;
-   var unloadThis;
    static var CLASS_NAME = "AskGameBegin";
    function AskGameBegin()
    {

@@ -21,12 +21,8 @@ class dofus.graphics.gapi.ui.Guild extends dofus.graphics.gapi.core.DofusAdvance
    var _pbXP;
    var _taGuildNote;
    var _winBg;
-   var _y;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "Guild";
    var _sCurrentTab = "Members";
    function Guild()

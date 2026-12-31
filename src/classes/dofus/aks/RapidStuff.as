@@ -1,7 +1,5 @@
 class dofus.aks.RapidStuff extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function RapidStuff(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

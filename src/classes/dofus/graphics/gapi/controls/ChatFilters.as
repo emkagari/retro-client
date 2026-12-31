@@ -11,9 +11,7 @@ class dofus.graphics.gapi.controls.ChatFilters extends dofus.graphics.gapi.core.
    var _btnFilter8;
    var _btnFilter9;
    var _btnFilter10;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
    static var CLASS_NAME = "ChatFilters";
    function ChatFilters()
    {

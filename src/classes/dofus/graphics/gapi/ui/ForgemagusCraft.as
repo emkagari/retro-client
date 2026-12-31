@@ -44,8 +44,6 @@ class dofus.graphics.gapi.ui.ForgemagusCraft extends dofus.graphics.gapi.core.Do
    var _tiSearch;
    var _winInventory;
    var _winItemViewer;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "ForgemagusCraft";
    static var GRID_CONTAINER_WIDTH = 38;
    static var TYPES_ALLOWED_AS_COMPONENT = [26,78];

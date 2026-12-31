@@ -1,8 +1,5 @@
 class ank.gapi.controls.List extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var _bEnabled;
    var _eaDataProvider;
    var _mcContent;
    var _mcMask;
@@ -11,13 +8,7 @@ class ank.gapi.controls.List extends ank.gapi.core.UIBasicComponent
    var _sbVertical;
    var _target;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var gapi;
-   var getStyle;
-   var initialized;
-   var styleName;
    static var CLASS_NAME = "List";
    var _aRows = [];
    var _nRowHeight = 20;

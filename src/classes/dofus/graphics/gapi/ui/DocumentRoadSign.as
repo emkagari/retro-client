@@ -6,7 +6,6 @@ class dofus.graphics.gapi.ui.DocumentRoadSign extends dofus.graphics.gapi.core.D
    var _mcSmall;
    var _oDoc;
    var _txtCore;
-   var addToQueue;
    var owner;
    static var CLASS_NAME = "DocumentRoadSign";
    function DocumentRoadSign()

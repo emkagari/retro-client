@@ -14,7 +14,6 @@ class dofus.graphics.gapi.controls.ConquestZonesViewer extends dofus.graphics.ga
    var _lstVillages;
    var _mcGotAreasInteractivity;
    var _mcGotVillagesInteractivity;
-   var addToQueue;
    static var CLASS_NAME = "ConquestZonesViewer";
    static var FILTER_VULNERALE_AREAS = -4;
    static var FILTER_CAPTURABLE_AREAS = -3;

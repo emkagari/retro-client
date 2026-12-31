@@ -1,18 +1,14 @@
 class ank.gapi.controls.Loader extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _bInited;
    var _bLoaded;
    var _mvlLoader;
    var _nBytesLoaded;
    var _nBytesTotal;
-   var _oParams;
    var _oTempVars;
    var _sFrame;
    var _sPrevURL;
    var _visible;
-   var createEmptyMovieClip;
    var dispatchEvent;
    var holder_mc;
    var onRelease;

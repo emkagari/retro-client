@@ -6,8 +6,6 @@ class dofus.graphics.gapi.ui.ItemFound extends dofus.graphics.gapi.core.DofusAdv
    var _nQty;
    var _nRessourceId;
    var _txtDescription;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "ItemFound";
    var _nTimer = 0;
    function ItemFound()

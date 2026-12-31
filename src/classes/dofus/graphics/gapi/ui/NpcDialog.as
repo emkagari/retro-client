@@ -12,10 +12,7 @@ class dofus.graphics.gapi.ui.NpcDialog extends dofus.graphics.gapi.core.DofusAdv
    var _sName;
    var _winBackground;
    var _winBackgroundUp;
-   var addToQueue;
    var attachMovie;
-   var gapi;
-   var getStyle;
    static var CLASS_NAME = "NpcDialog";
    var _bFirstQuestion = true;
    function NpcDialog()

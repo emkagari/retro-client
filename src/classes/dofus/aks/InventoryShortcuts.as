@@ -1,6 +1,5 @@
 class dofus.aks.InventoryShortcuts extends dofus.aks.Handler
 {
-   var api;
    function InventoryShortcuts(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

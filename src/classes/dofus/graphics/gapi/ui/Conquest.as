@@ -21,12 +21,8 @@ class dofus.graphics.gapi.ui.Conquest extends dofus.graphics.gapi.core.DofusAdva
    var _nWorldBalance;
    var _rRank;
    var _sBalanceDescription;
-   var addToQueue;
-   var api;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var unloadThis;
    static var CLASS_NAME = "Conquest";
    var _sCurrentTab = "Stats";
    function Conquest()

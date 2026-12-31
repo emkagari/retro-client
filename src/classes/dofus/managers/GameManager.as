@@ -4,7 +4,6 @@ class dofus.managers.GameManager extends dofus.utils.ApiElement
    var _nInactivityInterval;
    var _nLastActivity;
    var _sLastClickedMessage;
-   var api;
    static var _sSelf = null;
    var _bScaleAllowed = [];
    var _bIsFullScreen = false;

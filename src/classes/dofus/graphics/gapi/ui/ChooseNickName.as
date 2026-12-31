@@ -9,9 +9,6 @@ class dofus.graphics.gapi.ui.ChooseNickName extends dofus.graphics.gapi.core.Dof
    var _tiNickName;
    var _txtHelp;
    var _txtHelp2;
-   var addToQueue;
-   var api;
-   var unloadThis;
    static var CLASS_NAME = "ChooseNickName";
    var isConfirming = false;
    function ChooseNickName()

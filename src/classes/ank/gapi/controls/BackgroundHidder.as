@@ -1,11 +1,6 @@
 class ank.gapi.controls.BackgroundHidder extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var getStyle;
    var hidden_mc;
    var onRelease;
    var useHandCursor;

@@ -1,16 +1,10 @@
 class ank.gapi.controls.VerticalChrono extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _mcRectangle;
    var _nIntervalID;
    var _nMaxTime;
    var _nTimerValue;
-   var addToQueue;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var getStyle;
    static var CLASS_NAME = "VerticalChrono";
    function VerticalChrono()
    {

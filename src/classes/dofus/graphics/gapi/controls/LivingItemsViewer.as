@@ -12,9 +12,6 @@ class dofus.graphics.gapi.controls.LivingItemsViewer extends dofus.graphics.gapi
    var _lblXplTitle;
    var _oItemData;
    var _pbXP;
-   var addToQueue;
-   var api;
-   var gapi;
    static var CLASS_NAME = "LivingItemsViewer";
    function LivingItemsViewer()
    {

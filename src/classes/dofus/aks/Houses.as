@@ -1,6 +1,5 @@
 class dofus.aks.Houses extends dofus.aks.Handler
 {
-   var api;
    function Houses(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

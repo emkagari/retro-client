@@ -1,12 +1,6 @@
 class dofus.graphics.gapi.ui.EditSocialNote extends ank.gapi.ui.FlyWindow
 {
-   var _winBackground;
-   var api;
    var dispatchEvent;
-   var gapi;
-   var getStyle;
-   var params;
-   var unloadThis;
    static var CLASS_NAME = "EditSocialNote";
    static var ALLOWED_CHARACTERS = "a-zA-Z0-9!?_ ÑñÓóÍíÚúÁáàâäéèêëîïôöùûüÿçæœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆÃãÕõẞß";
    function EditSocialNote()

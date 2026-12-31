@@ -8,8 +8,6 @@ class dofus.graphics.gapi.controls.EquippedMountViewer extends dofus.graphics.ga
    var _lblXplTitle;
    var _oMount;
    var _pbEnergy;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "EquippedMountViewer";
    function EquippedMountViewer()
    {

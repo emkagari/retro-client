@@ -1,7 +1,6 @@
 class dofus.graphics.gapi.controls.ChooseCharacterSprite extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
    var _bDeleteButton;
-   var _bEnabled;
    var _bFlip;
    var _bShowComboBox;
    var _btnDelete;
@@ -26,19 +25,13 @@ class dofus.graphics.gapi.controls.ChooseCharacterSprite extends dofus.graphics.
    var _nServerID;
    var _oData;
    var _oServer;
-   var _parent;
    var _sDir;
    var _sOldAnim;
    var _xmouse;
    var _ymouse;
-   var addToQueue;
    var dispatchEvent;
-   var enabled;
-   var gapi;
-   var getStyle;
    var launchAnimCharacter;
    var onEnterFrame;
-   var setMovieClipColor;
    static var CLASS_NAME = "ChooseCharacterSprite";
    static var DEATH_ALPHA = 40;
    var _bSelected = false;

@@ -1,7 +1,5 @@
 class dofus.aks.Friends extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Friends(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

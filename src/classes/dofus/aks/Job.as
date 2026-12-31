@@ -1,6 +1,5 @@
 class dofus.aks.Job extends dofus.aks.Handler
 {
-   var api;
    function Job(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

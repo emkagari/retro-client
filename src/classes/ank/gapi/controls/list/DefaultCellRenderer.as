@@ -1,12 +1,9 @@
 class ank.gapi.controls.list.DefaultCellRenderer extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _lblText;
    var _ldrIcon;
    var _nIconOffset;
    var attachMovie;
-   var getStyle;
    function DefaultCellRenderer()
    {
       super();

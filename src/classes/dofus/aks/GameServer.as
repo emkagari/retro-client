@@ -1,6 +1,5 @@
 class dofus.aks.GameServer extends dofus.aks.Handler
 {
-   var api;
    function GameServer(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

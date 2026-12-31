@@ -8,10 +8,6 @@ class dofus.graphics.gapi.ui.HistoryViewerOnCreate extends dofus.graphics.gapi.c
    var _mcWindowBg;
    var _nBreed;
    var _txtHistoryDescription;
-   var addToQueue;
-   var gapi;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "HistoryViewerOnCreate";
    function HistoryViewerOnCreate()
    {

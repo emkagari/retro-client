@@ -1,7 +1,5 @@
 class dofus.aks.Dialog extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Dialog(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

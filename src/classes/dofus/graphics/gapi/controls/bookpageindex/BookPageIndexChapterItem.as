@@ -1,10 +1,7 @@
 class dofus.graphics.gapi.controls.bookpageindex.BookPageIndexChapterItem extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _lblChapter;
    var _lblPageNum;
-   var addToQueue;
    function BookPageIndexChapterItem()
    {
       super();

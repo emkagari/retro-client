@@ -13,7 +13,6 @@ class dofus.graphics.gapi.controls.ConquestJoinViewer extends dofus.graphics.gap
    var _mcErrorBackground;
    var _nMaxPlayerCount;
    var _vcTimer;
-   var addToQueue;
    static var CLASS_NAME = "ConquestJoinViewer";
    static var TEAM_COUNT = 7;
    static var RESERVIST_COUNT = 35;

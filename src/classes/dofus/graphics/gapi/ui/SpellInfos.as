@@ -3,9 +3,6 @@ class dofus.graphics.gapi.ui.SpellInfos extends dofus.graphics.gapi.core.DofusAd
    var _bghBackground;
    var _oSpell;
    var _sfivSpellFullInfosViewer;
-   var addToQueue;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "SpellInfos";
    function SpellInfos()
    {

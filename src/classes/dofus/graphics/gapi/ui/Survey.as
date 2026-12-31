@@ -8,8 +8,6 @@ class dofus.graphics.gapi.ui.Survey extends dofus.graphics.gapi.core.DofusAdvanc
    var _lstQuestions;
    var _txtDescription;
    var _winBackground;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "Survey";
    function Survey()
    {

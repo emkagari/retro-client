@@ -3,7 +3,6 @@ class dofus.graphics.gapi.ui.TitleDisplayer extends dofus.graphics.gapi.core.Dof
    var _sTitle;
    var _txtTitle;
    var _txtYouHaveWon;
-   var addToQueue;
    static var CLASS_NAME = "TitleDisplayer";
    function TitleDisplayer()
    {

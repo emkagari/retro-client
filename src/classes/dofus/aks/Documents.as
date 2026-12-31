@@ -1,8 +1,5 @@
 class dofus.aks.Documents extends dofus.aks.Handler
 {
-   var addToQueue;
-   var aks;
-   var api;
    function Documents(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

@@ -4,10 +4,6 @@ class dofus.graphics.gapi.ui.MountViewer extends dofus.graphics.gapi.core.DofusA
    var _mvMountViewer;
    var _oMount;
    var _sCurrentTab;
-   var addToQueue;
-   var gapi;
-   var initialized;
-   var unloadThis;
    static var CLASS_NAME = "MountViewer";
    function MountViewer()
    {

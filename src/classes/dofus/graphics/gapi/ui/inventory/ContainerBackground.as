@@ -1,7 +1,5 @@
 class dofus.graphics.gapi.ui.inventory.ContainerBackground extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _mcB;
    var _mcBL;
    var _mcBR;

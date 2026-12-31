@@ -34,8 +34,6 @@ class dofus.graphics.gapi.ui.CreateCharacter extends dofus.graphics.gapi.core.Do
    var _txtClassDescription;
    var _txtPassiveTemporis;
    var _txtShortClassDescription;
-   var addToQueue;
-   var gapi;
    var getURL;
    var onEnterFrame;
    static var CLASS_NAME = "CreateCharacter";

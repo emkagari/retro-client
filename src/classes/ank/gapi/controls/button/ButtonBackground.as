@@ -3,7 +3,6 @@ class ank.gapi.controls.button.ButtonBackground extends ank.gapi.core.UIBasicCom
    var left_mc;
    var middle_mc;
    var right_mc;
-   var setMovieClipColor;
    function ButtonBackground()
    {
       super();

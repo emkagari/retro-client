@@ -5,9 +5,6 @@ class dofus.graphics.gapi.controls.timeline.TimelineItem extends dofus.graphics.
    var _mcHealth;
    var _oData;
    var _vcChrono;
-   var addToQueue;
-   var api;
-   var gapi;
    static var CLASS_NAME = "Timeline";
    var _bHidden = false;
    function TimelineItem()

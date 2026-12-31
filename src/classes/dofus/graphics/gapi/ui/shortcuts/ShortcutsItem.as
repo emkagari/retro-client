@@ -5,7 +5,6 @@ class dofus.graphics.gapi.ui.shortcuts.ShortcutsItem extends ank.gapi.core.UIBas
    var _lblDescription;
    var _rctCatBg;
    var _sShortcut;
-   var addToQueue;
    function ShortcutsItem()
    {
       super();

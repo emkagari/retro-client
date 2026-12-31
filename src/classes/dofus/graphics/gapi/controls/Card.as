@@ -18,7 +18,6 @@ class dofus.graphics.gapi.controls.Card extends dofus.graphics.gapi.core.DofusAd
    var _nFamilyID;
    var _sCardGfx;
    var _sCardName;
-   var addToQueue;
    static var CLASS_NAME = "Card";
    static var CARD_CLIP_FOLDER = 118;
    function Card()

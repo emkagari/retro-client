@@ -1,8 +1,5 @@
 class dofus.aks.Achievements extends dofus.aks.Handler
 {
-   var addToQueue;
-   var aks;
-   var api;
    function Achievements(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

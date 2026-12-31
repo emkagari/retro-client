@@ -6,17 +6,13 @@ class dofus.graphics.gapi.controls.FightChallengeIcon extends dofus.graphics.gap
    var _nTotalBonus;
    var _nTotalDropBonus;
    var _nTotalXPBonus;
-   var _parent;
    var _txtBonus;
-   var addToQueue;
    var challenge;
    var createTextField;
-   var gapi;
    var getNextHighestDepth;
    var onRelease;
    var onRollOut;
    var onRollOver;
-   var width;
    var displayUiOnClick = true;
    var displayTextField = true;
    var _lastShowAsk = 0;

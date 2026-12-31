@@ -5,8 +5,6 @@ class dofus.graphics.gapi.ui.GameOver extends dofus.graphics.gapi.core.DofusAdva
    var _ldrIllu;
    var _mcLol;
    var _mcPlacer;
-   var addToQueue;
-   var callClose;
    static var CLASS_NAME = "GameOver";
    function GameOver()
    {

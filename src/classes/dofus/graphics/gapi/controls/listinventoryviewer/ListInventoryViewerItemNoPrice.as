@@ -1,12 +1,9 @@
 class dofus.graphics.gapi.controls.listinventoryviewer.ListInventoryViewerItemNoPrice extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _ctrIcon;
    var _lblName;
    var _ldrSprite;
    var _oItem;
-   var addToQueue;
    function ListInventoryViewerItemNoPrice()
    {
       super();

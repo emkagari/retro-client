@@ -11,9 +11,6 @@ class dofus.graphics.gapi.controls.season.SeasonProgress extends dofus.graphics.
    var _target;
    var _txtSeasonDescription;
    var _txtSeasonGameplay;
-   var addToQueue;
-   var api;
-   var createEmptyMovieClip;
    var getNextHighestDepth;
    static var SCROLL_BY;
    static var CLASS_NAME = "SeasonProgress";

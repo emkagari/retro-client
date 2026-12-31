@@ -37,8 +37,6 @@ class dofus.graphics.gapi.ui.GladiatroolShop extends dofus.graphics.gapi.core.Do
    var _winItemOwnedViewer;
    var _winItemViewerProgress;
    var _winShopViewer;
-   var addToQueue;
-   var gapi;
    var getDepth;
    var getNextHighestDepth;
    var nBaseDepth;

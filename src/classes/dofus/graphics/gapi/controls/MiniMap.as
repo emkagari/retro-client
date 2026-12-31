@@ -25,10 +25,7 @@ class dofus.graphics.gapi.controls.MiniMap extends dofus.graphics.gapi.core.Dofu
    var _nScale;
    var _nScaledHeight;
    var _nScaledWidth;
-   var addToQueue;
-   var api;
    var dispatchEvent;
-   var gapi;
    var label;
    var oMap;
    var tooltipText;

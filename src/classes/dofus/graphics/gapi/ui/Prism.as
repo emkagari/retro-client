@@ -13,8 +13,6 @@ class dofus.graphics.gapi.ui.Prism extends dofus.graphics.gapi.core.DofusAdvance
    var _oSelectedRow;
    var _tiSearch;
    var _winBg;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "Prism";
    var _sCurrentEntityNameSearch = "";
    function Prism()

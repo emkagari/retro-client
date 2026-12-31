@@ -1,7 +1,5 @@
 class dofus.aks.Chat extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function Chat(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

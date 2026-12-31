@@ -4,8 +4,6 @@ class dofus.graphics.gapi.ui.PlayerInfos extends dofus.graphics.gapi.core.DofusA
    var _lstEffects;
    var _oData;
    var _winBackground;
-   var addToQueue;
-   var unloadThis;
    static var CLASS_NAME = "PlayerInfos";
    function PlayerInfos()
    {

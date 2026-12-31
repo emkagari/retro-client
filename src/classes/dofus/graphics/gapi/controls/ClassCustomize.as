@@ -20,9 +20,7 @@ class dofus.graphics.gapi.controls.ClassCustomize extends dofus.graphics.gapi.co
    var _oBakColors;
    var _oColors;
    var _visible;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
    var onEnterFrame;
    static var CLASS_NAME = "ClassCustomize";
    static var SPRITE_ANIMS = ["StaticF","StaticR","StaticL","WalkF","RunF","Anim2R","Anim2L"];

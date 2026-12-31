@@ -10,7 +10,6 @@ class dofus.graphics.gapi.ui.Storage extends dofus.graphics.gapi.core.DofusAdvan
    var _winInventory;
    var _winInventory2;
    var _winItemViewer;
-   var addToQueue;
    static var CLASS_NAME = "Storage";
    function Storage()
    {

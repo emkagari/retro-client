@@ -1,7 +1,5 @@
 class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
 {
-   var __height;
-   var __width;
    var _bTimerEnable;
    var _btnE;
    var _btnLocateClick;
@@ -28,16 +26,9 @@ class ank.gapi.controls.MapNavigator extends ank.gapi.core.UIAdvancedComponent
    var _oLastCoordsOver;
    var _sLastMapEvent;
    var _sURL;
-   var api;
    var attachMovie;
-   var createEmptyMovieClip;
    var dispatchEvent;
-   var drawRoundRect;
-   var gapi;
-   var getStyle;
-   var initialized;
    var mn;
-   var setMovieClipColor;
    static var CLASS_NAME = "MapNavigator";
    static var MAP_CELL_WIDTH = 40;
    static var MAP_CELL_HEIGHT = 25;

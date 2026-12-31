@@ -6,8 +6,6 @@ class dofus.graphics.gapi.controls.guildmembersviewer.MemberRightItem extends an
    var _mcList;
    var _nRightValue;
    var _oItem;
-   var addToQueue;
-   var gapi;
    function MemberRightItem()
    {
       super();

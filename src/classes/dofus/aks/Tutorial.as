@@ -1,8 +1,5 @@
 class dofus.aks.Tutorial extends dofus.aks.Handler
 {
-   var addToQueue;
-   var aks;
-   var api;
    static var INTRO_CINEMATIC_PATH = dofus.Constants.CINEMATICS_PATH + "8.swf";
    static var INTRO_CINEMATIC_MAX_LEN = 120;
    static var INTRO_CINEMATIC_PATH_LIGHT = "";

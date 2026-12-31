@@ -1,7 +1,6 @@
 class dofus.managers.DebugManager extends dofus.utils.ApiElement
 {
    var _bDebugEnabled;
-   var api;
    static var _sSelf = null;
    function DebugManager(oAPI)
    {

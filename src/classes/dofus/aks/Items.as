@@ -1,6 +1,5 @@
 class dofus.aks.Items extends dofus.aks.Handler
 {
-   var api;
    static var EFFECT_APPEND_CHAR = ":";
    static var COMPRESSION_RADIX = 16;
    static var MAX_BATCH_ITEM_USE = 300;

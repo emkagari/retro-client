@@ -1,6 +1,5 @@
 class ank.battlefield.mc.BubbleThink extends ank.battlefield.mc.Bubble
 {
-   var _bg;
    var createEmptyMovieClip;
    function BubbleThink(text, x, y, maxW)
    {

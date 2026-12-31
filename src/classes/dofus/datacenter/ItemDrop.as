@@ -5,7 +5,6 @@ class dofus.datacenter.ItemDrop extends dofus.datacenter.Item
    var _nDropPerMonsterCount;
    var _nMinimumProspection;
    var _nMonsterID;
-   var _nUnicID;
    static var RARE_VALUE = 5;
    static var VERY_RARE_VALUE = 1;
    var _nFixedDropRate = 1;

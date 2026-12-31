@@ -4,7 +4,6 @@ class dofus.datacenter.PlayableCharacter extends ank.battlefield.datacenter.Spri
    var EffectsManager;
    var GameActionsManager;
    var __proto__;
-   var _aAccessories;
    var _ap;
    var _gfxID;
    var _kama;
@@ -13,22 +12,12 @@ class dofus.datacenter.PlayableCharacter extends ank.battlefield.datacenter.Spri
    var _mp;
    var _nPvpGain;
    var _name;
-   var _sTransformGfxFile;
    var _summoned;
    var _team;
    var _xp;
-   var api;
-   var baseGfxFileName;
    var baseGfxFileName_;
    var baseGfxFileName__;
    var broadcastMessage;
-   var creatureModeApplied;
-   var dispatchEvent;
-   var gfxFileName;
-   var id;
-   var isLocalPlayer;
-   var mc;
-   var transformGfxFileName;
    var _bIsSummoned = false;
    function PlayableCharacter(sID, clipClass, sGfxFile, cellNum, dir, gfxID)
    {

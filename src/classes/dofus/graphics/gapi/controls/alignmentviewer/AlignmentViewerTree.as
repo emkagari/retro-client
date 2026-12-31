@@ -3,9 +3,7 @@ class dofus.graphics.gapi.controls.alignmentviewer.AlignmentViewerTree extends d
    var _lblInfos;
    var _lblLevel;
    var _lstTree;
-   var addToQueue;
    var dispatchEvent;
-   var gapi;
    static var CLASS_NAME = "AlignmentViewerTree";
    function AlignmentViewerTree()
    {

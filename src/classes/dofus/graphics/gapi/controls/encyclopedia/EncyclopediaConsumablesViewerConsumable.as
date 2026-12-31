@@ -10,7 +10,6 @@ class dofus.graphics.gapi.controls.encyclopedia.EncyclopediaConsumablesViewerCon
    var _mcIconBackground;
    var _mcList;
    var _oItem;
-   var addToQueue;
    var api;
    var _bLabelNameMoved = false;
    var _bLabelCagetoryMoved = false;

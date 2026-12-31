@@ -2,8 +2,6 @@ class dofus.graphics.gapi.controls.timeline.TimelinePointer extends ank.gapi.cor
 {
    var _destScale;
    var _destX;
-   var _x;
-   var _xscale;
    static var CLASS_NAME = "Timeline";
    function TimelinePointer()
    {

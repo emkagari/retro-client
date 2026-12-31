@@ -25,8 +25,6 @@ class dofus.graphics.gapi.ui.PlayerShopModifier extends dofus.graphics.gapi.core
    var _winInventory;
    var _winInventory2;
    var _winItemViewer;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "PlayerShopModifier";
    function PlayerShopModifier()
    {

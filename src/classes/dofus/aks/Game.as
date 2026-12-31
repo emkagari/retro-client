@@ -1,8 +1,5 @@
 class dofus.aks.Game extends dofus.aks.Handler
 {
-   var addToQueue;
-   var aks;
-   var api;
    var extendIn;
    static var TYPE_SOLO = 1;
    static var TYPE_FIGHT = 2;

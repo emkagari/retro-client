@@ -1,6 +1,5 @@
 class dofus.aks.Subareas extends dofus.aks.Handler
 {
-   var api;
    function Subareas(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

@@ -66,7 +66,6 @@ class dofus.graphics.gapi.ui.SecureCraft extends dofus.graphics.gapi.core.DofusA
    var _nPayBar;
    var _nSkillId;
    var _oMarkedBaseItem;
-   var _parent;
    var _sCurrentDragSource;
    var _sCurrentDragTarget;
    var _sDropTargetGrid;
@@ -83,11 +82,8 @@ class dofus.graphics.gapi.ui.SecureCraft extends dofus.graphics.gapi.core.DofusA
    var _winItemViewer;
    var _winMarked;
    var _winOrder;
-   var addToQueue;
    var attachMovie;
-   var gapi;
    var getNextHighestDepth;
-   var setMovieClipTransform;
    static var CLASS_NAME = "SecureCraft";
    static var READY_COLOR = dofus.Constants.CRAFT_LOCK_WINDOW_COLOR;
    static var NON_READY_COLOR = dofus.Constants.CRAFT_UNLOCK_WINDOW_COLOR;

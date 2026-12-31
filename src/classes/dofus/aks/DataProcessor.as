@@ -1,7 +1,5 @@
 class dofus.aks.DataProcessor extends dofus.aks.Handler
 {
-   var aks;
-   var api;
    function DataProcessor(oAKS, oAPI)
    {
       super.initialize(oAKS,oAPI);

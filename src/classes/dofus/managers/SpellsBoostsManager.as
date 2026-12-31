@@ -1,7 +1,6 @@
 class dofus.managers.SpellsBoostsManager extends dofus.utils.ApiElement
 {
    var _oSpellsModificators;
-   var api;
    static var _aBoostedEffects;
    static var _aDamagingEffects;
    static var _aHealingEffects;

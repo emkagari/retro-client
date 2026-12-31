@@ -6,8 +6,6 @@ class dofus.graphics.gapi.controls.alignmentviewer.AlignmentViewerOrder extends 
    var _ldrIcon;
    var _oSpec;
    var _txtSpecializationDescription;
-   var addToQueue;
-   var initialized;
    static var CLASS_NAME = "AlignmentViewerOrder";
    function AlignmentViewerOrder()
    {

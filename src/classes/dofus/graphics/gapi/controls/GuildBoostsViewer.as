@@ -23,8 +23,6 @@ class dofus.graphics.gapi.controls.GuildBoostsViewer extends dofus.graphics.gapi
    var _lblTaxCharacteristics;
    var _lblTaxSpells;
    var _lstSpells;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "GuildBoostsViewer";
    function GuildBoostsViewer()
    {

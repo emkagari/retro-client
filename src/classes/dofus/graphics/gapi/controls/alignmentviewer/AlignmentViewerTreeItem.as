@@ -1,6 +1,5 @@
 class dofus.graphics.gapi.controls.alignmentviewer.AlignmentViewerTreeItem extends dofus.graphics.gapi.core.DofusAdvancedComponent
 {
-   var __width;
    var _lblLevel;
    var _lblName;
    var _ldrIcon;

@@ -4,13 +4,10 @@ class dofus.graphics.gapi.ui.Timeline extends dofus.graphics.gapi.core.DofusAdva
    var _btnUp;
    var _mcTableTurnDown;
    var _mcTableTurnUp;
-   var _parent;
    var _tl;
    var _txtTableTurnDown;
    var _txtTableTurnUp;
    var _visible;
-   var addToQueue;
-   var gapi;
    static var CLASS_NAME = "Timeline";
    static var bTimelineUpPosition = false;
    static var OPTION_BUTTONS_MOVE_DISTANCE = 40;

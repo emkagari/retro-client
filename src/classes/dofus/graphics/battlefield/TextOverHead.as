@@ -1,10 +1,8 @@
 class dofus.graphics.battlefield.TextOverHead extends dofus.graphics.battlefield.AbstractTextOverHead
 {
-   var _mcTxtBackground;
    var _oSprite;
    var _txtText;
    var _txtTitle;
-   var addToQueue;
    var createTextField;
    function TextOverHead(sText, sFile, nColor, nFrame, oSprite, title)
    {

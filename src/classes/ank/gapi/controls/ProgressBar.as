@@ -1,21 +1,14 @@
 class ank.gapi.controls.ProgressBar extends ank.gapi.core.UIBasicComponent
 {
-   var __height;
-   var __width;
    var _bDisableBackground;
-   var _bEnabled;
-   var _bInitialized;
    var _bShowAnimOnLoad;
    var _bShowGradient;
    var _mcRenderer;
    var _mcRendererUber;
-   var addToQueue;
    var attachMovie;
    var dispatchEvent;
-   var getStyle;
    var onRollOut;
    var onRollOver;
-   var setMovieClipColor;
    static var CLASS_NAME = "ProgressBar";
    var _sRenderer = "ProgressBarDefaultRenderer";
    var _nValue = 0;
